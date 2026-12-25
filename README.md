@@ -34,9 +34,9 @@ A cache and a DMA engine. A read that comes too early leaves a stale copy in the
 
 ![The CPU invalidates a buffer and starts a DMA. A speculative read brings old data into the cache, so the CPU must invalidate again before it reads the new data.](examples/figures/dma-cache.svg)
 
-**Network packets:** a QUIC packet inside a UDP datagram, opened layer by layer. Grey is what nobody between the two ends can read.
+**Headers and registers, 32 bits to a row:** the PCI configuration space of a device. The width of each field follows from its number of bits.
 
-![An IP packet with a UDP datagram that holds one QUIC packet. Its first byte is shown bit by bit, and its encrypted payload holds an ACK, a STREAM and a DATAGRAM frame.](examples/figures/quic-packet.svg)
+![The first 64 bytes of the PCI configuration space in 16 rows of 32 bits, from Device ID and Vendor ID at 0x00 to the interrupt fields at 0x3C.](examples/figures/pci-config.svg)
 
 **Software and firmware:** layers, queues, trees, memory maps, registers, boot chains.
 
@@ -54,7 +54,7 @@ A cache and a DMA engine. A read that comes too early leaves a stale copy in the
 
 ![Circuit of a CMOS inverter. A PMOS transistor from VDD to output Y, and an NMOS transistor from Y to ground. Input A drives both gates.](examples/figures/cmos-inverter.svg)
 
-All values are illustrative. To see all 48 examples, clone the repository and open `index.html`:
+All values are illustrative. To see all 49 examples, clone the repository and open `index.html`:
 
 ```sh
 git clone https://github.com/shpark/plain-figures
