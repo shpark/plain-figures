@@ -1,0 +1,73 @@
+<svg width="760" height="270" style="color:#000;--figure-bg:#fff" class="dia" viewBox="0 0 760 270" role="img" aria-labelledby="dma-cache-t dma-cache-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dma-cache-t">Why a receive buffer is invalidated twice</title>
+<desc id="dma-cache-d">The CPU invalidates the buffer in its cache and starts the DMA. While the DMA engine writes the buffer, a speculative read brings old data from memory into the cache. After the DMA has finished, the CPU invalidates the buffer again and then reads the new data from memory.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .key { fill: currentColor; fill-opacity: .28; stroke: none; }   /* the one term of a calculation that matters */
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+.dia .blue { --hue: var(--figure-blue, #2a7fc1); } .dia .orange { --hue: var(--figure-orange, #c77700); } .dia .red { --hue: var(--figure-red, #d0402b); }
+.dia path:is(.blue, .orange, .red) { stroke: var(--hue); } .dia path.bar:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; stroke: currentColor; }
+.dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
+.dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
+</style>
+<rect x="0" y="0" width="760" height="270" fill="#fff"/>
+<line class="guide" x1="420.0" y1="5" x2="420.0" y2="230"/>
+<line class="guide" x1="240.0" y1="5" x2="240.0" y2="230"/>
+<text class="" x="108" y="31.0" text-anchor="end">CPU</text>
+<line class="axis" x1="120" y1="38" x2="740" y2="38"/>
+<rect class="blank" x="120" y="14" width="100" height="24"/>
+<rect class="bar" x="120" y="14" width="100" height="24"/>
+<text class="" x="170" y="31" text-anchor="middle">invalidate</text>
+<rect class="blank" x="490" y="14" width="100" height="24"/>
+<rect class="bar" x="490" y="14" width="100" height="24"/>
+<text class="" x="540" y="31" text-anchor="middle">invalidate</text>
+<rect class="blank" x="640" y="14" width="90" height="24"/>
+<rect class="bar" x="640" y="14" width="90" height="24"/>
+<text class="" x="685" y="31" text-anchor="middle">read</text>
+<text class="" x="108" y="91.0" text-anchor="end">Cache</text>
+<path class="wave" d="M120 74H196L200 86M120 98H196L200 86"/>
+<text class="lab" x="160.0" y="91.0" text-anchor="middle">old</text>
+<path class="wave" d="M200 86L204 74H356L360 86M200 86L204 98H356L360 86"/>
+<text class="lab" x="280.0" y="91.0" text-anchor="middle">no copy</text>
+<path class="wave" d="M360 86L364 74H566L570 86M360 86L364 98H566L570 86"/>
+<text class="lab" x="465.0" y="91.0" text-anchor="middle">stale copy</text>
+<path class="wave" d="M570 86L574 74H656L660 86M570 86L574 98H656L660 86"/>
+<text class="lab" x="615.0" y="91.0" text-anchor="middle">no copy</text>
+<path class="wave" d="M660 86L664 74H740M660 86L664 98H740"/>
+<text class="lab" x="700.0" y="91.0" text-anchor="middle">new</text>
+<text class="" x="108" y="151.0" text-anchor="end">Memory</text>
+<path class="wave" d="M120 134H236L240 146M120 158H236L240 146"/>
+<text class="lab" x="180.0" y="151.0" text-anchor="middle">old data</text>
+<path class="changing" d="M240 146L244 134H416L420 146L416 158H244Z"/>
+<path class="wave" d="M240 146L244 134H416L420 146M240 146L244 158H416L420 146"/>
+<text class="" x="330.0" y="151.0" text-anchor="middle">being written</text>
+<path class="wave" d="M420 146L424 134H740M420 146L424 158H740"/>
+<text class="lab" x="580.0" y="151.0" text-anchor="middle">new data</text>
+<text class="" x="108" y="211.0" text-anchor="end">DMA engine</text>
+<line class="axis" x1="120" y1="218" x2="740" y2="218"/>
+<rect class="blank" x="240" y="194" width="180" height="24"/>
+<rect class="bar" x="240" y="194" width="180" height="24"/>
+<text class="" x="330" y="211" text-anchor="middle">writes the buffer</text>
+<line class="wave" x1="360" y1="134" x2="360" y2="104"/>
+<path class="dot" d="M360 98 L363.8 107 L356.2 107 Z"/>
+<text class="lab" x="368" y="121" text-anchor="start">speculative read</text>
+<line class="wave" x1="660" y1="134" x2="660" y2="104"/>
+<path class="dot" d="M660 98 L663.8 107 L656.2 107 Z"/>
+<text class="lab" x="668" y="121" text-anchor="start">fill</text>
+<text class="" x="240.0" y="248" text-anchor="middle">DMA starts</text>
+<text class="" x="420.0" y="248" text-anchor="middle">DMA ends</text>
+</svg>

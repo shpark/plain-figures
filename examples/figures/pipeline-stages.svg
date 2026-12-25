@@ -1,0 +1,85 @@
+<svg width="754" height="283" style="color:#000;--figure-bg:#fff" class="dia" viewBox="12 4 754 283" role="img" aria-labelledby="pipeline-stages-t pipeline-stages-d" xmlns="http://www.w3.org/2000/svg">
+<title id="pipeline-stages-t">Processor with five pipeline stages</title>
+<desc id="pipeline-stages-d">From left to right: the program counter and the instruction memory (fetch), the registers (decode), the ALU (execute), the data memory (memory) and a selector (write back). A pipeline register stands between each two stages. The selector takes the loaded data or the ALU result and sends it back to the registers. A dashed path leads the ALU result directly back to the ALU.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .key { fill: currentColor; fill-opacity: .28; stroke: none; }   /* the one term of a calculation that matters */
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+.dia .blue { --hue: var(--figure-blue, #2a7fc1); } .dia .orange { --hue: var(--figure-orange, #c77700); } .dia .red { --hue: var(--figure-red, #d0402b); }
+.dia path:is(.blue, .orange, .red) { stroke: var(--hue); } .dia path.bar:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; stroke: currentColor; }
+.dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
+.dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
+</style>
+<rect x="12" y="4" width="754" height="283" fill="#fff"/>
+<text class="name" x="97" y="24" text-anchor="middle">Fetch</text>
+<text class="name" x="281" y="24" text-anchor="middle">Decode</text>
+<text class="name" x="433" y="24" text-anchor="middle">Execute</text>
+<text class="name" x="585" y="24" text-anchor="middle">Memory</text>
+<text class="name" x="720" y="24" text-anchor="middle">Write back</text>
+<rect class="bar" x="198" y="40" width="14" height="154"/>
+<rect class="bar" x="350" y="40" width="14" height="154"/>
+<rect class="bar" x="502" y="40" width="14" height="154"/>
+<rect class="bar" x="654" y="40" width="14" height="154"/>
+<rect class="wave" x="20" y="75" width="40" height="70"/>
+<text x="40" y="115" text-anchor="middle">PC</text>
+<rect class="wave" x="84" y="75" width="90" height="70"/>
+<text x="129" y="106" text-anchor="middle">instruction</text>
+<text x="129" y="124" text-anchor="middle">memory</text>
+<rect class="wave" x="236" y="75" width="90" height="70"/>
+<text x="281" y="115" text-anchor="middle">registers</text>
+<rect class="wave" x="388" y="75" width="90" height="70"/>
+<text x="433" y="115" text-anchor="middle">ALU</text>
+<rect class="wave" x="540" y="75" width="90" height="70"/>
+<text x="585" y="106" text-anchor="middle">data</text>
+<text x="585" y="124" text-anchor="middle">memory</text>
+<rect class="wave" x="692" y="75" width="56" height="112"/>
+<text x="720" y="136" text-anchor="middle">select</text>
+<path class="wave" fill="none" d="M 60 110 L 78 110"/>
+<path class="dot" d="M84 110 L75 113.8 L75 106.2 Z"/>
+<path class="wave" fill="none" d="M 174 110 L 192 110"/>
+<path class="dot" d="M198 110 L189 113.8 L189 106.2 Z"/>
+<path class="wave" fill="none" d="M 212 110 L 230 110"/>
+<path class="dot" d="M236 110 L227 113.8 L227 106.2 Z"/>
+<path class="wave" fill="none" d="M 478 110 L 496 110"/>
+<path class="dot" d="M502 110 L493 113.8 L493 106.2 Z"/>
+<path class="wave" fill="none" d="M 516 110 L 534 110"/>
+<path class="dot" d="M540 110 L531 113.8 L531 106.2 Z"/>
+<path class="wave" fill="none" d="M 630 110 L 648 110"/>
+<path class="dot" d="M654 110 L645 113.8 L645 106.2 Z"/>
+<path class="wave" fill="none" d="M 668 110 L 686 110"/>
+<path class="dot" d="M692 110 L683 113.8 L683 106.2 Z"/>
+<path class="wave" fill="none" d="M 326 95 L 344 95"/>
+<path class="dot" d="M350 95 L341 98.8 L341 91.2 Z"/>
+<path class="wave" fill="none" d="M 364 95 L 382 95"/>
+<path class="dot" d="M388 95 L379 98.8 L379 91.2 Z"/>
+<path class="wave" fill="none" d="M 326 125 L 344 125"/>
+<path class="dot" d="M350 125 L341 128.8 L341 121.2 Z"/>
+<path class="wave" fill="none" d="M 364 125 L 382 125"/>
+<path class="dot" d="M388 125 L379 128.8 L379 121.2 Z"/>
+<circle class="dot" cx="526" cy="110" r="3"/>
+<path class="wave" fill="none" d="M 526 110 L 526 170 L 648 170"/>
+<path class="dot" d="M654 170 L645 173.8 L645 166.2 Z"/>
+<path class="wave" fill="none" d="M 668 170 L 686 170"/>
+<path class="dot" d="M692 170 L683 173.8 L683 166.2 Z"/>
+<circle class="dot" cx="526" cy="170" r="3"/>
+<path class="wave second" fill="none" d="M 526 170 L 526 210 L 433 210 L 433 151"/>
+<path class="dot" d="M433 145 L436.8 154 L429.2 154 Z"/>
+<text x="480" y="228" text-anchor="middle">forwarding</text>
+<path class="wave" fill="none" d="M 720 187 L 720 256 L 281 256 L 281 151"/>
+<path class="dot" d="M281 145 L284.8 154 L277.2 154 Z"/>
+<text x="500" y="274" text-anchor="middle">result for the registers</text>
+</svg>

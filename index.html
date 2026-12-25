@@ -1371,6 +1371,400 @@ a { color: inherit; }
 <figcaption>The converter is busy for 40 µs in every 1,000 µs, which is 4% of the time. The quiet interval from 80 to 1,000 µs is shortened at the two strokes on the time axis: not to scale. Illustrative values.</figcaption>
 </figure>
 
+<h2 id="processor">Processors, caches and address translation</h2>
+<p>Source: <a href="examples/processor.py">examples/processor.py</a></p>
+<h3>Processor with five pipeline stages</h3>
+<figure class="diagram" style="--min:675px">
+<svg class="dia" viewBox="12 4 754 283" style="max-width:754px" role="img" aria-labelledby="pipeline-stages-t pipeline-stages-d" xmlns="http://www.w3.org/2000/svg">
+<title id="pipeline-stages-t">Processor with five pipeline stages</title>
+<desc id="pipeline-stages-d">From left to right: the program counter and the instruction memory (fetch), the registers (decode), the ALU (execute), the data memory (memory) and a selector (write back). A pipeline register stands between each two stages. The selector takes the loaded data or the ALU result and sends it back to the registers. A dashed path leads the ALU result directly back to the ALU.</desc>
+<text class="name" x="97" y="24" text-anchor="middle">Fetch</text>
+<text class="name" x="281" y="24" text-anchor="middle">Decode</text>
+<text class="name" x="433" y="24" text-anchor="middle">Execute</text>
+<text class="name" x="585" y="24" text-anchor="middle">Memory</text>
+<text class="name" x="720" y="24" text-anchor="middle">Write back</text>
+<rect class="bar" x="198" y="40" width="14" height="154"/>
+<rect class="bar" x="350" y="40" width="14" height="154"/>
+<rect class="bar" x="502" y="40" width="14" height="154"/>
+<rect class="bar" x="654" y="40" width="14" height="154"/>
+<rect class="wave" x="20" y="75" width="40" height="70"/>
+<text x="40" y="115" text-anchor="middle">PC</text>
+<rect class="wave" x="84" y="75" width="90" height="70"/>
+<text x="129" y="106" text-anchor="middle">instruction</text>
+<text x="129" y="124" text-anchor="middle">memory</text>
+<rect class="wave" x="236" y="75" width="90" height="70"/>
+<text x="281" y="115" text-anchor="middle">registers</text>
+<rect class="wave" x="388" y="75" width="90" height="70"/>
+<text x="433" y="115" text-anchor="middle">ALU</text>
+<rect class="wave" x="540" y="75" width="90" height="70"/>
+<text x="585" y="106" text-anchor="middle">data</text>
+<text x="585" y="124" text-anchor="middle">memory</text>
+<rect class="wave" x="692" y="75" width="56" height="112"/>
+<text x="720" y="136" text-anchor="middle">select</text>
+<path class="wave" fill="none" d="M 60 110 L 78 110"/>
+<path class="dot" d="M84 110 L75 113.8 L75 106.2 Z"/>
+<path class="wave" fill="none" d="M 174 110 L 192 110"/>
+<path class="dot" d="M198 110 L189 113.8 L189 106.2 Z"/>
+<path class="wave" fill="none" d="M 212 110 L 230 110"/>
+<path class="dot" d="M236 110 L227 113.8 L227 106.2 Z"/>
+<path class="wave" fill="none" d="M 478 110 L 496 110"/>
+<path class="dot" d="M502 110 L493 113.8 L493 106.2 Z"/>
+<path class="wave" fill="none" d="M 516 110 L 534 110"/>
+<path class="dot" d="M540 110 L531 113.8 L531 106.2 Z"/>
+<path class="wave" fill="none" d="M 630 110 L 648 110"/>
+<path class="dot" d="M654 110 L645 113.8 L645 106.2 Z"/>
+<path class="wave" fill="none" d="M 668 110 L 686 110"/>
+<path class="dot" d="M692 110 L683 113.8 L683 106.2 Z"/>
+<path class="wave" fill="none" d="M 326 95 L 344 95"/>
+<path class="dot" d="M350 95 L341 98.8 L341 91.2 Z"/>
+<path class="wave" fill="none" d="M 364 95 L 382 95"/>
+<path class="dot" d="M388 95 L379 98.8 L379 91.2 Z"/>
+<path class="wave" fill="none" d="M 326 125 L 344 125"/>
+<path class="dot" d="M350 125 L341 128.8 L341 121.2 Z"/>
+<path class="wave" fill="none" d="M 364 125 L 382 125"/>
+<path class="dot" d="M388 125 L379 128.8 L379 121.2 Z"/>
+<circle class="dot" cx="526" cy="110" r="3"/>
+<path class="wave" fill="none" d="M 526 110 L 526 170 L 648 170"/>
+<path class="dot" d="M654 170 L645 173.8 L645 166.2 Z"/>
+<path class="wave" fill="none" d="M 668 170 L 686 170"/>
+<path class="dot" d="M692 170 L683 173.8 L683 166.2 Z"/>
+<circle class="dot" cx="526" cy="170" r="3"/>
+<path class="wave second" fill="none" d="M 526 170 L 526 210 L 433 210 L 433 151"/>
+<path class="dot" d="M433 145 L436.8 154 L429.2 154 Z"/>
+<text x="480" y="228" text-anchor="middle">forwarding</text>
+<path class="wave" fill="none" d="M 720 187 L 720 256 L 281 256 L 281 151"/>
+<path class="dot" d="M281 145 L284.8 154 L277.2 154 Z"/>
+<text x="500" y="274" text-anchor="middle">result for the registers</text>
+</svg>
+<figcaption>Grey bars: pipeline registers. At a clock edge, each instruction moves on to the next stage. Dashed: forwarding, so that the next instruction can use an ALU result before it is in the registers. Simplified: control signals, branches and forwarding from later stages are not drawn.</figcaption>
+</figure>
+
+<h3>Four instructions in a five-stage pipeline</h3>
+<figure class="diagram" style="--min:616px">
+<svg class="dia" viewBox="41 4 688 249" style="max-width:688px" role="img" aria-labelledby="pipeline-cycles-t pipeline-cycles-d" xmlns="http://www.w3.org/2000/svg">
+<title id="pipeline-cycles-t">Four instructions in a five-stage pipeline</title>
+<desc id="pipeline-cycles-d">Clock cycles 1 to 9. The load passes the stages F, D, E, M and W in cycles 1 to 5. The add needs the loaded value, so it waits in D for cycle 4 and executes in cycle 5. The sub behind it waits in F for cycle 4. The add ends in cycle 7, the sub in cycle 8 and the or in cycle 9.</desc>
+<text class="num" x="210" y="24" text-anchor="middle">1</text>
+<text class="num" x="270" y="24" text-anchor="middle">2</text>
+<text class="num" x="330" y="24" text-anchor="middle">3</text>
+<text class="num" x="390" y="24" text-anchor="middle">4</text>
+<text class="num" x="450" y="24" text-anchor="middle">5</text>
+<text class="num" x="510" y="24" text-anchor="middle">6</text>
+<text class="num" x="570" y="24" text-anchor="middle">7</text>
+<text class="num" x="630" y="24" text-anchor="middle">8</text>
+<text class="num" x="690" y="24" text-anchor="middle">9</text>
+<text class="num" x="168" y="24" text-anchor="end">clock cycle</text>
+<path class="grid" fill="none" d="M 180 34 L 180 244"/>
+<path class="grid" fill="none" d="M 240 34 L 240 244"/>
+<path class="grid" fill="none" d="M 300 34 L 300 244"/>
+<path class="grid" fill="none" d="M 360 34 L 360 244"/>
+<path class="grid" fill="none" d="M 420 34 L 420 244"/>
+<path class="grid" fill="none" d="M 480 34 L 480 244"/>
+<path class="grid" fill="none" d="M 540 34 L 540 244"/>
+<path class="grid" fill="none" d="M 600 34 L 600 244"/>
+<path class="grid" fill="none" d="M 660 34 L 660 244"/>
+<path class="grid" fill="none" d="M 720 34 L 720 244"/>
+<text x="168" y="64" text-anchor="end">load r1</text>
+<rect class="blank" x="180" y="44" width="60" height="30"/>
+<rect class="wave" x="180" y="44" width="60" height="30"/>
+<text x="210" y="64" text-anchor="middle">F</text>
+<rect class="blank" x="240" y="44" width="60" height="30"/>
+<rect class="wave" x="240" y="44" width="60" height="30"/>
+<text x="270" y="64" text-anchor="middle">D</text>
+<rect class="blank" x="300" y="44" width="60" height="30"/>
+<rect class="wave" x="300" y="44" width="60" height="30"/>
+<text x="330" y="64" text-anchor="middle">E</text>
+<rect class="blank" x="360" y="44" width="60" height="30"/>
+<rect class="wave" x="360" y="44" width="60" height="30"/>
+<text x="390" y="64" text-anchor="middle">M</text>
+<rect class="blank" x="420" y="44" width="60" height="30"/>
+<rect class="wave" x="420" y="44" width="60" height="30"/>
+<text x="450" y="64" text-anchor="middle">W</text>
+<text x="168" y="118" text-anchor="end">add r2 = r1 + r3</text>
+<rect class="blank" x="240" y="98" width="60" height="30"/>
+<rect class="wave" x="240" y="98" width="60" height="30"/>
+<text x="270" y="118" text-anchor="middle">F</text>
+<rect class="blank" x="300" y="98" width="60" height="30"/>
+<rect class="wave" x="300" y="98" width="60" height="30"/>
+<text x="330" y="118" text-anchor="middle">D</text>
+<rect class="blank" x="360" y="98" width="60" height="30"/>
+<rect class="bar" x="360" y="98" width="60" height="30"/>
+<text x="390" y="118" text-anchor="middle">D</text>
+<rect class="blank" x="420" y="98" width="60" height="30"/>
+<rect class="wave" x="420" y="98" width="60" height="30"/>
+<text x="450" y="118" text-anchor="middle">E</text>
+<rect class="blank" x="480" y="98" width="60" height="30"/>
+<rect class="wave" x="480" y="98" width="60" height="30"/>
+<text x="510" y="118" text-anchor="middle">M</text>
+<rect class="blank" x="540" y="98" width="60" height="30"/>
+<rect class="wave" x="540" y="98" width="60" height="30"/>
+<text x="570" y="118" text-anchor="middle">W</text>
+<text x="168" y="172" text-anchor="end">sub r4 = r5 - r6</text>
+<rect class="blank" x="300" y="152" width="60" height="30"/>
+<rect class="wave" x="300" y="152" width="60" height="30"/>
+<text x="330" y="172" text-anchor="middle">F</text>
+<rect class="blank" x="360" y="152" width="60" height="30"/>
+<rect class="bar" x="360" y="152" width="60" height="30"/>
+<text x="390" y="172" text-anchor="middle">F</text>
+<rect class="blank" x="420" y="152" width="60" height="30"/>
+<rect class="wave" x="420" y="152" width="60" height="30"/>
+<text x="450" y="172" text-anchor="middle">D</text>
+<rect class="blank" x="480" y="152" width="60" height="30"/>
+<rect class="wave" x="480" y="152" width="60" height="30"/>
+<text x="510" y="172" text-anchor="middle">E</text>
+<rect class="blank" x="540" y="152" width="60" height="30"/>
+<rect class="wave" x="540" y="152" width="60" height="30"/>
+<text x="570" y="172" text-anchor="middle">M</text>
+<rect class="blank" x="600" y="152" width="60" height="30"/>
+<rect class="wave" x="600" y="152" width="60" height="30"/>
+<text x="630" y="172" text-anchor="middle">W</text>
+<text x="168" y="226" text-anchor="end">or r7 = r8 | r9</text>
+<rect class="blank" x="420" y="206" width="60" height="30"/>
+<rect class="wave" x="420" y="206" width="60" height="30"/>
+<text x="450" y="226" text-anchor="middle">F</text>
+<rect class="blank" x="480" y="206" width="60" height="30"/>
+<rect class="wave" x="480" y="206" width="60" height="30"/>
+<text x="510" y="226" text-anchor="middle">D</text>
+<rect class="blank" x="540" y="206" width="60" height="30"/>
+<rect class="wave" x="540" y="206" width="60" height="30"/>
+<text x="570" y="226" text-anchor="middle">E</text>
+<rect class="blank" x="600" y="206" width="60" height="30"/>
+<rect class="wave" x="600" y="206" width="60" height="30"/>
+<text x="630" y="226" text-anchor="middle">M</text>
+<rect class="blank" x="660" y="206" width="60" height="30"/>
+<rect class="wave" x="660" y="206" width="60" height="30"/>
+<text x="690" y="226" text-anchor="middle">W</text>
+<path class="wave" fill="none" d="M 420 74 L 420 92"/>
+<path class="dot" d="M420 98 L416.2 89 L423.8 89 Z"/>
+<text class="lab" x="430" y="91" text-anchor="start">r1</text>
+</svg>
+<figcaption>F fetch, D decode, E execute, M memory, W write back. Grey: waiting. The add needs r1, which leaves the memory stage at the end of cycle 4. It waits for one cycle, and so does everything behind it: 9 cycles instead of 8.</figcaption>
+</figure>
+
+<h3>Page-table walk through four levels</h3>
+<figure class="diagram" style="--min:659px">
+<svg class="dia" viewBox="-71 -50 736 253" style="max-width:736px" role="img" aria-labelledby="page-walk-t page-walk-d" xmlns="http://www.w3.org/2000/svg">
+<title id="page-walk-t">Page-table walk through four levels</title>
+<desc id="page-walk-d">The root register points to the L0 table at 0x8000_0000. Its entry 1 points to the L1 table at 0x8000_1000. Entry 5 there points to the L2 table at 0x8000_2000, entry 3 to the L3 table at 0x8000_3000, and entry 26 to the page at 0x9ABC_D000. With the offset 0xABC, the physical address is 0x9ABC_DABC.</desc>
+<text x="-34" y="19" text-anchor="end">root</text>
+<path class="wave" fill="none" d="M -28 14 L -6 14"/>
+<path class="dot" d="M0 14 L-9 17.8 L-9 10.2 Z"/>
+<text class="name" x="52" y="-30" text-anchor="middle">L0 table</text>
+<text class="num" x="52" y="-10" text-anchor="middle">0x8000_0000</text>
+<rect class="wave" x="0" y="0" width="104" height="170"/>
+<rect class="bar" x="0" y="30" width="104" height="30"/>
+<text x="52" y="50" text-anchor="middle">entry 1</text>
+<text class="num" x="52" y="190" text-anchor="middle">0x8000_0008</text>
+<path class="wave" fill="none" d="M 104 45 L 121 45 L 121 14 L 132 14"/>
+<path class="dot" d="M138 14 L129 17.8 L129 10.2 Z"/>
+<text class="name" x="190" y="-30" text-anchor="middle">L1 table</text>
+<text class="num" x="190" y="-10" text-anchor="middle">0x8000_1000</text>
+<rect class="wave" x="138" y="0" width="104" height="170"/>
+<rect class="bar" x="138" y="74" width="104" height="30"/>
+<text x="190" y="94" text-anchor="middle">entry 5</text>
+<text class="num" x="190" y="190" text-anchor="middle">0x8000_1028</text>
+<path class="wave" fill="none" d="M 242 89 L 259 89 L 259 14 L 270 14"/>
+<path class="dot" d="M276 14 L267 17.8 L267 10.2 Z"/>
+<text class="name" x="328" y="-30" text-anchor="middle">L2 table</text>
+<text class="num" x="328" y="-10" text-anchor="middle">0x8000_2000</text>
+<rect class="wave" x="276" y="0" width="104" height="170"/>
+<rect class="bar" x="276" y="52" width="104" height="30"/>
+<text x="328" y="72" text-anchor="middle">entry 3</text>
+<text class="num" x="328" y="190" text-anchor="middle">0x8000_2018</text>
+<path class="wave" fill="none" d="M 380 67 L 397 67 L 397 14 L 408 14"/>
+<path class="dot" d="M414 14 L405 17.8 L405 10.2 Z"/>
+<text class="name" x="466" y="-30" text-anchor="middle">L3 table</text>
+<text class="num" x="466" y="-10" text-anchor="middle">0x8000_3000</text>
+<rect class="wave" x="414" y="0" width="104" height="170"/>
+<rect class="bar" x="414" y="108" width="104" height="30"/>
+<text x="466" y="128" text-anchor="middle">entry 26</text>
+<text class="num" x="466" y="190" text-anchor="middle">0x8000_30D0</text>
+<path class="wave" fill="none" d="M 518 123 L 535 123 L 535 14 L 546 14"/>
+<path class="dot" d="M552 14 L543 17.8 L543 10.2 Z"/>
+<text class="name" x="604" y="-30" text-anchor="middle">4 KB page</text>
+<text class="num" x="604" y="-10" text-anchor="middle">0x9ABC_D000</text>
+<rect class="wave" x="552" y="0" width="104" height="170"/>
+<rect class="bar" x="552" y="86" width="104" height="30"/>
+<text x="604" y="106" text-anchor="middle">+ 0xABC</text>
+<text class="num" x="604" y="190" text-anchor="middle">0x9ABC_DABC</text>
+</svg>
+<figcaption>Root: the register that holds the address of the first table. Virtual address 0x0081_4061_AABC, with pages of 4 KB. Each entry (grey) holds the address of the next table, and the last one that of the page. Below each table: the address that is read. Illustrative addresses, not to scale.</figcaption>
+</figure>
+
+<h3>TLB shootdown on three cores</h3>
+<figure class="diagram" style="--min:680px">
+<svg class="dia" viewBox="0 0 760 172" role="img" aria-labelledby="tlb-shootdown-t tlb-shootdown-d" xmlns="http://www.w3.org/2000/svg">
+<title id="tlb-shootdown-t">TLB shootdown on three cores</title>
+<desc id="tlb-shootdown-d">Core 0 changes a page table, executes a fence and interrupts cores 1 and 2. Then it removes its own TLB entry and waits. Cores 1 and 2 remove their entries and report back. Core 0 goes on after the last report.</desc>
+<text class="" x="108" y="31.0" text-anchor="end">Core 1</text>
+<line class="axis" x1="120" y1="38" x2="740" y2="38"/>
+<rect class="blank" x="378.3" y="14" width="124" height="24"/>
+<rect class="bar" x="378.3" y="14" width="124" height="24"/>
+<text class="" x="440.3" y="31" text-anchor="middle">flush entry</text>
+<text class="" x="108" y="91.0" text-anchor="end">Core 0</text>
+<line class="axis" x1="120" y1="98" x2="740" y2="98"/>
+<rect class="blank" x="120" y="74" width="113.7" height="24"/>
+<rect class="bar" x="120" y="74" width="113.7" height="24"/>
+<text class="" x="176.8" y="91" text-anchor="middle">new entry</text>
+<rect class="blank" x="233.7" y="74" width="82.6" height="24"/>
+<rect class="bar" x="233.7" y="74" width="82.6" height="24"/>
+<text class="" x="275" y="91" text-anchor="middle">fence</text>
+<rect class="blank" x="316.3" y="74" width="124" height="24"/>
+<rect class="bar" x="316.3" y="74" width="124" height="24"/>
+<text class="" x="378.3" y="91" text-anchor="middle">flush entry</text>
+<rect class="blank" x="440.3" y="74" width="165.4" height="24"/>
+<rect class="wave" x="440.3" y="74" width="165.4" height="24"/>
+<text class="" x="523" y="91" text-anchor="middle">waits for both</text>
+<rect class="blank" x="605.7" y="74" width="134.3" height="24"/>
+<rect class="bar" x="605.7" y="74" width="134.3" height="24"/>
+<text class="" x="672.9" y="91" text-anchor="middle">goes on</text>
+<text class="" x="108" y="151.0" text-anchor="end">Core 2</text>
+<line class="axis" x1="120" y1="158" x2="740" y2="158"/>
+<rect class="blank" x="409.3" y="134" width="144.7" height="24"/>
+<rect class="bar" x="409.3" y="134" width="144.7" height="24"/>
+<text class="" x="481.6" y="151" text-anchor="middle">flush entry</text>
+<line class="wave" x1="316.3" y1="74" x2="373.1" y2="41"/>
+<path class="dot" d="M378.3 38 L372.4 45.8 L368.6 39.2 Z"/>
+<text class="lab" x="329" y="61" text-anchor="end">interrupt</text>
+<line class="wave" x1="316.3" y1="98" x2="403.7" y2="131.8"/>
+<path class="dot" d="M409.3 134 L399.5 134.3 L402.3 127.2 Z"/>
+<text class="lab" x="339.3" y="121" text-anchor="end">interrupt</text>
+<line class="wave" x1="502.3" y1="38" x2="529.4" y2="69.5"/>
+<path class="dot" d="M533.3 74 L524.5 69.7 L530.3 64.7 Z"/>
+<text class="lab" x="531" y="61" text-anchor="start">done</text>
+<line class="wave" x1="554" y1="134" x2="600.8" y2="101.4"/>
+<path class="dot" d="M605.7 98 L600.5 106.3 L596.1 100 Z"/>
+<text class="lab" x="596.5" y="121" text-anchor="start">done</text>
+</svg>
+<figcaption>Each core may hold a copy of the old translation in its TLB. Core 0 may use the page again only after every core has removed its copy. Grey: running. Empty box: waiting. Order only, not to scale.</figcaption>
+</figure>
+
+<h3>Why a receive buffer is invalidated twice</h3>
+<figure class="diagram" style="--min:680px">
+<svg class="dia" viewBox="0 0 760 270" role="img" aria-labelledby="dma-cache-t dma-cache-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dma-cache-t">Why a receive buffer is invalidated twice</title>
+<desc id="dma-cache-d">The CPU invalidates the buffer in its cache and starts the DMA. While the DMA engine writes the buffer, a speculative read brings old data from memory into the cache. After the DMA has finished, the CPU invalidates the buffer again and then reads the new data from memory.</desc>
+<line class="guide" x1="420.0" y1="5" x2="420.0" y2="230"/>
+<line class="guide" x1="240.0" y1="5" x2="240.0" y2="230"/>
+<text class="" x="108" y="31.0" text-anchor="end">CPU</text>
+<line class="axis" x1="120" y1="38" x2="740" y2="38"/>
+<rect class="blank" x="120" y="14" width="100" height="24"/>
+<rect class="bar" x="120" y="14" width="100" height="24"/>
+<text class="" x="170" y="31" text-anchor="middle">invalidate</text>
+<rect class="blank" x="490" y="14" width="100" height="24"/>
+<rect class="bar" x="490" y="14" width="100" height="24"/>
+<text class="" x="540" y="31" text-anchor="middle">invalidate</text>
+<rect class="blank" x="640" y="14" width="90" height="24"/>
+<rect class="bar" x="640" y="14" width="90" height="24"/>
+<text class="" x="685" y="31" text-anchor="middle">read</text>
+<text class="" x="108" y="91.0" text-anchor="end">Cache</text>
+<path class="wave" d="M120 74H196L200 86M120 98H196L200 86"/>
+<text class="lab" x="160.0" y="91.0" text-anchor="middle">old</text>
+<path class="wave" d="M200 86L204 74H356L360 86M200 86L204 98H356L360 86"/>
+<text class="lab" x="280.0" y="91.0" text-anchor="middle">no copy</text>
+<path class="wave" d="M360 86L364 74H566L570 86M360 86L364 98H566L570 86"/>
+<text class="lab" x="465.0" y="91.0" text-anchor="middle">stale copy</text>
+<path class="wave" d="M570 86L574 74H656L660 86M570 86L574 98H656L660 86"/>
+<text class="lab" x="615.0" y="91.0" text-anchor="middle">no copy</text>
+<path class="wave" d="M660 86L664 74H740M660 86L664 98H740"/>
+<text class="lab" x="700.0" y="91.0" text-anchor="middle">new</text>
+<text class="" x="108" y="151.0" text-anchor="end">Memory</text>
+<path class="wave" d="M120 134H236L240 146M120 158H236L240 146"/>
+<text class="lab" x="180.0" y="151.0" text-anchor="middle">old data</text>
+<path class="changing" style="stroke:none" d="M240 146L244 134H416L420 146L416 158H244Z"/>
+<path class="wave" d="M240 146L244 134H416L420 146M240 146L244 158H416L420 146"/>
+<text class="" x="330.0" y="151.0" text-anchor="middle">being written</text>
+<path class="wave" d="M420 146L424 134H740M420 146L424 158H740"/>
+<text class="lab" x="580.0" y="151.0" text-anchor="middle">new data</text>
+<text class="" x="108" y="211.0" text-anchor="end">DMA engine</text>
+<line class="axis" x1="120" y1="218" x2="740" y2="218"/>
+<rect class="blank" x="240" y="194" width="180" height="24"/>
+<rect class="bar" x="240" y="194" width="180" height="24"/>
+<text class="" x="330" y="211" text-anchor="middle">writes the buffer</text>
+<line class="wave" x1="360" y1="134" x2="360" y2="104"/>
+<path class="dot" d="M360 98 L363.8 107 L356.2 107 Z"/>
+<text class="lab" x="368" y="121" text-anchor="start">speculative read</text>
+<line class="wave" x1="660" y1="134" x2="660" y2="104"/>
+<path class="dot" d="M660 98 L663.8 107 L656.2 107 Z"/>
+<text class="lab" x="668" y="121" text-anchor="start">fill</text>
+<text class="" x="240.0" y="248" text-anchor="middle">DMA starts</text>
+<text class="" x="420.0" y="248" text-anchor="middle">DMA ends</text>
+</svg>
+<figcaption>The CPU can read ahead by itself (speculative read), here just before the new data arrives. Without the second invalidate it would use the stale copy. The first one makes sure that no old line is written over the new data. Grey: working, or being written. For a cache that hardware does not keep coherent with DMA. Order only, not to scale.</figcaption>
+</figure>
+
+<h3>Acquire and release around a critical section</h3>
+<figure class="diagram" style="--min:461px">
+<svg class="dia" viewBox="-111 -8 515 337" style="max-width:515px" role="img" aria-labelledby="acquire-release-t acquire-release-d" xmlns="http://www.w3.org/2000/svg">
+<title id="acquire-release-t">Acquire and release around a critical section</title>
+<desc id="acquire-release-d">Program order from top to bottom: earlier accesses, acquire, critical section, release, later accesses. Earlier accesses may move down past the acquire into the critical section, and later ones may move up past the release into it. Accesses of the critical section can move neither up past the acquire nor down past the release.</desc>
+<rect class="wave" x="0" y="0" width="250" height="44"/>
+<text x="125" y="27" text-anchor="middle">earlier loads and stores</text>
+<rect class="wave" x="0" y="120" width="250" height="80"/>
+<text x="125" y="156" text-anchor="middle">loads and stores of</text>
+<text x="125" y="174" text-anchor="middle">the critical section</text>
+<rect class="wave" x="0" y="276" width="250" height="44"/>
+<text x="125" y="303" text-anchor="middle">later loads and stores</text>
+<rect class="bar" x="0" y="64" width="250" height="36"/>
+<text x="125" y="87" text-anchor="middle">acquire</text>
+<rect class="bar" x="0" y="220" width="250" height="36"/>
+<text x="125" y="243" text-anchor="middle">release</text>
+<path class="wave" fill="none" d="M 0 22 L -40 22 L -40 140 L -6 140"/>
+<path class="dot" d="M0 140 L-9 143.8 L-9 136.2 Z"/>
+<text x="-52" y="86" text-anchor="end">allowed</text>
+<path class="wave" fill="none" d="M 0 298 L -40 298 L -40 180 L -6 180"/>
+<path class="dot" d="M0 180 L-9 183.8 L-9 176.2 Z"/>
+<text x="-52" y="244" text-anchor="end">allowed</text>
+<path class="wave" fill="none" d="M 250 140 L 290 140 L 290 88"/>
+<path class="dot" d="M290 82 L293.8 91 L286.2 91 Z"/>
+<path class="wave" fill="none" d="M 276 82 L 304 82"/>
+<text x="314" y="87" text-anchor="start">not allowed</text>
+<path class="wave" fill="none" d="M 250 180 L 290 180 L 290 232"/>
+<path class="dot" d="M290 238 L286.2 229 L293.8 229 Z"/>
+<path class="wave" fill="none" d="M 276 238 L 304 238"/>
+<text x="314" y="243" text-anchor="start">not allowed</text>
+</svg>
+<figcaption>Loads and stores can move into the critical section (left), but not out of it (right: the arrows end at a bar). Program order runs from top to bottom.</figcaption>
+</figure>
+
+<h3>Names for parts of one 128-bit vector register</h3>
+<figure class="diagram" style="--min:578px">
+<svg class="dia" viewBox="-27 -29 646 236" style="max-width:646px" role="img" aria-labelledby="vector-views-t vector-views-d" xmlns="http://www.w3.org/2000/svg">
+<title id="vector-views-t">Names for parts of one 128-bit vector register</title>
+<desc id="vector-views-d">Q is all 128 bits, D bits 63 to 0, S bits 31 to 0, H bits 15 to 0 and B bits 7 to 0. A write to a smaller part sets all higher bits to zero.</desc>
+<text class="small" x="3" y="-9" text-anchor="start">127</text>
+<text class="small" x="193" y="-9" text-anchor="start">63</text>
+<text class="small" x="343" y="-9" text-anchor="start">31</text>
+<text class="small" x="453" y="-9" text-anchor="start">15</text>
+<text class="small" x="533" y="-9" text-anchor="start">7</text>
+<text class="small" x="607" y="-9" text-anchor="end">0</text>
+<text class="name" x="-12" y="20" text-anchor="end">Q</text>
+<rect class="wave" x="0" y="0" width="610" height="30"/>
+<text x="305" y="20" text-anchor="middle">128 bits</text>
+<text class="name" x="-12" y="62" text-anchor="end">D</text>
+<rect class="bar" x="0" y="42" width="190" height="30"/>
+<text x="95" y="62" text-anchor="middle">zero</text>
+<rect class="wave" x="190" y="42" width="420" height="30"/>
+<text x="400" y="62" text-anchor="middle">64 bits</text>
+<text class="name" x="-12" y="104" text-anchor="end">S</text>
+<rect class="bar" x="0" y="84" width="340" height="30"/>
+<text x="170" y="104" text-anchor="middle">zero</text>
+<rect class="wave" x="340" y="84" width="270" height="30"/>
+<text x="475" y="104" text-anchor="middle">32 bits</text>
+<text class="name" x="-12" y="146" text-anchor="end">H</text>
+<rect class="bar" x="0" y="126" width="450" height="30"/>
+<text x="225" y="146" text-anchor="middle">zero</text>
+<rect class="wave" x="450" y="126" width="160" height="30"/>
+<text x="530" y="146" text-anchor="middle">16 bits</text>
+<text class="name" x="-12" y="188" text-anchor="end">B</text>
+<rect class="bar" x="0" y="168" width="530" height="30"/>
+<text x="265" y="188" text-anchor="middle">zero</text>
+<rect class="wave" x="530" y="168" width="80" height="30"/>
+<text x="570" y="188" text-anchor="middle">8 bits</text>
+</svg>
+<figcaption>One register of a 64-bit Arm core. Empty: the bits that belong to the name. Grey: the bits that a write to it sets to zero. Not to scale.</figcaption>
+</figure>
+
 <h2 id="circuits">Circuits</h2>
 <p>Source: <a href="examples/circuits.py">examples/circuits.py</a></p>
 <h3>RC low-pass filter</h3>

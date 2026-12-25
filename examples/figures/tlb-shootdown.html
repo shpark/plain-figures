@@ -1,0 +1,46 @@
+<figure class="diagram" style="--min:680px">
+<svg class="dia" viewBox="0 0 760 172" role="img" aria-labelledby="tlb-shootdown-t tlb-shootdown-d" xmlns="http://www.w3.org/2000/svg">
+<title id="tlb-shootdown-t">TLB shootdown on three cores</title>
+<desc id="tlb-shootdown-d">Core 0 changes a page table, executes a fence and interrupts cores 1 and 2. Then it removes its own TLB entry and waits. Cores 1 and 2 remove their entries and report back. Core 0 goes on after the last report.</desc>
+<text class="" x="108" y="31.0" text-anchor="end">Core 1</text>
+<line class="axis" x1="120" y1="38" x2="740" y2="38"/>
+<rect class="blank" x="378.3" y="14" width="124" height="24"/>
+<rect class="bar" x="378.3" y="14" width="124" height="24"/>
+<text class="" x="440.3" y="31" text-anchor="middle">flush entry</text>
+<text class="" x="108" y="91.0" text-anchor="end">Core 0</text>
+<line class="axis" x1="120" y1="98" x2="740" y2="98"/>
+<rect class="blank" x="120" y="74" width="113.7" height="24"/>
+<rect class="bar" x="120" y="74" width="113.7" height="24"/>
+<text class="" x="176.8" y="91" text-anchor="middle">new entry</text>
+<rect class="blank" x="233.7" y="74" width="82.6" height="24"/>
+<rect class="bar" x="233.7" y="74" width="82.6" height="24"/>
+<text class="" x="275" y="91" text-anchor="middle">fence</text>
+<rect class="blank" x="316.3" y="74" width="124" height="24"/>
+<rect class="bar" x="316.3" y="74" width="124" height="24"/>
+<text class="" x="378.3" y="91" text-anchor="middle">flush entry</text>
+<rect class="blank" x="440.3" y="74" width="165.4" height="24"/>
+<rect class="wave" x="440.3" y="74" width="165.4" height="24"/>
+<text class="" x="523" y="91" text-anchor="middle">waits for both</text>
+<rect class="blank" x="605.7" y="74" width="134.3" height="24"/>
+<rect class="bar" x="605.7" y="74" width="134.3" height="24"/>
+<text class="" x="672.9" y="91" text-anchor="middle">goes on</text>
+<text class="" x="108" y="151.0" text-anchor="end">Core 2</text>
+<line class="axis" x1="120" y1="158" x2="740" y2="158"/>
+<rect class="blank" x="409.3" y="134" width="144.7" height="24"/>
+<rect class="bar" x="409.3" y="134" width="144.7" height="24"/>
+<text class="" x="481.6" y="151" text-anchor="middle">flush entry</text>
+<line class="wave" x1="316.3" y1="74" x2="373.1" y2="41"/>
+<path class="dot" d="M378.3 38 L372.4 45.8 L368.6 39.2 Z"/>
+<text class="lab" x="329" y="61" text-anchor="end">interrupt</text>
+<line class="wave" x1="316.3" y1="98" x2="403.7" y2="131.8"/>
+<path class="dot" d="M409.3 134 L399.5 134.3 L402.3 127.2 Z"/>
+<text class="lab" x="339.3" y="121" text-anchor="end">interrupt</text>
+<line class="wave" x1="502.3" y1="38" x2="529.4" y2="69.5"/>
+<path class="dot" d="M533.3 74 L524.5 69.7 L530.3 64.7 Z"/>
+<text class="lab" x="531" y="61" text-anchor="start">done</text>
+<line class="wave" x1="554" y1="134" x2="600.8" y2="101.4"/>
+<path class="dot" d="M605.7 98 L600.5 106.3 L596.1 100 Z"/>
+<text class="lab" x="596.5" y="121" text-anchor="start">done</text>
+</svg>
+<figcaption>Each core may hold a copy of the old translation in its TLB. Core 0 may use the page again only after every core has removed its copy. Grey: running. Empty box: waiting. Order only, not to scale.</figcaption>
+</figure>

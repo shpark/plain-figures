@@ -1,0 +1,53 @@
+<svg width="515" height="337" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-111 -8 515 337" role="img" aria-labelledby="acquire-release-t acquire-release-d" xmlns="http://www.w3.org/2000/svg">
+<title id="acquire-release-t">Acquire and release around a critical section</title>
+<desc id="acquire-release-d">Program order from top to bottom: earlier accesses, acquire, critical section, release, later accesses. Earlier accesses may move down past the acquire into the critical section, and later ones may move up past the release into it. Accesses of the critical section can move neither up past the acquire nor down past the release.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .key { fill: currentColor; fill-opacity: .28; stroke: none; }   /* the one term of a calculation that matters */
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+.dia .blue { --hue: var(--figure-blue, #2a7fc1); } .dia .orange { --hue: var(--figure-orange, #c77700); } .dia .red { --hue: var(--figure-red, #d0402b); }
+.dia path:is(.blue, .orange, .red) { stroke: var(--hue); } .dia path.bar:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; stroke: currentColor; }
+.dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
+.dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
+</style>
+<rect x="-111" y="-8" width="515" height="337" fill="#fff"/>
+<rect class="wave" x="0" y="0" width="250" height="44"/>
+<text x="125" y="27" text-anchor="middle">earlier loads and stores</text>
+<rect class="wave" x="0" y="120" width="250" height="80"/>
+<text x="125" y="156" text-anchor="middle">loads and stores of</text>
+<text x="125" y="174" text-anchor="middle">the critical section</text>
+<rect class="wave" x="0" y="276" width="250" height="44"/>
+<text x="125" y="303" text-anchor="middle">later loads and stores</text>
+<rect class="bar" x="0" y="64" width="250" height="36"/>
+<text x="125" y="87" text-anchor="middle">acquire</text>
+<rect class="bar" x="0" y="220" width="250" height="36"/>
+<text x="125" y="243" text-anchor="middle">release</text>
+<path class="wave" fill="none" d="M 0 22 L -40 22 L -40 140 L -6 140"/>
+<path class="dot" d="M0 140 L-9 143.8 L-9 136.2 Z"/>
+<text x="-52" y="86" text-anchor="end">allowed</text>
+<path class="wave" fill="none" d="M 0 298 L -40 298 L -40 180 L -6 180"/>
+<path class="dot" d="M0 180 L-9 183.8 L-9 176.2 Z"/>
+<text x="-52" y="244" text-anchor="end">allowed</text>
+<path class="wave" fill="none" d="M 250 140 L 290 140 L 290 88"/>
+<path class="dot" d="M290 82 L293.8 91 L286.2 91 Z"/>
+<path class="wave" fill="none" d="M 276 82 L 304 82"/>
+<text x="314" y="87" text-anchor="start">not allowed</text>
+<path class="wave" fill="none" d="M 250 180 L 290 180 L 290 232"/>
+<path class="dot" d="M290 238 L286.2 229 L293.8 229 Z"/>
+<path class="wave" fill="none" d="M 276 238 L 304 238"/>
+<text x="314" y="243" text-anchor="start">not allowed</text>
+</svg>

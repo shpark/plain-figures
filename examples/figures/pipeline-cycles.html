@@ -1,0 +1,100 @@
+<figure class="diagram" style="--min:616px">
+<svg class="dia" viewBox="41 4 688 249" style="max-width:688px" role="img" aria-labelledby="pipeline-cycles-t pipeline-cycles-d" xmlns="http://www.w3.org/2000/svg">
+<title id="pipeline-cycles-t">Four instructions in a five-stage pipeline</title>
+<desc id="pipeline-cycles-d">Clock cycles 1 to 9. The load passes the stages F, D, E, M and W in cycles 1 to 5. The add needs the loaded value, so it waits in D for cycle 4 and executes in cycle 5. The sub behind it waits in F for cycle 4. The add ends in cycle 7, the sub in cycle 8 and the or in cycle 9.</desc>
+<text class="num" x="210" y="24" text-anchor="middle">1</text>
+<text class="num" x="270" y="24" text-anchor="middle">2</text>
+<text class="num" x="330" y="24" text-anchor="middle">3</text>
+<text class="num" x="390" y="24" text-anchor="middle">4</text>
+<text class="num" x="450" y="24" text-anchor="middle">5</text>
+<text class="num" x="510" y="24" text-anchor="middle">6</text>
+<text class="num" x="570" y="24" text-anchor="middle">7</text>
+<text class="num" x="630" y="24" text-anchor="middle">8</text>
+<text class="num" x="690" y="24" text-anchor="middle">9</text>
+<text class="num" x="168" y="24" text-anchor="end">clock cycle</text>
+<path class="grid" fill="none" d="M 180 34 L 180 244"/>
+<path class="grid" fill="none" d="M 240 34 L 240 244"/>
+<path class="grid" fill="none" d="M 300 34 L 300 244"/>
+<path class="grid" fill="none" d="M 360 34 L 360 244"/>
+<path class="grid" fill="none" d="M 420 34 L 420 244"/>
+<path class="grid" fill="none" d="M 480 34 L 480 244"/>
+<path class="grid" fill="none" d="M 540 34 L 540 244"/>
+<path class="grid" fill="none" d="M 600 34 L 600 244"/>
+<path class="grid" fill="none" d="M 660 34 L 660 244"/>
+<path class="grid" fill="none" d="M 720 34 L 720 244"/>
+<text x="168" y="64" text-anchor="end">load r1</text>
+<rect class="blank" x="180" y="44" width="60" height="30"/>
+<rect class="wave" x="180" y="44" width="60" height="30"/>
+<text x="210" y="64" text-anchor="middle">F</text>
+<rect class="blank" x="240" y="44" width="60" height="30"/>
+<rect class="wave" x="240" y="44" width="60" height="30"/>
+<text x="270" y="64" text-anchor="middle">D</text>
+<rect class="blank" x="300" y="44" width="60" height="30"/>
+<rect class="wave" x="300" y="44" width="60" height="30"/>
+<text x="330" y="64" text-anchor="middle">E</text>
+<rect class="blank" x="360" y="44" width="60" height="30"/>
+<rect class="wave" x="360" y="44" width="60" height="30"/>
+<text x="390" y="64" text-anchor="middle">M</text>
+<rect class="blank" x="420" y="44" width="60" height="30"/>
+<rect class="wave" x="420" y="44" width="60" height="30"/>
+<text x="450" y="64" text-anchor="middle">W</text>
+<text x="168" y="118" text-anchor="end">add r2 = r1 + r3</text>
+<rect class="blank" x="240" y="98" width="60" height="30"/>
+<rect class="wave" x="240" y="98" width="60" height="30"/>
+<text x="270" y="118" text-anchor="middle">F</text>
+<rect class="blank" x="300" y="98" width="60" height="30"/>
+<rect class="wave" x="300" y="98" width="60" height="30"/>
+<text x="330" y="118" text-anchor="middle">D</text>
+<rect class="blank" x="360" y="98" width="60" height="30"/>
+<rect class="bar" x="360" y="98" width="60" height="30"/>
+<text x="390" y="118" text-anchor="middle">D</text>
+<rect class="blank" x="420" y="98" width="60" height="30"/>
+<rect class="wave" x="420" y="98" width="60" height="30"/>
+<text x="450" y="118" text-anchor="middle">E</text>
+<rect class="blank" x="480" y="98" width="60" height="30"/>
+<rect class="wave" x="480" y="98" width="60" height="30"/>
+<text x="510" y="118" text-anchor="middle">M</text>
+<rect class="blank" x="540" y="98" width="60" height="30"/>
+<rect class="wave" x="540" y="98" width="60" height="30"/>
+<text x="570" y="118" text-anchor="middle">W</text>
+<text x="168" y="172" text-anchor="end">sub r4 = r5 - r6</text>
+<rect class="blank" x="300" y="152" width="60" height="30"/>
+<rect class="wave" x="300" y="152" width="60" height="30"/>
+<text x="330" y="172" text-anchor="middle">F</text>
+<rect class="blank" x="360" y="152" width="60" height="30"/>
+<rect class="bar" x="360" y="152" width="60" height="30"/>
+<text x="390" y="172" text-anchor="middle">F</text>
+<rect class="blank" x="420" y="152" width="60" height="30"/>
+<rect class="wave" x="420" y="152" width="60" height="30"/>
+<text x="450" y="172" text-anchor="middle">D</text>
+<rect class="blank" x="480" y="152" width="60" height="30"/>
+<rect class="wave" x="480" y="152" width="60" height="30"/>
+<text x="510" y="172" text-anchor="middle">E</text>
+<rect class="blank" x="540" y="152" width="60" height="30"/>
+<rect class="wave" x="540" y="152" width="60" height="30"/>
+<text x="570" y="172" text-anchor="middle">M</text>
+<rect class="blank" x="600" y="152" width="60" height="30"/>
+<rect class="wave" x="600" y="152" width="60" height="30"/>
+<text x="630" y="172" text-anchor="middle">W</text>
+<text x="168" y="226" text-anchor="end">or r7 = r8 | r9</text>
+<rect class="blank" x="420" y="206" width="60" height="30"/>
+<rect class="wave" x="420" y="206" width="60" height="30"/>
+<text x="450" y="226" text-anchor="middle">F</text>
+<rect class="blank" x="480" y="206" width="60" height="30"/>
+<rect class="wave" x="480" y="206" width="60" height="30"/>
+<text x="510" y="226" text-anchor="middle">D</text>
+<rect class="blank" x="540" y="206" width="60" height="30"/>
+<rect class="wave" x="540" y="206" width="60" height="30"/>
+<text x="570" y="226" text-anchor="middle">E</text>
+<rect class="blank" x="600" y="206" width="60" height="30"/>
+<rect class="wave" x="600" y="206" width="60" height="30"/>
+<text x="630" y="226" text-anchor="middle">M</text>
+<rect class="blank" x="660" y="206" width="60" height="30"/>
+<rect class="wave" x="660" y="206" width="60" height="30"/>
+<text x="690" y="226" text-anchor="middle">W</text>
+<path class="wave" fill="none" d="M 420 74 L 420 92"/>
+<path class="dot" d="M420 98 L416.2 89 L423.8 89 Z"/>
+<text class="lab" x="430" y="91" text-anchor="start">r1</text>
+</svg>
+<figcaption>F fetch, D decode, E execute, M memory, W write back. Grey: waiting. The add needs r1, which leaves the memory stage at the end of cycle 4. It waits for one cycle, and so does everything behind it: 9 cycles instead of 8.</figcaption>
+</figure>

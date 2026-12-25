@@ -1,0 +1,32 @@
+<figure class="diagram" style="--min:461px">
+<svg class="dia" viewBox="-111 -8 515 337" style="max-width:515px" role="img" aria-labelledby="acquire-release-t acquire-release-d" xmlns="http://www.w3.org/2000/svg">
+<title id="acquire-release-t">Acquire and release around a critical section</title>
+<desc id="acquire-release-d">Program order from top to bottom: earlier accesses, acquire, critical section, release, later accesses. Earlier accesses may move down past the acquire into the critical section, and later ones may move up past the release into it. Accesses of the critical section can move neither up past the acquire nor down past the release.</desc>
+<rect class="wave" x="0" y="0" width="250" height="44"/>
+<text x="125" y="27" text-anchor="middle">earlier loads and stores</text>
+<rect class="wave" x="0" y="120" width="250" height="80"/>
+<text x="125" y="156" text-anchor="middle">loads and stores of</text>
+<text x="125" y="174" text-anchor="middle">the critical section</text>
+<rect class="wave" x="0" y="276" width="250" height="44"/>
+<text x="125" y="303" text-anchor="middle">later loads and stores</text>
+<rect class="bar" x="0" y="64" width="250" height="36"/>
+<text x="125" y="87" text-anchor="middle">acquire</text>
+<rect class="bar" x="0" y="220" width="250" height="36"/>
+<text x="125" y="243" text-anchor="middle">release</text>
+<path class="wave" fill="none" d="M 0 22 L -40 22 L -40 140 L -6 140"/>
+<path class="dot" d="M0 140 L-9 143.8 L-9 136.2 Z"/>
+<text x="-52" y="86" text-anchor="end">allowed</text>
+<path class="wave" fill="none" d="M 0 298 L -40 298 L -40 180 L -6 180"/>
+<path class="dot" d="M0 180 L-9 183.8 L-9 176.2 Z"/>
+<text x="-52" y="244" text-anchor="end">allowed</text>
+<path class="wave" fill="none" d="M 250 140 L 290 140 L 290 88"/>
+<path class="dot" d="M290 82 L293.8 91 L286.2 91 Z"/>
+<path class="wave" fill="none" d="M 276 82 L 304 82"/>
+<text x="314" y="87" text-anchor="start">not allowed</text>
+<path class="wave" fill="none" d="M 250 180 L 290 180 L 290 232"/>
+<path class="dot" d="M290 238 L286.2 229 L293.8 229 Z"/>
+<path class="wave" fill="none" d="M 276 238 L 304 238"/>
+<text x="314" y="243" text-anchor="start">not allowed</text>
+</svg>
+<figcaption>Loads and stores can move into the critical section (left), but not out of it (right: the arrows end at a bar). Program order runs from top to bottom.</figcaption>
+</figure>

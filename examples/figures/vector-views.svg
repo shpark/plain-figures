@@ -1,0 +1,57 @@
+<svg width="646" height="236" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-27 -29 646 236" role="img" aria-labelledby="vector-views-t vector-views-d" xmlns="http://www.w3.org/2000/svg">
+<title id="vector-views-t">Names for parts of one 128-bit vector register</title>
+<desc id="vector-views-d">Q is all 128 bits, D bits 63 to 0, S bits 31 to 0, H bits 15 to 0 and B bits 7 to 0. A write to a smaller part sets all higher bits to zero.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .key { fill: currentColor; fill-opacity: .28; stroke: none; }   /* the one term of a calculation that matters */
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+.dia .blue { --hue: var(--figure-blue, #2a7fc1); } .dia .orange { --hue: var(--figure-orange, #c77700); } .dia .red { --hue: var(--figure-red, #d0402b); }
+.dia path:is(.blue, .orange, .red) { stroke: var(--hue); } .dia path.bar:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; stroke: currentColor; }
+.dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
+.dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
+</style>
+<rect x="-27" y="-29" width="646" height="236" fill="#fff"/>
+<text class="small" x="3" y="-9" text-anchor="start">127</text>
+<text class="small" x="193" y="-9" text-anchor="start">63</text>
+<text class="small" x="343" y="-9" text-anchor="start">31</text>
+<text class="small" x="453" y="-9" text-anchor="start">15</text>
+<text class="small" x="533" y="-9" text-anchor="start">7</text>
+<text class="small" x="607" y="-9" text-anchor="end">0</text>
+<text class="name" x="-12" y="20" text-anchor="end">Q</text>
+<rect class="wave" x="0" y="0" width="610" height="30"/>
+<text x="305" y="20" text-anchor="middle">128 bits</text>
+<text class="name" x="-12" y="62" text-anchor="end">D</text>
+<rect class="bar" x="0" y="42" width="190" height="30"/>
+<text x="95" y="62" text-anchor="middle">zero</text>
+<rect class="wave" x="190" y="42" width="420" height="30"/>
+<text x="400" y="62" text-anchor="middle">64 bits</text>
+<text class="name" x="-12" y="104" text-anchor="end">S</text>
+<rect class="bar" x="0" y="84" width="340" height="30"/>
+<text x="170" y="104" text-anchor="middle">zero</text>
+<rect class="wave" x="340" y="84" width="270" height="30"/>
+<text x="475" y="104" text-anchor="middle">32 bits</text>
+<text class="name" x="-12" y="146" text-anchor="end">H</text>
+<rect class="bar" x="0" y="126" width="450" height="30"/>
+<text x="225" y="146" text-anchor="middle">zero</text>
+<rect class="wave" x="450" y="126" width="160" height="30"/>
+<text x="530" y="146" text-anchor="middle">16 bits</text>
+<text class="name" x="-12" y="188" text-anchor="end">B</text>
+<rect class="bar" x="0" y="168" width="530" height="30"/>
+<text x="265" y="188" text-anchor="middle">zero</text>
+<rect class="wave" x="530" y="168" width="80" height="30"/>
+<text x="570" y="188" text-anchor="middle">8 bits</text>
+</svg>
