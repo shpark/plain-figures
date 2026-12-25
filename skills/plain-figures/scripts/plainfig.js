@@ -552,124 +552,6 @@ export class Fig {
   }
 }
 
-/** Sequence diagram: who sends what to whom. Time runs down, not to scale. who: names from left to right. */
-export class Seq extends Fig {
-  constructor(who, ...more) {
-    super();
-    const { gap } = options(more, { gap: 170 });
-    this.at = new Map(who.map((w, i) => [w, i * gap]));
-    Object.assign(this, { y: 68, last: 32, busy: new Map(), frames: [], back: [] });      // y: next arrow, last: the one before
-    for (const [w, x] of this.at) {
-      const half = Math.max(45, width(w) / 2 + 10);
-      check(this.at.size === 1 || 2 * half <= gap - 8, `'${w}' is too long for gap=${gap}`);
-      this.box(x - half, 0, 2 * half, 32, w, { name: true });
-    }
-    this.x0 = Math.min(...this.xs) - 12;
-    this.x1 = Math.max(...this.xs) + 12;
-  }
-
-  _down(h) {
-    this.last = this.y;
-    this.y += h;
-  }
-
-  _x(who) {
-    check(this.at.has(who), `no participant ${who}`);
-    return this.at.get(who);
-  }
-
-  _edge(who, side) {
-    return this._x(who) + (this.busy.has(who) ? 5 * side : 0);
-  }
-
-  /** Arrow from a to b. reply: true is dashed, for an answer or a return value. */
-  send(a, b, s, ...more) {
-    const { reply } = options(more, { reply: false }), side = this._x(b) > this._x(a) ? 1 : -1;
-    const p = this._edge(a, side), q = this._edge(b, -side);
-    check(width(s) <= Math.abs(q - p) - 6, `'${s}' is longer than its arrow: use a larger gap or fewer words`);
-    this.rect((p + q - width(s)) / 2 - 3, this.y - 20, width(s) + 6, 17, "blank");      // hides the line of a participant between a and b
-    this.text((p + q) / 2, this.y - 7, s);
-    this.line([p, this.y], [q, this.y], { cls: reply ? "wave second" : "wave", arrow: "end" });
-    this._down(36);
-  }
-
-  /** Something that `who` does alone. */
-  own(who, s) {
-    const x = this._edge(who, 1), y = this.y;
-    this.line([x, y - 10], [x + 24, y - 10], [x + 24, y + 6], [x, y + 6], { arrow: "end" });
-    this.text(x + 32, y + 3, s, "start", "lab");
-    this._down(40);
-  }
-
-  /** Begin the narrow bar that shows `who` at work. Call it before the arrow that starts the work. */
-  start(who) {
-    this.busy.set(who, this.y);
-  }
-
-  /** End the bar at the last arrow. */
-  stop(who) {
-    check(this.busy.has(who), `${who} has no open bar`);
-    const y = this.busy.get(who);
-    this.busy.delete(who);
-    for (const cls of ["blank", "bar"]) this.back.push(`<rect class="${cls}" x="${n(this._x(who) - 5)}" y="${n(y)}" width="10" height="${n(Math.max(this.last - y, 12))}"/>`);
-  }
-
-  /** Grey box on the line of one participant. */
-  note(who, s) {
-    const w = width(s) + 16;
-    for (const cls of ["blank", "shade"]) this.rect(this._x(who) - w / 2, this.y - 17, w, 24, cls);
-    this.text(this._x(who), this.y, s);
-    this._down(40);
-  }
-
-  /** Time passes: a dashed line across the whole figure with a text, such as '10 ms later'. */
-  later(s) {
-    const m = (this.x0 + this.x1) / 2, w = width(s) / 2 + 8;
-    this.rect(m - w, this.y - 14, 2 * w, 20, "blank");
-    this.text(m, this.y, s);
-    this.line([this.x0, this.y - 5], [m - w, this.y - 5], { cls: "guide" });
-    this.line([m + w, this.y - 5], [this.x1, this.y - 5], { cls: "guide" });
-    this._down(36);
-  }
-
-  /** Text of a frame. It hides the line of a participant behind it. */
-  _title(x, y, s) {
-    this.rect(x - 2, y - 14, width(s) + 4, 19, "blank");
-    this.text(x, y, s, "start");
-  }
-
-  /** Begin a dotted frame, such as 'repeat 3 times' or 'if the queue is full'. end() closes it. */
-  group(s) {
-    const d = 8 * this.frames.length;
-    this.frames.push(this.y - 22);
-    this._title(this.x0 - 8 + d, this.y - 5, s);
-    this._down(34);
-  }
-
-  /** The other case of a frame: a dashed line and its text. */
-  other(s) {
-    const d = 8 * (this.frames.length - 1);
-    this.line([this.x0 - 16 + d, this.y - 20], [this.x1 + 16 - d, this.y - 20], { cls: "guide" });
-    this._title(this.x0 - 8 + d, this.y - 3, s);
-    this._down(36);
-  }
-
-  end() {
-    check(this.frames.length, "no open frame");
-    const d = 8 * (this.frames.length - 1), y = this.frames.pop();
-    this.rect(this.x0 - 16 + d, y, this.x1 - this.x0 + 32 - 2 * d, this.y - 18 - y, "window");
-    this.y += 10;
-  }
-
-  svg(titleDesc, ident) {
-    check(!this.busy.size && !this.frames.length, `${ident}: a bar or a frame is not closed`);
-    const y = this.y - 14;
-    this._see([0, y]);
-    this.o = [...[...this.at.values()].map(x => `<line class="axis" x1="${n(x)}" y1="32" x2="${n(x)}" y2="${n(y)}"/>`), ...this.back, ...this.o];
-    return super.svg(titleDesc, ident);
-  }
-}
-
 // ---------- from a figure to a page ----------
 
 /** An entry for render() and show(). draw(f) gets a Fig. */
@@ -678,20 +560,17 @@ export const figure = (name, title, desc, caption, draw) => [name, title, desc, 
 /** An entry for render() and show(). draw(w) gets a Wave. The options are scale (needed), unit, ticks, width and axis. */
 export const waveform = (name, title, desc, caption, { scale, ...more }, draw) => [name, title, desc, caption, draw, [scale, more]];
 
-/** An entry for render() and show(). draw(s) gets a Seq. The options are who (needed) and gap. */
-export const sequence = (name, title, desc, caption, { who, ...more }, draw) => [name, title, desc, caption, draw, { who, more }];
-
 /** One figure as [html, svg]: an HTML fragment for a page, and the bare svg element. */
 export function render([name, title, desc, caption, draw, wave]) {
   check(/^[A-Za-z0-9_-]+$/.test(name), `${name}: use only letters, digits, - and _ in a figure name`);
   let low, svg;
-  if (Array.isArray(wave)) {
+  if (wave) {
     const w = new Wave(name, title, desc, wave[0], wave[1]);
     draw(w);
     low = Math.floor(680 * w.width / 760);
     svg = w.svg().trimEnd();
   } else {
-    const f = wave ? new Seq(wave.who, wave.more) : new Fig();
+    const f = new Fig();
     draw(f);
     svg = f.svg(`<title id="${name}-t">${escape(title)}</title>\n<desc id="${name}-d">${escape(desc)}</desc>`, name);
     low = f.min;

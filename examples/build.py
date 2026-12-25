@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "skills" / "plain-figures" / "scripts")]
 import plainfig
 
-CHAPTERS = [("swimlanes", "Swimlanes over time"), ("sequences", "Sequence diagrams"), ("software", "Software"), ("firmware", "Firmware"),
+CHAPTERS = [("swimlanes", "Swimlanes over time"), ("software", "Software"), ("firmware", "Firmware"),
             ("waveforms", "Waveforms"), ("circuits", "Circuits"), ("plots", "Plots"), ("blocks", "Blocks, states and sketches")]
 body = []
 for module, heading in CHAPTERS:

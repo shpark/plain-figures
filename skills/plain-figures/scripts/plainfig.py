@@ -1,7 +1,6 @@
 """Plain datasheet-style figures as inline SVG. Python 3 standard library only.
 
-Wave draws timing diagrams and swimlanes on a real time axis, Seq draws sequence
-diagrams, and Fig draws everything else. Black and grey only: a second curve is dashed,
+Wave draws timing diagrams and swimlanes on a real time axis. Fig draws everything else. Black and grey only: a second curve is dashed,
 a third is dotted, and a grey area is explained by a label or the caption. Line widths, letters and
 greys come from plain-figures.css.
 
@@ -450,103 +449,6 @@ class Fig:
                 f'aria-labelledby="{ident}-t {ident}-d" xmlns="http://www.w3.org/2000/svg">\n{title_desc}\n' + "\n".join(self.o) + "\n</svg>")
 
 
-class Seq(Fig):
-    """Sequence diagram: who sends what to whom. Time runs down, not to scale. who: names from left to right."""
-
-    def __init__(self, who, gap=170):
-        super().__init__()
-        self.at = {w: i * gap for i, w in enumerate(who)}
-        self.y, self.last = 68, 32      # height of the next arrow, and of the last one
-        self.busy, self.frames, self.back = {}, [], []
-        for w, x in self.at.items():
-            half = max(45, width(w) / 2 + 10)
-            assert len(self.at) == 1 or 2 * half <= gap - 8, f"'{w}' is too long for gap={gap}"
-            self.box(x - half, 0, 2 * half, 32, w, name=True)
-        self.x0, self.x1 = min(self.xs) - 12, max(self.xs) + 12
-
-    def _down(self, h):
-        self.last = self.y
-        self.y += h
-
-    def _edge(self, who, side):
-        return self.at[who] + (5 * side if who in self.busy else 0)
-
-    def send(self, a, b, s, reply=False):
-        """Arrow from a to b. reply=True: dashed, for an answer or a return value."""
-        side = 1 if self.at[b] > self.at[a] else -1
-        p, q = self._edge(a, side), self._edge(b, -side)
-        assert width(s) <= abs(q - p) - 6, f"'{s}' is longer than its arrow: use a larger gap or fewer words"
-        self.rect((p + q - width(s)) / 2 - 3, self.y - 20, width(s) + 6, 17, "blank")      # hides the line of a participant between a and b
-        self.text((p + q) / 2, self.y - 7, s)
-        self.line((p, self.y), (q, self.y), cls="wave second" if reply else "wave", arrow="end")
-        self._down(36)
-
-    def own(self, who, s):
-        """Something that `who` does alone."""
-        x, y = self._edge(who, 1), self.y
-        self.line((x, y - 10), (x + 24, y - 10), (x + 24, y + 6), (x, y + 6), arrow="end")
-        self.text(x + 32, y + 3, s, "start", "lab")
-        self._down(40)
-
-    def start(self, who):
-        """Begin the narrow bar that shows `who` at work. Call it before the arrow that starts the work."""
-        self.busy[who] = self.y
-
-    def stop(self, who):
-        """End the bar at the last arrow."""
-        y = self.busy.pop(who)
-        for cls in ("blank", "bar"):
-            self.back.append(f'<rect class="{cls}" x="{n(self.at[who] - 5)}" y="{n(y)}" width="10" height="{n(max(self.last - y, 12))}"/>')
-
-    def note(self, who, s):
-        """Grey box on the line of one participant."""
-        w = width(s) + 16
-        for cls in ("blank", "shade"):
-            self.rect(self.at[who] - w / 2, self.y - 17, w, 24, cls)
-        self.text(self.at[who], self.y, s)
-        self._down(40)
-
-    def later(self, s):
-        """Time passes: a dashed line across the whole figure with a text, such as '10 ms later'."""
-        m, w = (self.x0 + self.x1) / 2, width(s) / 2 + 8
-        self.rect(m - w, self.y - 14, 2 * w, 20, "blank")
-        self.text(m, self.y, s)
-        self.line((self.x0, self.y - 5), (m - w, self.y - 5), cls="guide")
-        self.line((m + w, self.y - 5), (self.x1, self.y - 5), cls="guide")
-        self._down(36)
-
-    def _title(self, x, y, s):
-        """Text of a frame. It hides the line of a participant behind it."""
-        self.rect(x - 2, y - 14, width(s) + 4, 19, "blank")
-        self.text(x, y, s, "start")
-
-    def group(self, s):
-        """Begin a dotted frame, such as 'repeat 3 times' or 'if the queue is full'. end() closes it."""
-        d = 8 * len(self.frames)
-        self.frames.append(self.y - 22)
-        self._title(self.x0 - 8 + d, self.y - 5, s)
-        self._down(34)
-
-    def other(self, s):
-        """The other case of a frame: a dashed line and its text."""
-        d = 8 * (len(self.frames) - 1)
-        self.line((self.x0 - 16 + d, self.y - 20), (self.x1 + 16 - d, self.y - 20), cls="guide")
-        self._title(self.x0 - 8 + d, self.y - 3, s)
-        self._down(36)
-
-    def end(self):
-        d, y = 8 * (len(self.frames) - 1), self.frames.pop()
-        self.rect(self.x0 - 16 + d, y, self.x1 - self.x0 + 32 - 2 * d, self.y - 18 - y, "window")
-        self.y += 10
-
-    def svg(self, title_desc, ident):
-        assert not self.busy and not self.frames, f"{ident}: a bar or a frame is not closed"
-        y = self.y - 14
-        self._see((0, y))
-        self.o = [f'<line class="axis" x1="{n(x)}" y1="32" x2="{n(x)}" y2="{n(y)}"/>' for x in self.at.values()] + self.back + self.o
-        return super().svg(title_desc, ident)
-
-
 # ---------- figure list ----------
 
 FIGURES = []
@@ -568,24 +470,16 @@ def waveform(name, title, desc, caption, scale, **options):
     return add
 
 
-def sequence(name, title, desc, caption, who, gap=170):
-    """@sequence(...) def draw(s): s is a Seq."""
-    def add(draw):
-        FIGURES.append((name, title, desc, caption, draw, {"who": who, "gap": gap}))
-        return draw
-    return add
-
-
 def render(entry):
     """One figure as (html, svg): an HTML fragment for a page, and the bare svg element."""
     name, title, desc, caption, draw, wave = entry
     assert re.fullmatch(r"[A-Za-z0-9_-]+", name), f"{name}: use only letters, digits, - and _ in a figure name"
-    if isinstance(wave, tuple):
+    if wave:
         w = Wave(name, title, desc, wave[0], **wave[1])
         draw(w)
         low, svg = 680 * w.width // 760, w.svg().rstrip()
     else:
-        f = Seq(**wave) if wave else Fig()
+        f = Fig()
         draw(f)
         svg = f.svg(f'<title id="{name}-t">{escape(title)}</title>\n<desc id="{name}-d">{escape(desc)}</desc>', name)
         low = f.min

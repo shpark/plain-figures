@@ -129,35 +129,3 @@ def _(f):
 
 
 RETRIES = 3
-
-
-@figure("read-retry", "Read with retries",
-        f"The count starts at 0. Data and checksum are read. If the checksum is correct, the data is used. If not, and the count is below {RETRIES}, "
-        "1 is added to the count and the data is read again. Otherwise an error is reported.",
-        f"A wrong checksum causes a new read, at most {RETRIES} times. The data is therefore read at most {RETRIES + 1} times.")
-def _(f):
-    x = 250
-
-    def ask(y, *lines, w=75, h=42):
-        f.path(f"M {x} {y - h} L {x + w} {y} L {x} {y + h} L {x - w} {y} Z")
-        for i, s in enumerate(lines):
-            f.text(x, y + 5 - (len(lines) - 1) * 9 + 18 * i, s)
-
-    f.box(x - 95, 10, 190, 40, "Set count to 0")
-    f.box(x - 95, 84, 190, 40, "Read data and checksum")
-    ask(200, "Checksum", "correct?")
-    ask(318, "count", f"< {RETRIES}?")
-    f.box(390, 180, 120, 40, "Use data")
-    f.box(390, 298, 120, 40, "Report error")
-    f.box(0, 298, 120, 40, "Add 1 to count")
-    f.line((x, 50), (x, 84), arrow="end")
-    f.line((x, 124), (x, 158), arrow="end")
-    f.line((x, 242), (x, 276), arrow="end")
-    f.line((x + 75, 200), (390, 200), arrow="end")
-    f.line((x + 75, 318), (390, 318), arrow="end")
-    f.line((x - 75, 318), (120, 318), arrow="end")
-    f.line((60, 298), (60, 104), (x - 95, 104), arrow="end")
-    f.text(x + 10, 262, "no", "start")
-    f.text(352, 192, "yes")
-    f.text(352, 310, "no")
-    f.text(150, 310, "yes")

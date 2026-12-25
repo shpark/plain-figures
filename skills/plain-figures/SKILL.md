@@ -1,6 +1,6 @@
 ---
 name: plain-figures
-description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one plain, black-and-grey datasheet style. Covers swimlanes over time (tasks, threads, CPUs, interrupts), sequence diagrams, state machines, architecture and data flow, memory maps, registers, packet formats, boot timelines, plots, waveforms and circuits. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
+description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one plain, black-and-grey datasheet style. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, boot timelines, plots, waveforms and circuits. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
 ---
 
 # Plain figures
@@ -19,7 +19,6 @@ Everything needed is in this folder:
 | The reader asks | Draw | With |
 |---|---|---|
 | Who runs or waits when? How long does it take? | Swimlanes on a real time axis | `@waveform`: `lane`, `message`, `event`, `span` |
-| Who calls or tells whom, in which order? | Sequence diagram | `@sequence`: `send`, `own`, `start`/`stop`, `group`/`other`/`end`, `later`, `note` |
 | Which modes exist, and what changes them? | State machine | `@figure`: `state`, `line`, `bend`, `rim` |
 | What are the parts, and what flows between them? | Block or layer diagram | `@figure`: `box`, `line` |
 | Where is it in memory? What do the bits mean? | Memory map, stack, register, packet | `@figure`: `memory`, `fields` |
@@ -27,7 +26,9 @@ Everything needed is in this folder:
 | When do signals change? | Waveforms | `@waveform`: `bit`, `bus`, `guide`, `band`, `span` |
 | How is it wired? | Circuit | `@figure`: `resistor`, `ground`, `buffer` and `symbols.py` |
 
-Swimlanes need real or illustrative times. If only the order matters, use a sequence diagram. Rows of all `@waveform` kinds can share one figure, for example an interrupt signal above the tasks it wakes.
+Use Mermaid instead when only the order or the links matter and no exact position, size or time does: sequence diagrams (who calls whom) and simple flowcharts. It arranges them by itself, and GitHub shows them directly. Do not imitate it here.
+
+Swimlanes need real or illustrative times. Rows of all `@waveform` kinds can share one figure, for example an interrupt signal above the tasks it wakes.
 
 ## Work order
 1. Decide what one thing the reader should see. If a sentence or a table says it better, do not draw. Program output, logs and code stay text.
@@ -38,7 +39,7 @@ Swimlanes need real or illustrative times. If only the order matters, use a sequ
 ```python
 import sys
 sys.path.insert(0, "PATH/TO/plain-figures/scripts")
-from plainfig import figure, main, sequence, waveform
+from plainfig import figure, main, waveform
 
 @waveform("wake-up", "An interrupt wakes a task", "The handler runs from 5 to 9 µs. The task waits until 12 µs and runs until 30 µs.",
           "The task starts 7 µs after the interrupt. Grey: running. Empty box: ready. Illustrative values, to scale.",
@@ -48,16 +49,6 @@ def _(w):
     w.lane("Task", [(9, 12, "wait", ""), (12, 30, "run", "read data")])
     w.message("Handler", 9, "Task", 9, "wake")
     w.span(5, 12, "7 µs")
-
-@sequence("read-call", "Read call", "The app calls read. The driver starts the device and returns the data.", "Dashed arrows are answers. Time runs down, not to scale.",
-          who=["App", "Driver", "Device"])
-def _(s):
-    s.start("Driver")
-    s.send("App", "Driver", "read()")
-    s.send("Driver", "Device", "start")
-    s.send("Device", "Driver", "data", reply=True)
-    s.send("Driver", "App", "data", reply=True)
-    s.stop("Driver")
 
 @figure("ready-states", "Ready states", "Two states. start moves IDLE to BUSY, and done moves BUSY to IDLE.", "The block is busy from start until done.")
 def _(f):
@@ -84,7 +75,7 @@ This writes `figures/NAME.html` (a `<figure>` to put into a page) and `figures/N
 - Units are pixels, at most 760 wide. Text is 14 px, about 7.4 px per letter: make boxes wide enough. `{V_DD}` gives a subscript in labels inside the picture only.
 - Lines are 1.6 px; axes, dimension lines and guides 1 px. One kind of arrowhead.
 - Black and grey only. The second curve is dashed (`cls="wave second"`), the third dotted (`cls="wave third"`). A label or the caption explains every grey area and every dashed line.
-- Bold only for names of blocks, states and participants.
+- Bold only for names of blocks and states.
 - One direction of reading: left to right or top to bottom. Lines run straight or with right angles, and cross as little as possible. Curves are for state machines.
 - An arrow means one thing in one figure (a call, data, or control). If there are two, make one dashed and explain it.
 - Lanes: grey is running, an empty box is waiting, only the line is idle. Sort lanes so that messages go to a neighbour lane. To mark a phase of all lanes, such as a stop of all threads, put a `guide` at both ends after the last lane and a named `span` below.

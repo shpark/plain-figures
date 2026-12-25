@@ -2,7 +2,7 @@
 // Every figure is a list of calls, [method, arguments, options]. Both languages draw the same list.
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { Fig, Seq, Wave, figure, n, render, rich, sequence, tip, waveform } from "../skills/plain-figures/scripts/plainfig.js";
+import { Fig, Wave, figure, n, render, rich, tip, waveform } from "../skills/plain-figures/scripts/plainfig.js";
 
 const PYTHON = `
 import inspect, json, sys
@@ -17,10 +17,10 @@ def draw(calls):
             getattr(t, method)(*[tuples(a) for a in args], **options)
     return run
 job = json.load(sys.stdin)
-methods = {c.__name__: [k for k, v in vars(c).items() if inspect.isroutine(v) and k[0] != "_"] for c in (p.Wave, p.Fig, p.Seq)}
+methods = {c.__name__: [k for k, v in vars(c).items() if inspect.isroutine(v) and k[0] != "_"] for c in (p.Wave, p.Fig)}
 json.dump({
     "methods": methods,
-    "figures": [p.render((*f["head"], draw(f["calls"]), f["wave"] if isinstance(f["wave"], dict) else tuples(f["wave"][:1]) + ({k: tuples(v) for k, v in f["wave"][1].items()},) if f["wave"] else None)) for f in job["figures"]],
+    "figures": [p.render((*f["head"], draw(f["calls"]), tuples(f["wave"][:1]) + ({k: tuples(v) for k, v in f["wave"][1].items()},) if f["wave"] else None)) for f in job["figures"]],
     "rich": [p.rich(s) for s in job["rich"]],
     "tip": [p.tip(*v) for v in job["tip"]],
     "n": [p.n(v) for v in job["n"]],
@@ -32,8 +32,6 @@ const head = name => [name, `Title <${name}> & "more"`, "It's a description.", "
 const fig = (name, ...calls) => ({ head: head(name), wave: null, calls: calls.map(([m, a, o = {}]) => [m, a, o]) });
 const wave = (name, scale, options, ...calls) => ({ ...fig(name, ...calls), wave: [scale, options] });
 
-const seq = (name, who, options, ...calls) => ({ ...fig(name, ...calls), wave: { who, ...options } });
-
 const figures = [
   wave("lanes", [[0, 0], [10, 100], [1000, 620]], { unit: "µs", ticks: [0, 10, 500, 1000] },
     ["lane", ["ISR", [[1, 3, "run", ""], [600, 900, "run", "copy"]]]], ["lane", ["task", [[3, 10.5, "wait", "ready"], [10.5, 700, "run", "work {t_1}"]]]], ["lane", ["idle", []]],
@@ -43,11 +41,6 @@ const figures = [
   fig("registers", ["fields", [0, 40, 700, [[20, "tag"], [1, "V", "bar"], [11, "offset"]]]], ["fields", [0, 120, 333, [[3, "a"], [4, "b"]], 20]],
     ["memory", [120, 160, 140.5, [[40, "code", "0x0"], [30.25, "free", "0x1000", "bar"]], "0x2000"]], ["memory", [320, 160, 80, [[40, "x", ""]]]],
     ["span", [0, 200, 300, "wide"]], ["span", [210, 230, 300, "s"]], ["rim", [0, 0, 30]], ["rim", [0, 0, 30, 10]]),
-  seq("sequence", ["App", "Driver {n_1}", "Device"], { gap: 200.5 },
-    ["start", ["Driver {n_1}"]], ["send", ["App", "Driver {n_1}", "read()"]], ["group", ["repeat"]], ["send", ["Driver {n_1}", "Device", "poll"]], ["group", ["if ready"]], ["send", ["Device", "Driver {n_1}", "yes"], { reply: true }],
-    ["other", ["else"]], ["send", ["Device", "App", "no", true]], ["end", []], ["end", []], ["later", ["10 ms later"]], ["own", ["Driver {n_1}", "check"]], ["own", ["App", "go on"]], ["note", ["Device", "sleeps"]],
-    ["send", ["Driver {n_1}", "App", "data"], { reply: true }], ["stop", ["Driver {n_1}"]], ["start", ["App"]], ["stop", ["App"]]),
-  seq("alone", ["One"], {}, ["own", ["One", "think"]]),
   wave("bits", [[0, 0], [40, 620]], { unit: "ns", ticks: [0, 5, 12.5, [30, "{t_30}"]] },
     ["bit", ["CS", 0, [5, 10]]], ["bit", ["{V_IN}", 1, [7.3, 21.9, 33]], { cls: "wave second" }], ["bit", ["quiet", 1, []]],
     ["guide", [5]], ["guide", [21.9], { cls: "axis" }], ["band", ["CS", 3, 5, "window"]], ["band", ["quiet", 11, 17.77, "shade"]],
@@ -117,7 +110,6 @@ const python = JSON.parse(run.stdout);
 
 const entry = ({ head, wave, calls }) => {
   const draw = target => calls.forEach(([method, args, options]) => target[method](...args, ...(Object.keys(options).length ? [options] : [])));
-  if (wave && !Array.isArray(wave)) return sequence(...head, wave, draw);
   return wave ? waveform(...head, { scale: wave[0], ...wave[1] }, draw) : figure(...head, draw);
 };
 const script = {
@@ -145,7 +137,7 @@ for (const [name, list] of Object.entries(script)) {
 }
 
 // A method that is new in Python must also be in JavaScript, and must be drawn here.
-for (const [name, type, used] of [["Wave", Wave, figures.filter(f => Array.isArray(f.wave))], ["Seq", Seq, figures.filter(f => f.wave?.who)], ["Fig", Fig, figures.filter(f => !f.wave)]]) {
+for (const [name, type, used] of [["Wave", Wave, figures.filter(f => f.wave)], ["Fig", Fig, figures.filter(f => !f.wave)]]) {
   const drawn = new Set(["x", "svg", ...used.flatMap(f => f.calls.map(c => c[0]))]);
   for (const method of python.methods[name]) {
     if (typeof type.prototype[method] !== "function") fail(`${name}.${method} is missing in plainfig.js`);
@@ -168,7 +160,6 @@ refuse("a time outside the scale", () => new Wave("w", "", "", [[0, 0], [10, 100
 refuse("edges that are too close", () => new Wave("w", "", "", [[0, 0], [100, 100]]).bit("A", 0, [50, 51]));
 refuse("a scale that goes back", () => new Wave("w", "", "", [[0, 0], [10, 100], [5, 200]]));
 refuse("a text that does not fit into a lane", () => new Wave("w", "", "", [[0, 0], [100, 100]]).lane("A", [[0, 5, "run", "long text"]]));
-refuse("an open frame", () => render(sequence("w", "", "", "", { who: ["A", "B"] }, s => s.group("x"))));
 refuse("a figure that is too wide", () => render(figure("w", "", "", "", f => f.line([0, 0], [900, 0]))));
 
 console.log(failed ? `${failed} differences or errors` : `same: ${figures.length} figures and ${compared - figures.length} single values`);

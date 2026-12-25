@@ -10,10 +10,6 @@ Figures are short scripts with real numbers. The result is inline SVG that follo
 
 ![Swimlanes. A device raises an interrupt at 10 µs. The handler runs from 12 to 16 µs and wakes the driver task, which runs from 20 to 34 µs. The logger task waits meanwhile.](examples/figures/interrupt-latency.svg)
 
-**Sequence diagrams:** who sends what to whom.
-
-![Sequence diagram. A client asks a service, which asks a cache. On a miss the service reads the database and fills the cache.](examples/figures/cached-read.svg)
-
 **Software and firmware:** layers, queues, trees, memory maps, registers, boot chains.
 
 ![Ring buffer with eight slots, drawn as a ring and as it lies in memory. Slots 6, 7, 0, 1 and 2 are full. Tail is 6 and head is 3.](examples/figures/ring-buffer.svg)
@@ -26,7 +22,7 @@ Figures are short scripts with real numbers. The result is inline SVG that follo
 
 ![Circuit of a CMOS inverter. A PMOS transistor from VDD to output Y, and an NMOS transistor from Y to ground. Input A drives both gates.](examples/figures/cmos-inverter.svg)
 
-All values are illustrative. To see all 40 examples, clone the repository and open `index.html`:
+All values are illustrative. To see all 35 examples, clone the repository and open `index.html`:
 
 ```sh
 git clone https://github.com/shpark/plain-figures
@@ -158,7 +154,8 @@ node tests/same.mjs
 
 ## What it does not do
 
-- No automatic layout. You give the positions or the times. Only sequence diagrams and swimlanes place their rows themselves.
+- No automatic layout. You give the positions or the times. Only waveforms and swimlanes place their rows themselves.
+- No sequence diagrams or simple flowcharts. [Mermaid](https://mermaid.js.org) does them better, and GitHub shows them directly.
 - No colour, themes, icons, 3D or animation.
 - No circuit simulation, and no check that a figure is correct.
 - No import of netlists, waveform files or Mermaid, and no PNG or PDF files.
