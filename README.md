@@ -54,7 +54,7 @@ A cache and a DMA engine. A read that comes too early leaves a stale copy in the
 
 ![Circuit of a CMOS inverter. A PMOS transistor from VDD to output Y, and an NMOS transistor from Y to ground. Input A drives both gates.](examples/figures/cmos-inverter.svg)
 
-All values are illustrative. To see all 49 examples, clone the repository and open `index.html`:
+All values are illustrative. To see all 53 examples, clone the repository and open `index.html`:
 
 ```sh
 git clone https://github.com/shpark/plain-figures
@@ -183,6 +183,8 @@ Compare the Python and the JavaScript library. This needs Node.js 18 or newer:
 ```sh
 node tests/same.mjs
 ```
+
+[docs/DESIGN.md](docs/DESIGN.md) explains how the kit is built: what Python does, what JavaScript does, and how they stay the same.
 
 ## What it does not do
 

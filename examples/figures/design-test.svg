@@ -1,0 +1,56 @@
+<svg width="607" height="157" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-8 -8 607 157" role="img" aria-labelledby="design-test-t design-test-d" xmlns="http://www.w3.org/2000/svg">
+<title id="design-test-t">How the test compares both languages</title>
+<desc id="design-test-d">tests/same.mjs holds one list of drawing calls. plainfig.py and plainfig.js both draw it, and the test compares the two texts line by line.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .key { fill: currentColor; fill-opacity: .28; stroke: none; }   /* the one term of a calculation that matters */
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+.dia .blue { --hue: var(--figure-blue, #2a7fc1); } .dia .orange { --hue: var(--figure-orange, #c77700); } .dia .red { --hue: var(--figure-red, #d0402b); }
+.dia path:is(.blue, .orange, .red) { stroke: var(--hue); } .dia path.bar:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; stroke: currentColor; }
+.dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
+.dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
+</style>
+<rect x="-8" y="-8" width="607" height="157" fill="#fff"/>
+<rect class="wave" x="0" y="45" width="130" height="50"/>
+<text x="65" y="66" text-anchor="middle">list of calls</text>
+<text x="65" y="84" text-anchor="middle">in same.mjs</text>
+<path class="wave" fill="none" d="M 130 70 L 160 70"/>
+<circle class="dot" cx="160" cy="70" r="3"/>
+<path class="wave" fill="none" d="M 160 70 L 160 25 L 184 25"/>
+<path class="dot" d="M190 25 L181 28.8 L181 21.2 Z"/>
+<rect class="wave" x="190" y="0" width="120" height="50"/>
+<text class="name" x="250" y="30" text-anchor="middle">plainfig.py</text>
+<path class="wave" fill="none" d="M 310 25 L 344 25"/>
+<path class="dot" d="M350 25 L341 28.8 L341 21.2 Z"/>
+<rect class="wave" x="350" y="0" width="90" height="50"/>
+<text x="395" y="30" text-anchor="middle">SVG text</text>
+<path class="wave" fill="none" d="M 160 70 L 160 115 L 184 115"/>
+<path class="dot" d="M190 115 L181 118.8 L181 111.2 Z"/>
+<rect class="wave" x="190" y="90" width="120" height="50"/>
+<text class="name" x="250" y="120" text-anchor="middle">plainfig.js</text>
+<path class="wave" fill="none" d="M 310 115 L 344 115"/>
+<path class="dot" d="M350 115 L341 118.8 L341 111.2 Z"/>
+<rect class="wave" x="350" y="90" width="90" height="50"/>
+<text x="395" y="120" text-anchor="middle">SVG text</text>
+<path class="wave" fill="none" d="M 440 25 L 535 25 L 535 39"/>
+<path class="dot" d="M535 45 L531.2 36 L538.8 36 Z"/>
+<path class="wave" fill="none" d="M 440 115 L 535 115 L 535 101"/>
+<path class="dot" d="M535 95 L538.8 104 L531.2 104 Z"/>
+<rect class="wave" x="480" y="45" width="110" height="50"/>
+<text x="535" y="66" text-anchor="middle">compare</text>
+<text x="535" y="84" text-anchor="middle">each line</text>
+</svg>

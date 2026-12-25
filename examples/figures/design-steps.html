@@ -1,0 +1,49 @@
+<figure class="diagram" style="--min:681px">
+<svg class="dia" viewBox="-8 -8 761 157" style="max-width:761px" role="img" aria-labelledby="design-steps-t design-steps-d" xmlns="http://www.w3.org/2000/svg">
+<title id="design-steps-t">From a drawing function to the files</title>
+<desc id="design-steps-d">A function under @waveform gets a Wave, which takes times and places its rows itself. A function under @figure gets a Fig, which takes pixels. Both collect SVG elements, and svg() joins them. render() adds the caption and gives NAME.html. standalone() adds the style and gives NAME.svg.</desc>
+<rect class="wave" x="0" y="0" width="104" height="50"/>
+<text x="52" y="30" text-anchor="middle">@waveform</text>
+<rect class="wave" x="144" y="0" width="120" height="50"/>
+<text class="name" x="204" y="21" text-anchor="middle">Wave</text>
+<text x="204" y="39" text-anchor="middle">takes times</text>
+<path class="wave" fill="none" d="M 104 25 L 138 25"/>
+<path class="dot" d="M144 25 L135 28.8 L135 21.2 Z"/>
+<path class="wave" fill="none" d="M 264 25 L 290 25 L 290 70"/>
+<rect class="wave" x="0" y="90" width="104" height="50"/>
+<text x="52" y="120" text-anchor="middle">@figure</text>
+<rect class="wave" x="144" y="90" width="120" height="50"/>
+<text class="name" x="204" y="111" text-anchor="middle">Fig</text>
+<text x="204" y="129" text-anchor="middle">takes pixels</text>
+<path class="wave" fill="none" d="M 104 115 L 138 115"/>
+<path class="dot" d="M144 115 L135 118.8 L135 111.2 Z"/>
+<path class="wave" fill="none" d="M 264 115 L 290 115 L 290 70"/>
+<circle class="dot" cx="290" cy="70" r="3"/>
+<path class="wave" fill="none" d="M 290 70 L 310 70"/>
+<path class="dot" d="M316 70 L307 73.8 L307 66.2 Z"/>
+<rect class="wave" x="316" y="45" width="90" height="50"/>
+<text x="361" y="66" text-anchor="middle">svg()</text>
+<text x="361" y="84" text-anchor="middle">joins</text>
+<path class="wave" fill="none" d="M 406 70 L 432 70"/>
+<circle class="dot" cx="432" cy="70" r="3"/>
+<path class="wave" fill="none" d="M 432 70 L 432 25 L 452 25"/>
+<path class="dot" d="M458 25 L449 28.8 L449 21.2 Z"/>
+<rect class="wave" x="458" y="0" width="142" height="50"/>
+<text x="529" y="21" text-anchor="middle">render()</text>
+<text x="529" y="39" text-anchor="middle">adds the caption</text>
+<path class="wave" fill="none" d="M 600 25 L 634 25"/>
+<path class="dot" d="M640 25 L631 28.8 L631 21.2 Z"/>
+<rect class="wave" x="640" y="0" width="104" height="50"/>
+<text x="692" y="30" text-anchor="middle">NAME.html</text>
+<path class="wave" fill="none" d="M 432 70 L 432 115 L 452 115"/>
+<path class="dot" d="M458 115 L449 118.8 L449 111.2 Z"/>
+<rect class="wave" x="458" y="90" width="142" height="50"/>
+<text x="529" y="111" text-anchor="middle">standalone()</text>
+<text x="529" y="129" text-anchor="middle">adds the style</text>
+<path class="wave" fill="none" d="M 600 115 L 634 115"/>
+<path class="dot" d="M640 115 L631 118.8 L631 111.2 Z"/>
+<rect class="wave" x="640" y="90" width="104" height="50"/>
+<text x="692" y="120" text-anchor="middle">NAME.svg</text>
+</svg>
+<figcaption>JavaScript has the same steps as far as render(). There, show() puts the HTML into the page, and no files are written.</figcaption>
+</figure>
