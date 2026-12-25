@@ -463,6 +463,38 @@ export class Fig {
     this.text((x0 + x1) / 2, y - 9, s, { cls: "num" });
   }
 
+  // stacked parts in a slanted view
+  /** Slanted view for slab and spot. (ox, oy): pixel of the point (0, 0, 0). x goes right and down, y goes left and down,
+      z goes up. flat: .5 looks from above, .3 from lower down, so that parts drawn one above the other hide less of each other. */
+  view(ox, oy, ...more) {
+    this.look = [ox, oy, options(more, { flat: .5 }).flat];
+  }
+
+  /** Pixel of a point in the slanted view, for lines, dots and labels. */
+  spot(x, y, z) {
+    const [ox, oy, flat] = this.look;
+    return [ox + (x - y) * .866, oy + (x + y) * flat - z];
+  }
+
+  /** Block with its lowest back corner at (x, y, z). cls: 'wave' or 'bar' (grey).
+      Draw from the back to the front and from the bottom to the top: a later slab hides an earlier one. */
+  slab(x, y, z, w, d, h, ...more) {
+    const { cls } = options(more, { cls: "wave" }), X = x + w, Y = y + d, Z = z + h;
+    for (const side of [[[x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z]], [[X, y, z], [X, Y, z], [X, Y, Z], [X, y, Z]], [[x, Y, z], [X, Y, z], [X, Y, Z], [x, Y, Z]]]) {
+      const path = `M ${side.map(p => this.spot(...p).map(n).join(" ")).join(" L ")} Z`;
+      this.path(path, "blank");
+      this.path(path, cls);
+    }
+  }
+
+  /** Thin line from a dot at point a to a label that starts at x, on the height y (default: of a). */
+  leader(a, x, s, ...more) {
+    const y = options(more, { y: null }).y ?? a[1], side = x > a[0] ? 1 : -1;
+    this.dot(...a, 2);
+    this.line(a, ...(y !== a[1] ? [[x - 22 * side, y]] : []), [x - 8 * side, y], { cls: "axis" });
+    this.text(x, y + 5, s, side === 1 ? "start" : "end");
+  }
+
   // plots
   /** Plot frame. y0 is the bottom and y1 the top. xt, yt: ticks as [pixel, label]. */
   axes(x0, x1, y0, y1, ...more) {

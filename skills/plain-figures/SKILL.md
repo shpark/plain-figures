@@ -1,11 +1,11 @@
 ---
 name: plain-figures
-description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one plain datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, boot timelines, plots, waveforms and circuits. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
+description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one plain datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, stacked parts, boot timelines, plots, waveforms and circuits. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
 ---
 
 # Plain figures
 
-Figures look like the ones in a datasheet or a baseline textbook: thin black lines, one letter size, grey only where it means something. Colour is a rare exception. No decoration, icons, gradients or 3D.
+Figures look like the ones in a datasheet or a baseline textbook: thin black lines, one letter size, grey only where it means something. Colour is a rare exception. No decoration, icons or gradients, and no shaded or rendered 3D. A slanted line drawing is fine when the stacking or the position of parts is the point.
 
 Everything needed is in this folder:
 - `scripts/plainfig.py`: the drawing library (Python standard library only). Read the comments of its methods before drawing.
@@ -24,6 +24,7 @@ Everything needed is in this folder:
 | Where is it in memory? What do the bits mean? | Memory map, stack, register, packet | `@figure`: `memory`, `fields` |
 | How does one quantity depend on another? | Plot | `@figure`: `axes`, `line`, `smooth`, `lab` |
 | When do signals change? | Waveforms | `@waveform`: `bit`, `bus`, `guide`, `band`, `span` |
+| How are parts stacked or placed? | Section, or slanted view | `@figure`: `rect`, `leader`; `view`, `slab`, `spot`, `leader` |
 | How is it wired? | Circuit | `@figure`: `resistor`, `ground`, `buffer` and `symbols.py` |
 
 Use Mermaid instead when only the order or the links matter and no exact position, size or time does: sequence diagrams (who calls whom) and simple flowcharts. It arranges them by itself, and GitHub shows them directly. Do not imitate it here.
@@ -83,6 +84,7 @@ This writes `figures/NAME.html` (a `<figure>` to put into a page) and `figures/N
 - Resistors are zigzags. Rectangles are blocks or physical parts, never resistors. A dot joins wires; crossing wires without a dot are not joined. A small open circle is a terminal: end the wire at its edge.
 - Signal edges are sloped, never vertical. The labelled time is the middle of the edge. Two edges need at least 8 px between them, so at most about 38 clock periods fit into one figure. Draw a shorter example instead of a longer clock.
 - Grey boxes in a bus mean "may be changing". The stronger grey means "undecided"; write that word in the box.
+- Stacked parts: a flat section shows layers and connections best, a slanted view shows how parts stand side by side or line up. In a slanted view draw outlines only, from the back to the front and from the bottom to the top. Grey marks one kind of part, never light or shadow. To show what is between layers, draw them apart and say so.
 - Plots use calculated points or measured data. Keep the formula or the data in the script. Axis titles look like "Clock frequency (GHz)".
 - Write numbers as 1,000 and 63.2%. Say "not to scale" when it is not, and "illustrative" when values are invented.
 

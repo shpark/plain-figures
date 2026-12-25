@@ -373,6 +373,39 @@ class Fig:
         self.line((x0, y), (x1, y), cls="dimline", arrow="both" if x1 - x0 >= 36 else "")
         self.text((x0 + x1) / 2, y - 9, s, cls="num")
 
+    # stacked parts in a slanted view
+    def view(self, ox, oy, flat=.5):
+        """Slanted view for slab and spot. (ox, oy): pixel of the point (0, 0, 0).
+
+        x goes right and down, y goes left and down, z goes up. flat: .5 looks from above,
+        .3 from lower down, so that parts drawn one above the other hide less of each other.
+        """
+        self.look = ox, oy, flat
+
+    def spot(self, x, y, z):
+        """Pixel of a point in the slanted view, for lines, dots and labels."""
+        ox, oy, flat = self.look
+        return ox + (x - y) * .866, oy + (x + y) * flat - z
+
+    def slab(self, x, y, z, w, d, h, cls="wave"):
+        """Block with its lowest back corner at (x, y, z). cls: 'wave' or 'bar' (grey).
+
+        Draw from the back to the front and from the bottom to the top: a later slab hides an earlier one.
+        """
+        X, Y, Z = x + w, y + d, z + h
+        for side in (((x, y, Z), (X, y, Z), (X, Y, Z), (x, Y, Z)), ((X, y, z), (X, Y, z), (X, Y, Z), (X, y, Z)), ((x, Y, z), (X, Y, z), (X, Y, Z), (x, Y, Z))):
+            path = "M " + " L ".join(f"{n(a)} {n(b)}" for a, b in (self.spot(*p) for p in side)) + " Z"
+            self.path(path, "blank")
+            self.path(path, cls)
+
+    def leader(self, a, x, s, y=None):
+        """Thin line from a dot at point a to a label that starts at x, on the height y (default: of a)."""
+        y = a[1] if y is None else y
+        side = 1 if x > a[0] else -1
+        self.dot(*a, 2)
+        self.line(a, *([(x - 22 * side, y)] if y != a[1] else []), (x - 8 * side, y), cls="axis")
+        self.text(x, y + 5, s, "start" if side == 1 else "end")
+
     # plots
     def axes(self, x0, x1, y0, y1, xt=(), yt=(), xl="", yl="", grid="xy"):
         """Plot frame. y0 is the bottom and y1 the top. xt, yt: ticks as (pixel, label)."""

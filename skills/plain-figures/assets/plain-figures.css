@@ -27,7 +27,7 @@
 .dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
 /* Colour is the exception: add blue, orange or red to the class of one area, curve or point ("bar red", "wave second blue"). Readable on light and dark. */
 .dia .blue { --hue: var(--figure-blue, #2a7fc1); } .dia .orange { --hue: var(--figure-orange, #c77700); } .dia .red { --hue: var(--figure-red, #d0402b); }
-.dia path:is(.blue, .orange, .red) { stroke: var(--hue); }
+.dia path:is(.blue, .orange, .red) { stroke: var(--hue); } .dia path.bar:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; stroke: currentColor; }
 .dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
 .dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
 /* On paper every figure is black on white, also when the reader prints from a dark theme with backgrounds on. */

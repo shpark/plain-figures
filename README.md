@@ -6,6 +6,14 @@ Figures are short scripts with real numbers. The result is inline SVG that follo
 
 ## What it looks like
 
+**Stacked parts:** a package with HBM (high-bandwidth memory), as a slanted line drawing.
+
+![Slanted view of a package. A processor stands between four HBM stacks on an interposer, which lies on a package substrate.](examples/figures/hbm-package.svg)
+
+One HBM stack, drawn apart to show the vertical connections (TSVs) between the dies. DRAM die 3 reads, and its data goes down to the base die.
+
+![HBM stack drawn apart: four DRAM dies above a base die, joined by TSVs in the middle. DRAM die 3 is grey.](examples/figures/hbm-stack.svg)
+
 **Swimlanes over time:** who runs, who waits, and why.
 
 ![Swimlanes. A device raises an interrupt at 10 µs. The handler runs from 12 to 16 µs and wakes the driver task, which runs from 20 to 34 µs. The logger task waits meanwhile.](examples/figures/interrupt-latency.svg)
@@ -22,7 +30,7 @@ Figures are short scripts with real numbers. The result is inline SVG that follo
 
 ![Circuit of a CMOS inverter. A PMOS transistor from VDD to output Y, and an NMOS transistor from Y to ground. Input A drives both gates.](examples/figures/cmos-inverter.svg)
 
-All values are illustrative. To see all 35 examples, clone the repository and open `index.html`:
+All values are illustrative. To see all 38 examples, clone the repository and open `index.html`:
 
 ```sh
 git clone https://github.com/shpark/plain-figures
@@ -156,7 +164,7 @@ node tests/same.mjs
 
 - No automatic layout. You give the positions or the times. Only waveforms and swimlanes place their rows themselves.
 - No sequence diagrams or simple flowcharts. [Mermaid](https://mermaid.js.org) does them better, and GitHub shows them directly.
-- No colour themes, icons, 3D or animation.
+- No colour themes, icons or animation, and no shaded or rotating 3D. Slanted line drawings of stacked parts are possible.
 - No circuit simulation, and no check that a figure is correct.
 - No import of netlists, waveform files or Mermaid, and no PNG or PDF files.
 - No figures wider than 760 px. Split them.
