@@ -95,7 +95,7 @@ Before you add colour, try the plain repairs: a label on the thing itself, fewer
 
 When colour is justified:
 - Use as little as possible. A highlight is one colour in one place. If everything is coloured, nothing is highlighted.
-- Add `blue`, `orange` or `red` to the class of an area, a curve or a point: `cls="bar red"`, `cls="wave second blue"`, or `"wait red"` as the kind of a lane part. Red is for a problem. Use no other colours. Lines, arrows and text stay black.
+- Add `blue`, `orange` or `red` to the class of an area, a curve or a point: `cls="bar red"`, `cls="wave second blue"`, or `"wait red"` as the kind of a lane part. Red is for a problem. Use no other colours. All other lines, all arrows and all text stay black.
 - One colour has one meaning in the whole document.
 - Colour never carries the meaning alone. A label, a dash or the caption says the same, so the figure still works in black-and-white print and for colour-blind readers.
 
