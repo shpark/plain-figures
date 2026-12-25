@@ -366,6 +366,29 @@ class Fig:
         if last:
             self.text(x - 8, y + 5, last, "end", "num")
 
+    # calculations
+    def sums(self, x, y, rows):
+        """Calculation with labelled blocks. x: where the text after the names begins, y: top edge. rows: (name, part, ...).
+
+        A part is a text such as "= (" or a tuple: (number, name) is a grey block with the name below the number,
+        (number, name, "key") the darker block for the one term that matters, (result, "", "result") a bold result.
+        """
+        for name, *parts in rows:
+            self.text(x - 8, y + 27, name, "end")
+            at = x
+            for part in parts:
+                number, label, kind = (part, "", "") if isinstance(part, str) else (*part, "shade")[:3]
+                v = width(number) + (18 if label else 0)
+                if label:
+                    v = max(v, width(label) * .86 + 18)
+                    self.rect(at, y, v, 44, kind)
+                    self.text(at + v / 2, y + 19, number, cls="num")
+                    self.text(at + v / 2, y + 36, label, cls="small")
+                else:
+                    self.text(at + v / 2, y + 27, number, cls="name" if kind == "result" else "num")
+                at += v + 6
+            y += 58
+
     def span(self, x0, x1, y, s):
         """Horizontal dimension line with end bars, and its text above."""
         for x in (x0, x1):

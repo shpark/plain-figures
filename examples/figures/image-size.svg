@@ -1,0 +1,54 @@
+<svg width="393" height="119" style="color:#000;--figure-bg:#fff" class="dia" viewBox="7 -8 393 119" role="img" aria-labelledby="image-size-t image-size-d" xmlns="http://www.w3.org/2000/svg">
+<title id="image-size-t">Size of a firmware image</title>
+<desc id="image-size-d">48 KiB of code, 12 KiB of constants and 4 KiB of start values make 64 KiB. The slot has 96 KiB, so 32 KiB are free.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .key { fill: currentColor; fill-opacity: .28; stroke: none; }   /* the one term of a calculation that matters */
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+.dia .blue { --hue: var(--figure-blue, #2a7fc1); } .dia .orange { --hue: var(--figure-orange, #c77700); } .dia .red { --hue: var(--figure-red, #d0402b); }
+.dia path:is(.blue, .orange, .red) { stroke: var(--hue); } .dia path.bar:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; stroke: currentColor; }
+.dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
+.dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
+</style>
+<rect x="7" y="-8" width="393" height="119" fill="#fff"/>
+<text x="52" y="27" text-anchor="end">image</text>
+<text class="num" x="63.7" y="27" text-anchor="middle">=</text>
+<rect class="shade" x="73.4" y="0" width="43.5" height="44"/>
+<text class="num" x="95.1" y="19" text-anchor="middle">48</text>
+<text class="small" x="95.1" y="36" text-anchor="middle">code</text>
+<text class="num" x="126.6" y="27" text-anchor="middle">+</text>
+<rect class="shade" x="136.3" y="0" width="75.3" height="44"/>
+<text class="num" x="173.9" y="19" text-anchor="middle">12</text>
+<text class="small" x="173.9" y="36" text-anchor="middle">constants</text>
+<text class="num" x="221.2" y="27" text-anchor="middle">+</text>
+<rect class="key" x="230.9" y="0" width="94.4" height="44"/>
+<text class="num" x="278.1" y="19" text-anchor="middle">4</text>
+<text class="small" x="278.1" y="36" text-anchor="middle">start values</text>
+<text class="num" x="335" y="27" text-anchor="middle">=</text>
+<text class="name" x="368.9" y="27" text-anchor="middle">64 KiB</text>
+<text x="52" y="85" text-anchor="end">free</text>
+<text class="num" x="63.7" y="85" text-anchor="middle">=</text>
+<rect class="shade" x="73.4" y="58" width="81.6" height="44"/>
+<text class="num" x="114.2" y="77" text-anchor="middle">96</text>
+<text class="small" x="114.2" y="94" text-anchor="middle">flash slot</text>
+<text class="num" x="164.7" y="85" text-anchor="middle">−</text>
+<rect class="shade" x="174.4" y="58" width="54.1" height="44"/>
+<text class="num" x="201.5" y="77" text-anchor="middle">64</text>
+<text class="small" x="201.5" y="94" text-anchor="middle">image</text>
+<text class="num" x="238.3" y="85" text-anchor="middle">=</text>
+<text class="name" x="272.2" y="85" text-anchor="middle">32 KiB</text>
+</svg>

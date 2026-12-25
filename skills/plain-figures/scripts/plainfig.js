@@ -456,6 +456,28 @@ export class Fig {
     if (last) this.text(x - 8, y + 5, last, "end", "num");
   }
 
+  /** Calculation with labelled blocks. x: where the text after the names begins, y: top edge. rows: [name, part, ...].
+      A part is a text such as "= (" or a list: [number, name] is a grey block with the name below the number,
+      [number, name, "key"] the darker block for the one term that matters, [result, "", "result"] a bold result. */
+  sums(x, y, rows) {
+    for (const [name, ...parts] of rows) {
+      this.text(x - 8, y + 27, name, "end");
+      let at = x;
+      for (const part of parts) {
+        const [number, label, kind = "shade"] = typeof part === "string" ? [part, "", ""] : part;
+        let v = width(number) + (label ? 18 : 0);
+        if (label) {
+          v = Math.max(v, width(label) * .86 + 18);
+          this.rect(at, y, v, 44, kind);
+          this.text(at + v / 2, y + 19, number, { cls: "num" });
+          this.text(at + v / 2, y + 36, label, { cls: "small" });
+        } else this.text(at + v / 2, y + 27, number, { cls: kind === "result" ? "name" : "num" });
+        at += v + 6;
+      }
+      y += 58;
+    }
+  }
+
   /** Horizontal dimension line with end bars, and its text above. */
   span(x0, x1, y, s) {
     for (const x of [x0, x1]) this.line([x, y - 5], [x, y + 5], { cls: "dimline" });

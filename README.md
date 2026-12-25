@@ -22,6 +22,10 @@ One HBM stack, drawn apart to show the vertical connections (TSVs) between the d
 
 ![Ring buffer with eight slots, drawn as a ring and as it lies in memory. Slots 6, 7, 0, 1 and 2 are full. Tail is 6 and head is 3.](examples/figures/ring-buffer.svg)
 
+**Calculations with labelled numbers:** every number has its name, and the darker block is the one to look at.
+
+![Frame time at 60 frames per second. 16.7 ms minus 9.0 ms for game logic and 6.2 ms for drawing leaves 1.5 ms. With shadows, drawing takes 8.9 ms and 1.2 ms are missing.](examples/figures/frame-budget.svg)
+
 **State machines, plots, waveforms and circuits:**
 
 ![State machine. IDLE goes to SEND on start, SEND goes to WAIT on sent. A timeout leads back to SEND, and an ack leads back to IDLE.](examples/figures/sender-states.svg)
@@ -30,7 +34,7 @@ One HBM stack, drawn apart to show the vertical connections (TSVs) between the d
 
 ![Circuit of a CMOS inverter. A PMOS transistor from VDD to output Y, and an NMOS transistor from Y to ground. Input A drives both gates.](examples/figures/cmos-inverter.svg)
 
-All values are illustrative. To see all 38 examples, clone the repository and open `index.html`:
+All values are illustrative. To see all 40 examples, clone the repository and open `index.html`:
 
 ```sh
 git clone https://github.com/shpark/plain-figures

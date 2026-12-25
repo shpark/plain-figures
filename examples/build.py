@@ -11,7 +11,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "skills" / "plain-figures" / "scrip
 import plainfig
 
 CHAPTERS = [("swimlanes", "Swimlanes over time"), ("software", "Software"), ("firmware", "Firmware"),
-            ("waveforms", "Waveforms"), ("circuits", "Circuits"), ("plots", "Plots"), ("stacks", "Stacked parts"), ("blocks", "Blocks, states and sketches")]
+            ("waveforms", "Waveforms"), ("circuits", "Circuits"), ("plots", "Plots"), ("calculations", "Calculations with labelled numbers"), ("stacks", "Stacked parts"), ("blocks", "Blocks, states and sketches")]
 body = []
 for module, heading in CHAPTERS:
     if not (HERE / f"{module}.py").exists():

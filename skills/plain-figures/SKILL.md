@@ -1,6 +1,6 @@
 ---
 name: plain-figures
-description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one plain datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, stacked parts, boot timelines, plots, waveforms and circuits. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
+description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one plain datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, stacked parts, boot timelines, plots, waveforms, circuits and calculations with labelled numbers. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
 ---
 
 # Plain figures
@@ -25,6 +25,7 @@ Everything needed is in this folder:
 | How does one quantity depend on another? | Plot | `@figure`: `axes`, `line`, `smooth`, `lab` |
 | When do signals change? | Waveforms | `@waveform`: `bit`, `bus`, `guide`, `band`, `span` |
 | How are parts stacked or placed? | Section, or slanted view | `@figure`: `rect`, `leader`; `view`, `slab`, `spot`, `leader` |
+| Which number is what in this sum? | Calculation with labelled blocks | `@figure`: `sums` |
 | How is it wired? | Circuit | `@figure`: `resistor`, `ground`, `buffer` and `symbols.py` |
 
 Use Mermaid instead when only the order or the links matter and no exact position, size or time does: sequence diagrams (who calls whom) and simple flowcharts. It arranges them by itself, and GitHub shows them directly. Do not imitate it here.
@@ -87,6 +88,16 @@ This writes `figures/NAME.html` (a `<figure>` to put into a page) and `figures/N
 - Stacked parts: a flat section shows layers and connections best, a slanted view shows how parts stand side by side or line up. In a slanted view draw outlines only, from the back to the front and from the bottom to the top. Grey marks one kind of part, never light or shadow. To show what is between layers, draw them apart and say so.
 - Plots use calculated points or measured data. Keep the formula or the data in the script. Axis titles look like "Clock frequency (GHz)".
 - Write numbers as 1,000 and 63.2%. Say "not to scale" when it is not, and "illustrative" when values are invented.
+
+## Calculations
+- Labelled blocks are for sums whose numbers need names: budgets, delays, margins, sizes. If the units already say what each number is, or there is only one step, write a simple formula. For the same sum in several cases, use a table with one row for each case.
+- `"key"` marks at most one term in each line, the one that the text is about. The result is bold and has its unit.
+- A calculation ends with its number. "Passes", "too late" or "OK" is a conclusion: write it in the caption or the text, never behind the result.
+- Names have one to three short words. Split a line that is wider than the page.
+
+```python
+f.sums(110, 0, [("time left", "=", ("16.7 ms", "one frame"), "− (", ("9.0", "game logic"), "+", ("6.2", "drawing", "key"), ") =", ("1.5 ms", "", "result"))])
+```
 
 ## Colour
 Always draw the figure in black and grey first, and look at it. Consider colour only in two cases:
