@@ -1373,70 +1373,205 @@ a { color: inherit; }
 
 <h2 id="processor">Processors, caches and address translation</h2>
 <p>Source: <a href="examples/processor.py">examples/processor.py</a></p>
-<h3>Processor with five pipeline stages</h3>
-<figure class="diagram" style="--min:675px">
-<svg class="dia" viewBox="12 4 754 283" style="max-width:754px" role="img" aria-labelledby="pipeline-stages-t pipeline-stages-d" xmlns="http://www.w3.org/2000/svg">
-<title id="pipeline-stages-t">Processor with five pipeline stages</title>
-<desc id="pipeline-stages-d">From left to right: the program counter and the instruction memory (fetch), the registers (decode), the ALU (execute), the data memory (memory) and a selector (write back). A pipeline register stands between each two stages. The selector takes the loaded data or the ALU result and sends it back to the registers. A dashed path leads the ALU result directly back to the ALU.</desc>
-<text class="name" x="97" y="24" text-anchor="middle">Fetch</text>
-<text class="name" x="281" y="24" text-anchor="middle">Decode</text>
-<text class="name" x="433" y="24" text-anchor="middle">Execute</text>
-<text class="name" x="585" y="24" text-anchor="middle">Memory</text>
-<text class="name" x="720" y="24" text-anchor="middle">Write back</text>
-<rect class="bar" x="198" y="40" width="14" height="154"/>
-<rect class="bar" x="350" y="40" width="14" height="154"/>
-<rect class="bar" x="502" y="40" width="14" height="154"/>
-<rect class="bar" x="654" y="40" width="14" height="154"/>
-<rect class="wave" x="20" y="75" width="40" height="70"/>
-<text x="40" y="115" text-anchor="middle">PC</text>
-<rect class="wave" x="84" y="75" width="90" height="70"/>
-<text x="129" y="106" text-anchor="middle">instruction</text>
-<text x="129" y="124" text-anchor="middle">memory</text>
-<rect class="wave" x="236" y="75" width="90" height="70"/>
-<text x="281" y="115" text-anchor="middle">registers</text>
-<rect class="wave" x="388" y="75" width="90" height="70"/>
-<text x="433" y="115" text-anchor="middle">ALU</text>
-<rect class="wave" x="540" y="75" width="90" height="70"/>
-<text x="585" y="106" text-anchor="middle">data</text>
-<text x="585" y="124" text-anchor="middle">memory</text>
-<rect class="wave" x="692" y="75" width="56" height="112"/>
-<text x="720" y="136" text-anchor="middle">select</text>
-<path class="wave" fill="none" d="M 60 110 L 78 110"/>
-<path class="dot" d="M84 110 L75 113.8 L75 106.2 Z"/>
-<path class="wave" fill="none" d="M 174 110 L 192 110"/>
-<path class="dot" d="M198 110 L189 113.8 L189 106.2 Z"/>
-<path class="wave" fill="none" d="M 212 110 L 230 110"/>
-<path class="dot" d="M236 110 L227 113.8 L227 106.2 Z"/>
-<path class="wave" fill="none" d="M 478 110 L 496 110"/>
-<path class="dot" d="M502 110 L493 113.8 L493 106.2 Z"/>
-<path class="wave" fill="none" d="M 516 110 L 534 110"/>
-<path class="dot" d="M540 110 L531 113.8 L531 106.2 Z"/>
-<path class="wave" fill="none" d="M 630 110 L 648 110"/>
-<path class="dot" d="M654 110 L645 113.8 L645 106.2 Z"/>
-<path class="wave" fill="none" d="M 668 110 L 686 110"/>
-<path class="dot" d="M692 110 L683 113.8 L683 106.2 Z"/>
-<path class="wave" fill="none" d="M 326 95 L 344 95"/>
-<path class="dot" d="M350 95 L341 98.8 L341 91.2 Z"/>
-<path class="wave" fill="none" d="M 364 95 L 382 95"/>
-<path class="dot" d="M388 95 L379 98.8 L379 91.2 Z"/>
-<path class="wave" fill="none" d="M 326 125 L 344 125"/>
-<path class="dot" d="M350 125 L341 128.8 L341 121.2 Z"/>
-<path class="wave" fill="none" d="M 364 125 L 382 125"/>
-<path class="dot" d="M388 125 L379 128.8 L379 121.2 Z"/>
-<circle class="dot" cx="526" cy="110" r="3"/>
-<path class="wave" fill="none" d="M 526 110 L 526 170 L 648 170"/>
-<path class="dot" d="M654 170 L645 173.8 L645 166.2 Z"/>
-<path class="wave" fill="none" d="M 668 170 L 686 170"/>
-<path class="dot" d="M692 170 L683 173.8 L683 166.2 Z"/>
-<circle class="dot" cx="526" cy="170" r="3"/>
-<path class="wave second" fill="none" d="M 526 170 L 526 210 L 433 210 L 433 151"/>
-<path class="dot" d="M433 145 L436.8 154 L429.2 154 Z"/>
-<text x="480" y="228" text-anchor="middle">forwarding</text>
-<path class="wave" fill="none" d="M 720 187 L 720 256 L 281 256 L 281 151"/>
-<path class="dot" d="M281 145 L284.8 154 L277.2 154 Z"/>
-<text x="500" y="274" text-anchor="middle">result for the registers</text>
+<h3>Datapath of a pipelined CPU</h3>
+<figure class="diagram" style="--min:698px">
+<svg class="dia" viewBox="-10 -20 780 569" style="max-width:780px" role="img" aria-labelledby="cpu-datapath-t cpu-datapath-d" xmlns="http://www.w3.org/2000/svg">
+<title id="cpu-datapath-t">Datapath of a pipelined CPU</title>
+<desc id="cpu-datapath-d">Five stages with the pipeline registers IF/ID, ID/EX, EX/MEM and MEM/WB between them. Fetch: a multiplexer chooses the next PC, either PC + 4 or a branch target. The PC addresses the instruction memory. Decode: the register file reads rs1 and rs2, the immediate is taken from the instruction, and the control unit makes the control signals. The hazard unit can stop the PC and IF/ID. Execute: two multiplexers choose between register values and forwarded results, a third one chooses the immediate, and the ALU calculates. An adder calculates the branch target. Memory: the ALU result is the address of the data memory. Write back: a multiplexer chooses the loaded data or the ALU result for the register file. The forwarding unit compares rs1 and rs2 with the rd of the two instructions ahead.</desc>
+<text class="name" x="93" y="0" text-anchor="middle">Fetch</text>
+<text class="name" x="276" y="0" text-anchor="middle">Decode</text>
+<text class="name" x="459" y="0" text-anchor="middle">Execute</text>
+<text class="name" x="628" y="0" text-anchor="middle">Memory</text>
+<text class="name" x="724" y="0" text-anchor="middle">Write back</text>
+<rect class="bar" x="186" y="60" width="14" height="376"/>
+<text class="small" x="193" y="53" text-anchor="middle">IF/ID</text>
+<rect class="bar" x="352" y="60" width="14" height="376"/>
+<text class="small" x="359" y="53" text-anchor="middle">ID/EX</text>
+<rect class="bar" x="552" y="60" width="14" height="376"/>
+<text class="small" x="559" y="53" text-anchor="middle">EX/MEM</text>
+<rect class="bar" x="690" y="60" width="14" height="376"/>
+<text class="small" x="697" y="53" text-anchor="middle">MEM/WB</text>
+<path class="wave" d="M 18 214 L 32 220 V 260 L 18 266 Z"/>
+<rect class="wave" x="42" y="214" width="24" height="52"/>
+<text x="54" y="245" text-anchor="middle">PC</text>
+<path class="wave" fill="none" d="M 32 240 L 36 240"/>
+<path class="dot" d="M42 240 L33 243.8 L33 236.2 Z"/>
+<rect class="wave" x="88" y="205" width="86" height="78"/>
+<text x="131" y="240" text-anchor="middle">instruction</text>
+<text x="131" y="258" text-anchor="middle">memory</text>
+<path class="wave" fill="none" d="M 66 240 L 82 240"/>
+<path class="dot" d="M88 240 L79 243.8 L79 236.2 Z"/>
+<circle class="dot" cx="74" cy="240" r="3"/>
+<circle class="dot" cx="74" cy="176" r="3"/>
+<path class="wave" d="M 108 100 L 140 114 V 136 L 108 150 V 130 L 116 125 L 108 120 Z"/>
+<text x="128.2" y="130" text-anchor="middle">+</text>
+<path class="wave" fill="none" d="M 74 240 L 74 113 L 102 113"/>
+<path class="dot" d="M108 113 L99 116.8 L99 109.2 Z"/>
+<text x="93" y="143" text-anchor="middle">4</text>
+<path class="wave" fill="none" d="M 99 138 L 102 138"/>
+<path class="dot" d="M108 138 L99 141.8 L99 134.2 Z"/>
+<path class="wave" fill="none" d="M 140 125 L 154 125 L 154 80 L 8 80 L 8 226 L 12 226"/>
+<path class="dot" d="M18 226 L9 229.8 L9 222.2 Z"/>
+<path class="wave" fill="none" d="M 74 176 L 180 176"/>
+<path class="dot" d="M186 176 L177 179.8 L177 172.2 Z"/>
+<path class="wave" fill="none" d="M 174 244 L 180 244"/>
+<path class="dot" d="M186 244 L177 247.8 L177 240.2 Z"/>
+<path class="wave" fill="none" d="M 200 244 L 210 244"/>
+<path class="wave" fill="none" d="M 210 84 L 210 463"/>
+<circle class="dot" cx="210" cy="232" r="3"/>
+<circle class="dot" cx="210" cy="244" r="3"/>
+<circle class="dot" cx="210" cy="256" r="3"/>
+<circle class="dot" cx="210" cy="378" r="3"/>
+<circle class="dot" cx="210" cy="420" r="3"/>
+<rect class="wave" x="240" y="66" width="90" height="36"/>
+<text x="285" y="89" text-anchor="middle">control</text>
+<path class="wave" fill="none" d="M 210 84 L 234 84"/>
+<path class="dot" d="M240 84 L231 87.8 L231 80.2 Z"/>
+<path class="wave second" fill="none" d="M 330 84 L 346 84"/>
+<path class="dot" d="M352 84 L343 87.8 L343 80.2 Z"/>
+<path class="wave" fill="none" d="M 200 176 L 346 176"/>
+<path class="dot" d="M352 176 L343 179.8 L343 172.2 Z"/>
+<rect class="wave" x="240" y="216" width="90" height="112"/>
+<text x="285" y="208" text-anchor="middle">register file</text>
+<text class="small" x="247" y="236" text-anchor="start">rs1</text>
+<text class="small" x="247" y="260" text-anchor="start">rs2</text>
+<text class="small" x="247" y="282" text-anchor="start">rd</text>
+<text class="small" x="247" y="310" text-anchor="start">data</text>
+<text class="small" x="324" y="228" text-anchor="end">value 1</text>
+<path class="wave" fill="none" d="M 330 224 L 346 224"/>
+<path class="dot" d="M352 224 L343 227.8 L343 220.2 Z"/>
+<text class="small" x="324" y="306" text-anchor="end">value 2</text>
+<path class="wave" fill="none" d="M 330 302 L 346 302"/>
+<path class="dot" d="M352 302 L343 305.8 L343 298.2 Z"/>
+<path class="wave" fill="none" d="M 210 232 L 234 232"/>
+<path class="dot" d="M240 232 L231 235.8 L231 228.2 Z"/>
+<path class="wave" fill="none" d="M 210 256 L 234 256"/>
+<path class="dot" d="M240 256 L231 259.8 L231 252.2 Z"/>
+<rect class="wave" x="240" y="360" width="90" height="36"/>
+<text x="285" y="383" text-anchor="middle">immediate</text>
+<path class="wave" fill="none" d="M 210 378 L 234 378"/>
+<path class="dot" d="M240 378 L231 381.8 L231 374.2 Z"/>
+<path class="wave" fill="none" d="M 330 378 L 346 378"/>
+<path class="dot" d="M352 378 L343 381.8 L343 374.2 Z"/>
+<path class="wave" fill="none" d="M 210 420 L 346 420"/>
+<path class="dot" d="M352 420 L343 423.8 L343 416.2 Z"/>
+<text class="small" x="285" y="414" text-anchor="middle">rs1, rs2, rd</text>
+<rect class="wave" x="240" y="446" width="90" height="34"/>
+<text x="285" y="468" text-anchor="middle">hazard unit</text>
+<path class="wave" fill="none" d="M 210 463 L 234 463"/>
+<path class="dot" d="M240 463 L231 466.8 L231 459.2 Z"/>
+<path class="wave second" fill="none" d="M 285 480 L 285 500 L 54 500 L 54 272"/>
+<path class="dot" d="M54 266 L57.8 275 L50.2 275 Z"/>
+<circle class="dot" cx="193" cy="500" r="3"/>
+<path class="wave second" fill="none" d="M 193 500 L 193 442"/>
+<path class="dot" d="M193 436 L196.8 445 L189.2 445 Z"/>
+<text x="126" y="494" text-anchor="middle">wait</text>
+<path class="wave second" fill="none" d="M 366 84 L 546 84"/>
+<path class="dot" d="M552 84 L543 87.8 L543 80.2 Z"/>
+<circle class="dot" cx="516" cy="84" r="3"/>
+<path class="wave second" fill="none" d="M 516 84 L 516 234"/>
+<path class="dot" d="M516 240 L512.2 231 L519.8 231 Z"/>
+<path class="wave" d="M 406 212 L 420 218 V 260 L 406 266 Z"/>
+<path class="wave" d="M 406 290 L 420 296 V 338 L 406 344 Z"/>
+<path class="wave" d="M 464 305 L 478 311 V 343 L 464 349 Z"/>
+<path class="wave" fill="none" d="M 366 224 L 400 224"/>
+<path class="dot" d="M406 224 L397 227.8 L397 220.2 Z"/>
+<path class="wave" fill="none" d="M 366 302 L 400 302"/>
+<path class="dot" d="M406 302 L397 305.8 L397 298.2 Z"/>
+<path class="wave" d="M 492 222 L 538 256.72 V 311.28 L 492 346 V 296.4 L 503.5 284 L 492 271.6 Z"/>
+<text x="521" y="289" text-anchor="middle">ALU</text>
+<path class="wave" fill="none" d="M 420 239 L 486 239"/>
+<path class="dot" d="M492 239 L483 242.8 L483 235.2 Z"/>
+<path class="wave" fill="none" d="M 420 317 L 458 317"/>
+<path class="dot" d="M464 317 L455 320.8 L455 313.2 Z"/>
+<path class="wave" fill="none" d="M 478 327 L 486 327"/>
+<path class="dot" d="M492 327 L483 330.8 L483 323.2 Z"/>
+<path class="wave" fill="none" d="M 538 284 L 546 284"/>
+<path class="dot" d="M552 284 L543 287.8 L543 280.2 Z"/>
+<circle class="dot" cx="438" cy="317" r="3"/>
+<path class="wave" fill="none" d="M 438 317 L 438 358 L 546 358"/>
+<path class="dot" d="M552 358 L543 361.8 L543 354.2 Z"/>
+<circle class="dot" cx="448" cy="337" r="3"/>
+<path class="wave" fill="none" d="M 366 378 L 448 378 L 448 337 L 458 337"/>
+<path class="dot" d="M464 337 L455 340.8 L455 333.2 Z"/>
+<path class="wave" fill="none" d="M 448 337 L 448 200 L 458 200"/>
+<path class="dot" d="M464 200 L455 203.8 L455 196.2 Z"/>
+<path class="wave" d="M 464 162 L 494 176.56 V 199.44 L 464 214 V 193.2 L 471.5 188 L 464 182.8 Z"/>
+<text x="482.9" y="193" text-anchor="middle">+</text>
+<path class="wave" fill="none" d="M 366 176 L 458 176"/>
+<path class="dot" d="M464 176 L455 179.8 L455 172.2 Z"/>
+<path class="wave" fill="none" d="M 494 188 L 503 188 L 503 22 L -2 22 L -2 254 L 12 254"/>
+<path class="dot" d="M18 254 L9 257.8 L9 250.2 Z"/>
+<text class="small" x="250" y="38" text-anchor="middle">branch target</text>
+<path class="wave" fill="none" d="M 366 420 L 546 420"/>
+<path class="dot" d="M552 420 L543 423.8 L543 416.2 Z"/>
+<text class="small" x="511" y="414" text-anchor="middle">rd</text>
+<rect class="wave" x="400" y="450" width="126" height="38"/>
+<text x="463" y="474" text-anchor="middle">forwarding unit</text>
+<circle class="dot" cx="470" cy="420" r="3"/>
+<path class="wave" fill="none" d="M 470 420 L 470 444"/>
+<path class="dot" d="M470 450 L466.2 441 L473.8 441 Z"/>
+<circle class="dot" cx="372" cy="420" r="3"/>
+<path class="wave" fill="none" d="M 372 420 L 372 463 L 336 463"/>
+<path class="dot" d="M330 463 L339 459.2 L339 466.8 Z"/>
+<path class="wave second" fill="none" d="M 413 450 L 413 347"/>
+<path class="dot" d="M413 341 L416.8 350 L409.2 350 Z"/>
+<circle class="dot" cx="413" cy="366" r="3"/>
+<path class="wave second" fill="none" d="M 413 366 L 428 366 L 428 280 L 413 280 L 413 269"/>
+<path class="dot" d="M413 263 L416.8 272 L409.2 272 Z"/>
+<path class="wave second" fill="none" d="M 566 84 L 684 84"/>
+<path class="dot" d="M690 84 L681 87.8 L681 80.2 Z"/>
+<circle class="dot" cx="635" cy="84" r="3"/>
+<rect class="wave" x="598" y="262" width="74" height="110"/>
+<text x="635" y="313" text-anchor="middle">data</text>
+<text x="635" y="331" text-anchor="middle">memory</text>
+<path class="wave second" fill="none" d="M 635 84 L 635 256"/>
+<path class="dot" d="M635 262 L631.2 253 L638.8 253 Z"/>
+<path class="wave" fill="none" d="M 566 284 L 592 284"/>
+<path class="dot" d="M598 284 L589 287.8 L589 280.2 Z"/>
+<path class="wave" fill="none" d="M 566 358 L 592 358"/>
+<path class="dot" d="M598 358 L589 361.8 L589 354.2 Z"/>
+<path class="wave" fill="none" d="M 672 300 L 684 300"/>
+<path class="dot" d="M690 300 L681 303.8 L681 296.2 Z"/>
+<circle class="dot" cx="584" cy="284" r="3"/>
+<circle class="dot" cx="584" cy="392" r="3"/>
+<path class="wave" fill="none" d="M 584 392 L 684 392"/>
+<path class="dot" d="M690 392 L681 395.8 L681 388.2 Z"/>
+<path class="wave" fill="none" d="M 566 420 L 684 420"/>
+<path class="dot" d="M690 420 L681 423.8 L681 416.2 Z"/>
+<text class="small" x="640" y="414" text-anchor="middle">rd</text>
+<circle class="dot" cx="594" cy="420" r="3"/>
+<path class="wave" fill="none" d="M 594 420 L 594 462 L 532 462"/>
+<path class="dot" d="M526 462 L535 458.2 L535 465.8 Z"/>
+<path class="wave" fill="none" d="M 584 284 L 584 504 L 378 504 L 378 239 L 400 239"/>
+<path class="dot" d="M406 239 L397 242.8 L397 235.2 Z"/>
+<circle class="dot" cx="378" cy="317" r="3"/>
+<path class="wave" fill="none" d="M 378 317 L 400 317"/>
+<path class="dot" d="M406 317 L397 320.8 L397 313.2 Z"/>
+<path class="wave" d="M 722 284 L 736 290 V 402 L 722 408 Z"/>
+<path class="wave" fill="none" d="M 704 300 L 716 300"/>
+<path class="dot" d="M722 300 L713 303.8 L713 296.2 Z"/>
+<path class="wave" fill="none" d="M 704 392 L 716 392"/>
+<path class="dot" d="M722 392 L713 395.8 L713 388.2 Z"/>
+<path class="wave second" fill="none" d="M 704 84 L 729 84 L 729 281"/>
+<path class="dot" d="M729 287 L725.2 278 L732.8 278 Z"/>
+<path class="wave" fill="none" d="M 736 346 L 748 346 L 748 522 L 228 522 L 228 306 L 234 306"/>
+<path class="dot" d="M240 306 L231 309.8 L231 302.2 Z"/>
+<circle class="dot" cx="390" cy="522" r="3"/>
+<path class="wave" fill="none" d="M 390 522 L 390 254 L 400 254"/>
+<path class="dot" d="M406 254 L397 257.8 L397 250.2 Z"/>
+<circle class="dot" cx="390" cy="332" r="3"/>
+<path class="wave" fill="none" d="M 390 332 L 400 332"/>
+<path class="dot" d="M406 332 L397 335.8 L397 328.2 Z"/>
+<path class="wave" fill="none" d="M 704 420 L 714 420 L 714 540 L 219 540 L 219 278 L 234 278"/>
+<path class="dot" d="M240 278 L231 281.8 L231 274.2 Z"/>
+<circle class="dot" cx="714" cy="476" r="3"/>
+<path class="wave" fill="none" d="M 714 476 L 532 476"/>
+<path class="dot" d="M526 476 L535 472.2 L535 479.8 Z"/>
+<text class="small" x="650" y="516" text-anchor="middle">data</text>
+<text class="small" x="650" y="534" text-anchor="middle">rd</text>
 </svg>
-<figcaption>Grey bars: pipeline registers. At a clock edge, each instruction moves on to the next stage. Dashed: forwarding, so that the next instruction can use an ALU result before it is in the registers. Simplified: control signals, branches and forwarding from later stages are not drawn.</figcaption>
+<figcaption>Solid: data and register numbers. Dashed: control signals. Trapezoids: multiplexers. Grey: pipeline registers. rs1 and rs2 are the registers that an instruction reads, rd is the one it writes. The forwarding unit takes a result from a later stage when the register file does not have it yet. The hazard unit makes an instruction wait for a load. Not drawn: the branch decision, the removal of wrongly fetched instructions, and some select signals.</figcaption>
 </figure>
 
 <h3>Four instructions in a five-stage pipeline</h3>
@@ -1763,6 +1898,88 @@ a { color: inherit; }
 <text x="570" y="188" text-anchor="middle">8 bits</text>
 </svg>
 <figcaption>One register of a 64-bit Arm core. Empty: the bits that belong to the name. Grey: the bits that a write to it sets to zero. Not to scale.</figcaption>
+</figure>
+
+<h2 id="network">Network packets</h2>
+<p>Source: <a href="examples/network.py">examples/network.py</a></p>
+<h3>QUIC packet, opened layer by layer</h3>
+<figure class="diagram" style="--min:681px">
+<svg class="dia" viewBox="-8 -8 761 369" style="max-width:761px" role="img" aria-labelledby="quic-packet-t quic-packet-d" xmlns="http://www.w3.org/2000/svg">
+<title id="quic-packet-t">QUIC packet, opened layer by layer</title>
+<desc id="quic-packet-d">An IPv4 packet holds a UDP datagram, whose payload of 1200 bytes is one QUIC packet. The QUIC packet has a first byte, a connection ID of 8 bytes, a packet number of 2 bytes, an encrypted payload of 1173 bytes and a tag of 16 bytes. The first byte has the bits 0, 1, S, R, R, K, P, P. The payload holds an ACK frame of 7 bytes, a STREAM frame of 763 bytes and a DATAGRAM frame of 403 bytes. The DATAGRAM frame has a type, a length and 400 bytes of data.</desc>
+<text class="name" x="92" y="28" text-anchor="end">IP packet</text>
+<text class="name" x="92" y="122" text-anchor="end">QUIC packet</text>
+<rect class="wave" x="104" y="0" width="110" height="46"/>
+<text x="159" y="19" text-anchor="middle">IPv4 header</text>
+<text x="159" y="37" text-anchor="middle">20 bytes</text>
+<rect class="wave" x="214" y="0" width="110" height="46"/>
+<text x="269" y="19" text-anchor="middle">UDP header</text>
+<text x="269" y="37" text-anchor="middle">8 bytes</text>
+<rect class="wave" x="324" y="0" width="420" height="46"/>
+<text x="534" y="19" text-anchor="middle">UDP payload: one QUIC packet</text>
+<text x="534" y="37" text-anchor="middle">1200 bytes</text>
+<rect class="wave" x="104" y="94" width="90" height="46"/>
+<text x="149" y="113" text-anchor="middle">first byte</text>
+<text x="149" y="131" text-anchor="middle">1 byte</text>
+<rect class="wave" x="194" y="94" width="118" height="46"/>
+<text x="253" y="113" text-anchor="middle">connection ID</text>
+<text x="253" y="131" text-anchor="middle">8 bytes</text>
+<rect class="bar" x="312" y="94" width="124" height="46"/>
+<text x="374" y="113" text-anchor="middle">packet number</text>
+<text x="374" y="131" text-anchor="middle">2 bytes</text>
+<rect class="bar" x="436" y="94" width="234" height="46"/>
+<text x="553" y="113" text-anchor="middle">encrypted payload</text>
+<text x="553" y="131" text-anchor="middle">1173 bytes</text>
+<rect class="wave" x="670" y="94" width="74" height="46"/>
+<text x="707" y="113" text-anchor="middle">tag</text>
+<text x="707" y="131" text-anchor="middle">16 bytes</text>
+<path class="guide" fill="none" d="M 324 46 L 104 94"/>
+<path class="guide" fill="none" d="M 744 46 L 744 94"/>
+<rect class="wave" x="0" y="200" width="24" height="46"/>
+<text x="12" y="228" text-anchor="middle">0</text>
+<rect class="wave" x="24" y="200" width="24" height="46"/>
+<text x="36" y="228" text-anchor="middle">1</text>
+<rect class="wave" x="48" y="200" width="24" height="46"/>
+<text x="60" y="228" text-anchor="middle">S</text>
+<rect class="bar" x="72" y="200" width="24" height="46"/>
+<text x="84" y="228" text-anchor="middle">R</text>
+<rect class="bar" x="96" y="200" width="24" height="46"/>
+<text x="108" y="228" text-anchor="middle">R</text>
+<rect class="bar" x="120" y="200" width="24" height="46"/>
+<text x="132" y="228" text-anchor="middle">K</text>
+<rect class="bar" x="144" y="200" width="24" height="46"/>
+<text x="156" y="228" text-anchor="middle">P</text>
+<rect class="bar" x="168" y="200" width="24" height="46"/>
+<text x="180" y="228" text-anchor="middle">P</text>
+<path class="guide" fill="none" d="M 104 140 L 0 200"/>
+<path class="guide" fill="none" d="M 194 140 L 192 200"/>
+<text class="name" x="0" y="268" text-anchor="start">bits of the first byte</text>
+<rect class="wave" x="284" y="200" width="100" height="46"/>
+<text x="334" y="219" text-anchor="middle">ACK</text>
+<text x="334" y="237" text-anchor="middle">7 bytes</text>
+<rect class="wave" x="384" y="200" width="200" height="46"/>
+<text x="484" y="219" text-anchor="middle">STREAM</text>
+<text x="484" y="237" text-anchor="middle">763 bytes</text>
+<rect class="wave" x="584" y="200" width="160" height="46"/>
+<text x="664" y="219" text-anchor="middle">DATAGRAM</text>
+<text x="664" y="237" text-anchor="middle">403 bytes</text>
+<path class="guide" fill="none" d="M 436 140 L 284 200"/>
+<path class="guide" fill="none" d="M 670 140 L 744 200"/>
+<text class="name" x="284" y="268" text-anchor="start">frames</text>
+<rect class="wave" x="284" y="306" width="100" height="46"/>
+<text x="334" y="325" text-anchor="middle">type 0x31</text>
+<text x="334" y="343" text-anchor="middle">1 byte</text>
+<rect class="wave" x="384" y="306" width="90" height="46"/>
+<text x="429" y="325" text-anchor="middle">length</text>
+<text x="429" y="343" text-anchor="middle">2 bytes</text>
+<rect class="wave" x="474" y="306" width="270" height="46"/>
+<text x="609" y="325" text-anchor="middle">data of the application</text>
+<text x="609" y="343" text-anchor="middle">400 bytes</text>
+<path class="guide" fill="none" d="M 584 246 L 284 306"/>
+<path class="guide" fill="none" d="M 744 246 L 744 306"/>
+<text class="name" x="272" y="334" text-anchor="end">DATAGRAM frame</text>
+</svg>
+<figcaption>Grey: hidden from everyone between the two ends. The payload is encrypted, and a mask hides the packet number and five bits of the first byte. The frames are shown after decryption. First byte: 0 short header, 1 fixed, S spin bit, R reserved, K key phase, P length of the packet number. The tag shows whether anybody has changed the packet. QUIC sends lost STREAM data again, but not lost DATAGRAM data. Example sizes, not to scale.</figcaption>
 </figure>
 
 <h2 id="circuits">Circuits</h2>

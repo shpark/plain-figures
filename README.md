@@ -18,11 +18,11 @@ One HBM stack, drawn apart to show the vertical connections (TSVs) between the d
 
 ![Swimlanes. A device raises an interrupt at 10 µs. The handler runs from 12 to 16 µs and wakes the driver task, which runs from 20 to 34 µs. The logger task waits meanwhile.](examples/figures/interrupt-latency.svg)
 
-**Processors:** a simple pipelined CPU. Grey bars are the pipeline registers between its stages.
+**Processors:** the datapath of a pipelined CPU, with register file, ALU, multiplexers, forwarding unit and hazard unit. Solid lines carry data, dashed lines carry control signals, and grey bars are the pipeline registers.
 
-![Processor with the stages fetch, decode, execute, memory and write back. Pipeline registers stand between the stages. A dashed path forwards the ALU result back to the ALU.](examples/figures/pipeline-stages.svg)
+![Datapath of a CPU with five stages: PC and instruction memory, control unit and register file, forwarding multiplexers and ALU, data memory, and the multiplexer for write back. A forwarding unit and a hazard unit stand below.](examples/figures/cpu-datapath.svg)
 
-The same pipeline at work: fetch (F), decode (D), execute (E), memory (M) and write back (W). The add needs the loaded value, so it waits for one cycle (grey).
+Instructions in such a pipeline: fetch (F), decode (D), execute (E), memory (M) and write back (W). The add needs the loaded value, so it waits for one cycle (grey).
 
 ![Four instructions in clock cycles 1 to 9. The add needs the value of the load before it, so it waits for one cycle, and so does the instruction behind it.](examples/figures/pipeline-cycles.svg)
 
@@ -33,6 +33,10 @@ A page-table walk. Each entry holds the address of the next table:
 A cache and a DMA engine. A read that comes too early leaves a stale copy in the cache:
 
 ![The CPU invalidates a buffer and starts a DMA. A speculative read brings old data into the cache, so the CPU must invalidate again before it reads the new data.](examples/figures/dma-cache.svg)
+
+**Network packets:** a QUIC packet inside a UDP datagram, opened layer by layer. Grey is what nobody between the two ends can read.
+
+![An IP packet with a UDP datagram that holds one QUIC packet. Its first byte is shown bit by bit, and its encrypted payload holds an ACK, a STREAM and a DATAGRAM frame.](examples/figures/quic-packet.svg)
 
 **Software and firmware:** layers, queues, trees, memory maps, registers, boot chains.
 
@@ -50,7 +54,7 @@ A cache and a DMA engine. A read that comes too early leaves a stale copy in the
 
 ![Circuit of a CMOS inverter. A PMOS transistor from VDD to output Y, and an NMOS transistor from Y to ground. Input A drives both gates.](examples/figures/cmos-inverter.svg)
 
-All values are illustrative. To see all 47 examples, clone the repository and open `index.html`:
+All values are illustrative. To see all 48 examples, clone the repository and open `index.html`:
 
 ```sh
 git clone https://github.com/shpark/plain-figures

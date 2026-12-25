@@ -1,37 +1,152 @@
-"""Processors: a simple pipeline, address translation, caches and DMA, memory order, vector registers."""
+"""Processors: a pipelined datapath, address translation, caches and DMA, memory order, vector registers."""
 from plainfig import figure, waveform
 
 
-@figure("pipeline-stages", "Processor with five pipeline stages",
-        "From left to right: the program counter and the instruction memory (fetch), the registers (decode), the ALU (execute), the data memory (memory) and a selector (write back). "
-        "A pipeline register stands between each two stages. The selector takes the loaded data or the ALU result and sends it back to the registers. A dashed path leads the ALU result directly back to the ALU.",
-        "Grey bars: pipeline registers. At a clock edge, each instruction moves on to the next stage. Dashed: forwarding, so that the next instruction can use an ALU result before it is in the registers. "
-        "Simplified: control signals, branches and forwarding from later stages are not drawn.")
+# ---------- pipeline ----------
+
+def alu(f, x, y, w, h, s):
+    """ALU or adder: two inputs at the left, the result at the right."""
+    f.path(f"M {x} {y} L {x + w} {y + .28 * h:g} V {y + .72 * h:g} L {x} {y + h} V {y + .6 * h:g} L {x + .25 * w:g} {y + h / 2:g} L {x} {y + .4 * h:g} Z")
+    f.text(x + .63 * w, y + h / 2 + 5, s)
+
+
+def mux(f, x, y, h):
+    """Multiplexer: passes one of the inputs at its long left side on to the right."""
+    f.path(f"M {x} {y} L {x + 14} {y + 6} V {y + h - 6} L {x} {y + h} Z")
+
+
+@figure("cpu-datapath", "Datapath of a pipelined CPU",
+        "Five stages with the pipeline registers IF/ID, ID/EX, EX/MEM and MEM/WB between them. Fetch: a multiplexer chooses the next PC, either PC + 4 or a branch target. The PC addresses the instruction memory. "
+        "Decode: the register file reads rs1 and rs2, the immediate is taken from the instruction, and the control unit makes the control signals. The hazard unit can stop the PC and IF/ID. "
+        "Execute: two multiplexers choose between register values and forwarded results, a third one chooses the immediate, and the ALU calculates. An adder calculates the branch target. "
+        "Memory: the ALU result is the address of the data memory. Write back: a multiplexer chooses the loaded data or the ALU result for the register file. "
+        "The forwarding unit compares rs1 and rs2 with the rd of the two instructions ahead.",
+        "Solid: data and register numbers. Dashed: control signals. Trapezoids: multiplexers. Grey: pipeline registers. rs1 and rs2 are the registers that an instruction reads, rd is the one it writes. "
+        "The forwarding unit takes a result from a later stage when the register file does not have it yet. The hazard unit makes an instruction wait for a load. "
+        "Not drawn: the branch decision, the removal of wrongly fetched instructions, and some select signals.")
 def _(f):
-    bars = (198, 350, 502, 654)
-    for x, s in ((97, "Fetch"), (281, "Decode"), (433, "Execute"), (585, "Memory"), (720, "Write back")):
-        f.text(x, 24, s, cls="name")
-    for x in bars:
-        f.rect(x, 40, 14, 154, "bar")
-    f.box(20, 75, 40, 70, "PC")
-    f.box(84, 75, 90, 70, "instruction", "memory")
-    f.box(236, 75, 90, 70, "registers")
-    f.box(388, 75, 90, 70, "ALU")
-    f.box(540, 75, 90, 70, "data", "memory")
-    f.box(692, 75, 56, 112, "select")
-    for a, b in ((60, 84), (174, 198), (212, 236), (478, 502), (516, 540), (630, 654), (668, 692)):
-        f.line((a, 110), (b, 110), arrow="end")
-    for y in (95, 125):                                          # two operands
-        f.line((326, y), (350, y), arrow="end")
-        f.line((364, y), (388, y), arrow="end")
-    f.dot(526, 110)                                              # the ALU result goes around the data memory
-    f.line((526, 110), (526, 170), (654, 170), arrow="end")
-    f.line((668, 170), (692, 170), arrow="end")
-    f.dot(526, 170)
-    f.line((526, 170), (526, 210), (433, 210), (433, 145), cls="wave second", arrow="end")
-    f.text(480, 228, "forwarding")
-    f.line((720, 187), (720, 256), (281, 256), (281, 145), arrow="end")
-    f.text(500, 274, "result for the registers")
+    go = lambda *p: f.line(*p, arrow="end")
+    ctl = lambda *p: f.line(*p, cls="wave second", arrow="end")
+    for x, s in ((93, "Fetch"), (276, "Decode"), (459, "Execute"), (628, "Memory"), (724, "Write back")):
+        f.text(x, 0, s, cls="name")
+    for x, s in ((186, "IF/ID"), (352, "ID/EX"), (552, "EX/MEM"), (690, "MEM/WB")):
+        f.rect(x, 60, 14, 376, "bar")
+        f.text(x + 7, 53, s, cls="small")
+
+    # fetch
+    mux(f, 18, 214, 52)
+    f.box(42, 214, 24, 52, "PC")
+    go((32, 240), (42, 240))
+    f.box(88, 205, 86, 78, "instruction", "memory")
+    go((66, 240), (88, 240))
+    f.dot(74, 240)
+    f.dot(74, 176)
+    alu(f, 108, 100, 32, 50, "+")
+    go((74, 240), (74, 113), (108, 113))
+    f.text(93, 143, "4")
+    go((99, 138), (108, 138))
+    go((140, 125), (154, 125), (154, 80), (8, 80), (8, 226), (18, 226))
+    go((74, 176), (186, 176))
+    go((174, 244), (186, 244))
+
+    # decode
+    f.line((200, 244), (210, 244))
+    f.line((210, 84), (210, 463))
+    for y in (232, 244, 256, 378, 420):
+        f.dot(210, y)
+    f.box(240, 66, 90, 36, "control")
+    go((210, 84), (240, 84))
+    ctl((330, 84), (352, 84))
+    go((200, 176), (352, 176))
+    f.rect(240, 216, 90, 112)
+    f.text(285, 208, "register file")
+    for y, s in ((232, "rs1"), (256, "rs2"), (278, "rd"), (306, "data")):
+        f.text(247, y + 4, s, "start", "small")
+    for y, s in ((224, "value 1"), (302, "value 2")):
+        f.text(324, y + 4, s, "end", "small")
+        go((330, y), (352, y))
+    go((210, 232), (240, 232))
+    go((210, 256), (240, 256))
+    f.box(240, 360, 90, 36, "immediate")
+    go((210, 378), (240, 378))
+    go((330, 378), (352, 378))
+    go((210, 420), (352, 420))
+    f.text(285, 414, "rs1, rs2, rd", cls="small")
+    f.box(240, 446, 90, 34, "hazard unit")
+    go((210, 463), (240, 463))
+    ctl((285, 480), (285, 500), (54, 500), (54, 266))
+    f.dot(193, 500)
+    ctl((193, 500), (193, 436))
+    f.text(126, 494, "wait")
+
+    # execute
+    ctl((366, 84), (552, 84))
+    f.dot(516, 84)
+    ctl((516, 84), (516, 240))
+    mux(f, 406, 212, 54)
+    mux(f, 406, 290, 54)
+    mux(f, 464, 305, 44)
+    go((366, 224), (406, 224))
+    go((366, 302), (406, 302))
+    alu(f, 492, 222, 46, 124, "ALU")
+    go((420, 239), (492, 239))
+    go((420, 317), (464, 317))
+    go((478, 327), (492, 327))
+    go((538, 284), (552, 284))
+    f.dot(438, 317)                                              # the value that a store writes
+    go((438, 317), (438, 358), (552, 358))
+    f.dot(448, 337)
+    go((366, 378), (448, 378), (448, 337), (464, 337))
+    go((448, 337), (448, 200), (464, 200))
+    alu(f, 464, 162, 30, 52, "+")
+    go((366, 176), (464, 176))
+    go((494, 188), (503, 188), (503, 22), (-2, 22), (-2, 254), (18, 254))
+    f.text(250, 38, "branch target", cls="small")
+    go((366, 420), (552, 420))
+    f.text(511, 414, "rd", cls="small")
+    f.box(400, 450, 126, 38, "forwarding unit")
+    f.dot(470, 420)
+    go((470, 420), (470, 450))
+    f.dot(372, 420)
+    go((372, 420), (372, 463), (330, 463))
+    ctl((413, 450), (413, 341))
+    f.dot(413, 366)
+    ctl((413, 366), (428, 366), (428, 280), (413, 280), (413, 263))
+
+    # memory
+    ctl((566, 84), (690, 84))
+    f.dot(635, 84)
+    f.box(598, 262, 74, 110, "data", "memory")
+    ctl((635, 84), (635, 262))
+    go((566, 284), (598, 284))
+    go((566, 358), (598, 358))
+    go((672, 300), (690, 300))
+    f.dot(584, 284)
+    f.dot(584, 392)
+    go((584, 392), (690, 392))
+    go((566, 420), (690, 420))
+    f.text(640, 414, "rd", cls="small")
+    f.dot(594, 420)
+    go((594, 420), (594, 462), (526, 462))
+    go((584, 284), (584, 504), (378, 504), (378, 239), (406, 239))          # result forwarded from Memory
+    f.dot(378, 317)
+    go((378, 317), (406, 317))
+
+    # write back
+    mux(f, 722, 284, 124)
+    go((704, 300), (722, 300))
+    go((704, 392), (722, 392))
+    ctl((704, 84), (729, 84), (729, 287))
+    go((736, 346), (748, 346), (748, 522), (228, 522), (228, 306), (240, 306))
+    f.dot(390, 522)                                              # result forwarded from Write back
+    go((390, 522), (390, 254), (406, 254))
+    f.dot(390, 332)
+    go((390, 332), (406, 332))
+    go((704, 420), (714, 420), (714, 540), (219, 540), (219, 278), (240, 278))
+    f.dot(714, 476)
+    go((714, 476), (526, 476))
+    f.text(650, 516, "data", cls="small")
+    f.text(650, 534, "rd", cls="small")
 
 
 # (instruction, cycle in which each stage starts); a stage lasts until the next one starts
