@@ -213,16 +213,17 @@ export class Wave {
   }
 
   /** Swimlane of a task, thread, CPU, interrupt or device. parts: [from, to, kind, text].
-      kind: 'run' (grey) or 'wait' (empty box: ready, blocked or queued). Idle time is only the thin line. */
+      kind: 'run' (grey) or 'wait' (empty box: ready, blocked or queued). Idle time is only the thin line.
+      For a highlight add a colour: 'wait red'. */
   lane(label, parts) {
     const y = this._row(label);
     this.lanes[label] = parts;
     this.line(n(this.x(this.t0)), n(y + AMP), n(this.x(this.t1)), n(y + AMP), "axis");
     for (const [a, b, kind, s] of parts) {
-      const x = this.x(a), w = this.x(b) - this.x(a), look = { run: "bar", wait: "wave" }[kind];
-      check(look, `${this.name}: kind is 'run' or 'wait'`);
+      const x = this.x(a), w = this.x(b) - this.x(a), [first, ...colour] = kind.split(" "), base = { run: "bar", wait: "wave" }[first];
+      check(base, `${this.name}: kind is 'run' or 'wait'`);
       check(width(s) <= w - 4, `${this.name}: '${s}' does not fit into ${label} from ${a} to ${b}`);
-      for (const cls of ["blank", look]) this.o.push(`<rect class="${cls}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${AMP}"/>`);
+      for (const cls of ["blank", [base, ...colour].join(" ")]) this.o.push(`<rect class="${cls}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${AMP}"/>`);
       if (s) this.text(n(x + w / 2), n(y + AMP / 2 + 5), s);
     }
   }

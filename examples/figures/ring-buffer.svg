@@ -18,6 +18,10 @@
 .dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
 .dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
 .dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+.dia .blue { --hue: var(--figure-blue, #2a7fc1); } .dia .orange { --hue: var(--figure-orange, #c77700); } .dia .red { --hue: var(--figure-red, #d0402b); }
+.dia path:is(.blue, .orange, .red) { stroke: var(--hue); }
+.dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
+.dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
 </style>
 <rect x="-57" y="30" width="772" height="274" fill="#fff"/>
 <path class="bar" d="M 150.0 38.0 A 112 112 0 0 1 229.2 70.8 L 193.8 106.2 A 62 62 0 0 0 150.0 88.0 Z"/>

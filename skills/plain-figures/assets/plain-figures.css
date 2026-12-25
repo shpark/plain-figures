@@ -8,7 +8,7 @@
 .diagram::before { content: "Scroll sideways to see the whole figure."; content: "Scroll sideways to see the whole figure." / "";
   display: block; overflow: hidden; position: sticky; left: 0; font-size: .85em; line-height: 1.6; font-style: italic;
   max-height: clamp(0px, (var(--min) - 100cqw) * 999, 3.2em); }
-/* One style for all figures, like a datasheet: one letter size, one line width, black and grey only. */
+/* One style for all figures, like a datasheet: one letter size, one line width, black and grey first. */
 .dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
@@ -25,6 +25,11 @@
 .dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
 .dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
 .dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+/* Colour is the exception: add blue, orange or red to the class of one area, curve or point ("bar red", "wave second blue"). Readable on light and dark. */
+.dia .blue { --hue: var(--figure-blue, #2a7fc1); } .dia .orange { --hue: var(--figure-orange, #c77700); } .dia .red { --hue: var(--figure-red, #d0402b); }
+.dia path:is(.blue, .orange, .red) { stroke: var(--hue); }
+.dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
+.dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
 /* On paper every figure is black on white, also when the reader prints from a dark theme with backgrounds on. */
 @media print {
   .diagram, .navy .diagram, .coal .diagram, .ayu .diagram, html:not(.js) .diagram { --min: 0px !important; --figure-bg: #fff; color: #000; background: #fff; overflow: visible; break-inside: avoid; }

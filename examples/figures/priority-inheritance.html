@@ -29,7 +29,7 @@
 <rect class="blank" x="226.9" y="46" width="42.8" height="24"/>
 <rect class="bar" x="226.9" y="46" width="42.8" height="24"/>
 <rect class="blank" x="269.7" y="46" width="64.1" height="24"/>
-<rect class="wave" x="269.7" y="46" width="64.1" height="24"/>
+<rect class="wave red" x="269.7" y="46" width="64.1" height="24"/>
 <rect class="blank" x="333.8" y="46" width="106.9" height="24"/>
 <rect class="bar" x="333.8" y="46" width="106.9" height="24"/>
 <text class="" x="108" y="123.0" text-anchor="end">Medium</text>
@@ -79,5 +79,5 @@
 <path class="dot" d="M333.8 282 L324.8 285.8 L324.8 278.2 Z"/>
 <text class="num" x="301.8" y="274" text-anchor="middle">3 ms</text>
 </svg>
-<figcaption>The same work, but while High waits, Low runs with the priority of High (as High). Medium cannot take the CPU from it, so High waits for only 3 ms. Grey: running. Empty box: waiting for the lock (High) or for the CPU (Medium and Low). Illustrative values, to scale.</figcaption>
+<figcaption>The same work, but while High waits, Low runs with the priority of High (as High). Medium cannot take the CPU from it, so High waits for only 3 ms. Grey: running. Empty box: ready, waiting for the CPU. Red: High waits for the lock. Illustrative values, to scale.</figcaption>
 </figure>

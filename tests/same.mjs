@@ -34,7 +34,7 @@ const wave = (name, scale, options, ...calls) => ({ ...fig(name, ...calls), wave
 
 const figures = [
   wave("lanes", [[0, 0], [10, 100], [1000, 620]], { unit: "µs", ticks: [0, 10, 500, 1000] },
-    ["lane", ["ISR", [[1, 3, "run", ""], [600, 900, "run", "copy"]]]], ["lane", ["task", [[3, 10.5, "wait", "ready"], [10.5, 700, "run", "work {t_1}"]]]], ["lane", ["idle", []]],
+    ["lane", ["ISR", [[1, 3, "run", ""], [600, 900, "run", "copy"]]]], ["lane", ["task", [[3, 10.5, "wait red", "ready"], [10.5, 700, "run", "work {t_1}"]]]], ["lane", ["idle", []]],
     ["message", ["ISR", 3, "task", 10.5, "wake"]], ["message", ["idle", 700, "ISR", 800, "irq"], { side: "left" }], ["message", ["task", 700, "idle", 700]],
     ["message", ["idle", 200, "task", 200]], ["message", ["task", 5, "idle", 6, "start"]], ["event", ["idle", 300, "tick"]], ["event", ["idle", 333.3]], ["shorten", [250]]),
   wave("gap", [[0, 0], [100, 620]], {}, ["bus", ["B", [[10, 30, "stable", "a"], [40, 60, "stable", "b"], [60, 80, "stable", "c"], [85, 95, "changing", ""]]]]),

@@ -1,6 +1,6 @@
 """Plain datasheet-style figures as inline SVG. Python 3 standard library only.
 
-Wave draws timing diagrams and swimlanes on a real time axis. Fig draws everything else. Black and grey only: a second curve is dashed,
+Wave draws timing diagrams and swimlanes on a real time axis. Fig draws everything else. Black and grey first: a second curve is dashed,
 a third is dotted, and a grey area is explained by a label or the caption. Line widths, letters and
 greys come from plain-figures.css.
 
@@ -140,6 +140,7 @@ class Wave:
         """Swimlane of a task, thread, CPU, interrupt or device. parts: (from, to, kind, text).
 
         kind: 'run' (grey) or 'wait' (empty box: ready, blocked or queued). Idle time is only the thin line.
+        For a highlight add a colour: 'wait red'.
         """
         y = self._row(label)
         self.lanes[label] = parts
@@ -147,7 +148,8 @@ class Wave:
         for a, b, kind, s in parts:
             x, w = self.x(a), self.x(b) - self.x(a)
             assert width(s) <= w - 4, f"{self.name}: '{s}' does not fit into {label} from {a} to {b}"
-            for cls in ("blank", {"run": "bar", "wait": "wave"}[kind]):
+            kind, *colour = kind.split()
+            for cls in ("blank", " ".join(({"run": "bar", "wait": "wave"}[kind], *colour))):
                 self.o.append(f'<rect class="{cls}" x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{AMP}"/>')
             if s:
                 self.text(n(x + w / 2), n(y + AMP / 2 + 5), s)

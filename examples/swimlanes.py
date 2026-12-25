@@ -53,7 +53,7 @@ def schedule(inherit):
             if k == now:
                 add(k, "run", "as High" if raised else "")
             else:
-                add(k, "wait", "waits for the lock" if k in blocked else "ready")
+                add(k, "wait red" if k in blocked else "wait", "waits for the lock" if k in blocked else "ready")
         add("Lock", "stable", owner or "free")
         todo[now].pop(0)
         if owner == now and not (todo[now] and todo[now][0]):
@@ -71,14 +71,14 @@ def draw_tasks(w, rows):
 
 
 PLAIN, INHERIT = schedule(False), schedule(True)
-assert PLAIN["High"] == [(5, 7, "run", ""), (7, 22, "wait", "waits for the lock"), (22, 27, "run", "")]
-assert INHERIT["High"] == [(5, 7, "run", ""), (7, 10, "wait", "waits for the lock"), (10, 15, "run", "")]
+assert PLAIN["High"] == [(5, 7, "run", ""), (7, 22, "wait red", "waits for the lock"), (22, 27, "run", "")]
+assert INHERIT["High"] == [(5, 7, "run", ""), (7, 10, "wait red", "waits for the lock"), (10, 15, "run", "")]
 
 
 @waveform("priority-inversion", "Priority inversion",
           "Three tasks share one CPU. Low runs from 0 ms and takes the lock at 2 ms. High starts at 5 ms, takes the CPU, and asks for the lock at 7 ms. Low has the lock, so High waits and Low runs again. "
           "Medium starts at 8 ms, takes the CPU and runs until 20 ms, because its priority is above Low. Low then runs until 22 ms and releases the lock. High runs from 22 to 27 ms, and has the lock until 25 ms. Low runs from 27 to 29 ms.",
-          "High needs a lock that Low owns. Medium does not use the lock, but it keeps Low from running, so High waits for 15 ms. Grey: running. Empty box: waiting for the lock (High) or for the CPU (Medium and Low). Illustrative values, to scale.",
+          "High needs a lock that Low owns. Medium does not use the lock, but it keeps Low from running, so High waits for 15 ms. Grey: running. Empty box: ready, waiting for the CPU. Red: High waits for the lock. Illustrative values, to scale.",
           scale=[(0, 0), (29, 620)], unit="ms", ticks=[0, 2, 5, 7, 8, 20, 22, 25, 27, 29])
 def _(w):
     draw_tasks(w, PLAIN)
@@ -87,7 +87,7 @@ def _(w):
 @waveform("priority-inheritance", "Priority inheritance",
           "The same three tasks. High asks for the lock at 7 ms. Low has the lock, so Low now runs with the priority of High. Medium starts at 8 ms but must wait. Low releases the lock at 10 ms. "
           "High runs from 10 to 15 ms, and has the lock until 13 ms. Medium runs from 15 to 27 ms, and Low from 27 to 29 ms.",
-          "The same work, but while High waits, Low runs with the priority of High (as High). Medium cannot take the CPU from it, so High waits for only 3 ms. Grey: running. Empty box: waiting for the lock (High) or for the CPU (Medium and Low). Illustrative values, to scale.",
+          "The same work, but while High waits, Low runs with the priority of High (as High). Medium cannot take the CPU from it, so High waits for only 3 ms. Grey: running. Empty box: ready, waiting for the CPU. Red: High waits for the lock. Illustrative values, to scale.",
           scale=[(0, 0), (29, 620)], unit="ms", ticks=[0, 2, 5, 7, 8, 10, 13, 15, 27, 29])
 def _(w):
     draw_tasks(w, INHERIT)

@@ -18,6 +18,10 @@
 .dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
 .dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
 .dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+.dia .blue { --hue: var(--figure-blue, #2a7fc1); } .dia .orange { --hue: var(--figure-orange, #c77700); } .dia .red { --hue: var(--figure-red, #d0402b); }
+.dia path:is(.blue, .orange, .red) { stroke: var(--hue); }
+.dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
+.dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
 </style>
 <rect x="0" y="0" width="760" height="294" fill="#fff"/>
 <text class="num" x="108" y="18" text-anchor="end">time (ms)</text>
@@ -47,7 +51,7 @@
 <rect class="blank" x="226.9" y="46" width="42.8" height="24"/>
 <rect class="bar" x="226.9" y="46" width="42.8" height="24"/>
 <rect class="blank" x="269.7" y="46" width="320.6" height="24"/>
-<rect class="wave" x="269.7" y="46" width="320.6" height="24"/>
+<rect class="wave red" x="269.7" y="46" width="320.6" height="24"/>
 <text class="" x="430" y="63" text-anchor="middle">waits for the lock</text>
 <rect class="blank" x="590.3" y="46" width="106.9" height="24"/>
 <rect class="bar" x="590.3" y="46" width="106.9" height="24"/>

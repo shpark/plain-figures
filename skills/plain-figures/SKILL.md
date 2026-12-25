@@ -1,11 +1,11 @@
 ---
 name: plain-figures
-description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one plain, black-and-grey datasheet style. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, boot timelines, plots, waveforms and circuits. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
+description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one plain datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, boot timelines, plots, waveforms and circuits. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
 ---
 
 # Plain figures
 
-Figures look like the ones in a datasheet or a baseline textbook: thin black lines, one letter size, grey only where it means something. No decoration, icons, gradients, colour or 3D.
+Figures look like the ones in a datasheet or a baseline textbook: thin black lines, one letter size, grey only where it means something. Colour is a rare exception. No decoration, icons, gradients or 3D.
 
 Everything needed is in this folder:
 - `scripts/plainfig.py`: the drawing library (Python standard library only). Read the comments of its methods before drawing.
@@ -74,7 +74,7 @@ This writes `figures/NAME.html` (a `<figure>` to put into a page) and `figures/N
 ## Style rules
 - Units are pixels, at most 760 wide. Text is 14 px, about 7.4 px per letter: make boxes wide enough. `{V_DD}` gives a subscript in labels inside the picture only.
 - Lines are 1.6 px; axes, dimension lines and guides 1 px. One kind of arrowhead.
-- Black and grey only. The second curve is dashed (`cls="wave second"`), the third dotted (`cls="wave third"`). A label or the caption explains every grey area and every dashed line.
+- Black and grey first; see "Colour" below. The second curve is dashed (`cls="wave second"`), the third dotted (`cls="wave third"`). A label or the caption explains every grey area and every dashed line.
 - Bold only for names of blocks and states.
 - One direction of reading: left to right or top to bottom. Lines run straight or with right angles, and cross as little as possible. Curves are for state machines.
 - An arrow means one thing in one figure (a call, data, or control). If there are two, make one dashed and explain it.
@@ -85,6 +85,19 @@ This writes `figures/NAME.html` (a `<figure>` to put into a page) and `figures/N
 - Grey boxes in a bus mean "may be changing". The stronger grey means "undecided"; write that word in the box.
 - Plots use calculated points or measured data. Keep the formula or the data in the script. Axis titles look like "Clock frequency (GHz)".
 - Write numbers as 1,000 and 63.2%. Say "not to scale" when it is not, and "illustrative" when values are invented.
+
+## Colour
+Always draw the figure in black and grey first, and look at it. Consider colour only in two cases:
+- One thing in the figure deserves a real highlight: the reader should see it before anything else.
+- Black and grey starts to hurt readability, for example four curves that cross, or several kinds of area that dashes, greys and labels no longer keep apart.
+
+Before you add colour, try the plain repairs: a label on the thing itself, fewer things, or two figures. If they are enough, stay in black and grey.
+
+When colour is justified:
+- Use as little as possible. A highlight is one colour in one place. If everything is coloured, nothing is highlighted.
+- Add `blue`, `orange` or `red` to the class of an area, a curve or a point: `cls="bar red"`, `cls="wave second blue"`, or `"wait red"` as the kind of a lane part. Red is for a problem. Use no other colours. Lines, arrows and text stay black.
+- One colour has one meaning in the whole document.
+- Colour never carries the meaning alone. A label, a dash or the caption says the same, so the figure still works in black-and-white print and for colour-blind readers.
 
 ## Words
 - The title names the figure. The description gives a blind reader all values. The caption tells everybody what to see.

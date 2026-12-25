@@ -107,7 +107,7 @@ a { color: inherit; }
 <rect class="blank" x="226.9" y="46" width="42.8" height="24"/>
 <rect class="bar" x="226.9" y="46" width="42.8" height="24"/>
 <rect class="blank" x="269.7" y="46" width="320.6" height="24"/>
-<rect class="wave" x="269.7" y="46" width="320.6" height="24"/>
+<rect class="wave red" x="269.7" y="46" width="320.6" height="24"/>
 <text class="" x="430" y="63" text-anchor="middle">waits for the lock</text>
 <rect class="blank" x="590.3" y="46" width="106.9" height="24"/>
 <rect class="bar" x="590.3" y="46" width="106.9" height="24"/>
@@ -159,7 +159,7 @@ a { color: inherit; }
 <path class="dot" d="M590.3 282 L581.3 285.8 L581.3 278.2 Z"/>
 <text class="num" x="430.0" y="274" text-anchor="middle">15 ms</text>
 </svg>
-<figcaption>High needs a lock that Low owns. Medium does not use the lock, but it keeps Low from running, so High waits for 15 ms. Grey: running. Empty box: waiting for the lock (High) or for the CPU (Medium and Low). Illustrative values, to scale.</figcaption>
+<figcaption>High needs a lock that Low owns. Medium does not use the lock, but it keeps Low from running, so High waits for 15 ms. Grey: running. Empty box: ready, waiting for the CPU. Red: High waits for the lock. Illustrative values, to scale.</figcaption>
 </figure>
 
 <h3>Priority inheritance</h3>
@@ -194,7 +194,7 @@ a { color: inherit; }
 <rect class="blank" x="226.9" y="46" width="42.8" height="24"/>
 <rect class="bar" x="226.9" y="46" width="42.8" height="24"/>
 <rect class="blank" x="269.7" y="46" width="64.1" height="24"/>
-<rect class="wave" x="269.7" y="46" width="64.1" height="24"/>
+<rect class="wave red" x="269.7" y="46" width="64.1" height="24"/>
 <rect class="blank" x="333.8" y="46" width="106.9" height="24"/>
 <rect class="bar" x="333.8" y="46" width="106.9" height="24"/>
 <text class="" x="108" y="123.0" text-anchor="end">Medium</text>
@@ -244,7 +244,7 @@ a { color: inherit; }
 <path class="dot" d="M333.8 282 L324.8 285.8 L324.8 278.2 Z"/>
 <text class="num" x="301.8" y="274" text-anchor="middle">3 ms</text>
 </svg>
-<figcaption>The same work, but while High waits, Low runs with the priority of High (as High). Medium cannot take the CPU from it, so High waits for only 3 ms. Grey: running. Empty box: waiting for the lock (High) or for the CPU (Medium and Low). Illustrative values, to scale.</figcaption>
+<figcaption>The same work, but while High waits, Low runs with the priority of High (as High). Medium cannot take the CPU from it, so High waits for only 3 ms. Grey: running. Empty box: ready, waiting for the CPU. Red: High waits for the lock. Illustrative values, to scale.</figcaption>
 </figure>
 
 <h3>Work on three cores with one lock</h3>

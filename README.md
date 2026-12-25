@@ -1,6 +1,6 @@
 # Plain Figures
 
-A small kit, and a skill for AI agents, to draw technical figures for software, firmware, hardware and systems in one plain style: that of a datasheet or a textbook. Thin black lines, one letter size, and grey only where it means something.
+A small kit, and a skill for AI agents, to draw technical figures for software, firmware, hardware and systems in one plain style: that of a datasheet or a textbook. Thin black lines, one letter size, and grey only where it means something. Black and grey come first; colour is only for a real highlight, or when a figure is hard to read without it.
 
 Figures are short scripts with real numbers. The result is inline SVG that follows the text colour of the page, or an `.svg` file. The Python and JavaScript libraries have no dependencies.
 
@@ -156,7 +156,7 @@ node tests/same.mjs
 
 - No automatic layout. You give the positions or the times. Only waveforms and swimlanes place their rows themselves.
 - No sequence diagrams or simple flowcharts. [Mermaid](https://mermaid.js.org) does them better, and GitHub shows them directly.
-- No colour, themes, icons, 3D or animation.
+- No colour themes, icons, 3D or animation.
 - No circuit simulation, and no check that a figure is correct.
 - No import of netlists, waveform files or Mermaid, and no PNG or PDF files.
 - No figures wider than 760 px. Split them.
