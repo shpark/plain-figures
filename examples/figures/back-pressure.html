@@ -1,0 +1,52 @@
+<figure class="diagram" style="--min:676px">
+<svg class="dia" viewBox="-8 2 755 207" style="max-width:755px" role="img" aria-labelledby="back-pressure-t back-pressure-d" xmlns="http://www.w3.org/2000/svg">
+<title id="back-pressure-t">Pipeline with back pressure</title>
+<desc id="back-pressure-d">A reader puts records into a queue with 8 slots. Three workers take records from it and pass results to one writer. 6 slots are full and 2 are empty. The queue tells the reader to pause when 6 slots are full and to resume when only 2 are full.</desc>
+<rect class="wave" x="0" y="82" width="100" height="56"/>
+<text class="name" x="50" y="115" text-anchor="middle">Reader</text>
+<path class="wave" fill="none" d="M 100 110 L 172 110"/>
+<path class="dot" d="M178 110 L169 113.8 L169 106.2 Z"/>
+<text x="139" y="100" text-anchor="middle">records</text>
+<rect class="wave" x="178" y="90" width="28" height="40"/>
+<rect class="wave" x="206" y="90" width="28" height="40"/>
+<rect class="bar" x="234" y="90" width="28" height="40"/>
+<rect class="bar" x="262" y="90" width="28" height="40"/>
+<rect class="bar" x="290" y="90" width="28" height="40"/>
+<rect class="bar" x="318" y="90" width="28" height="40"/>
+<rect class="bar" x="346" y="90" width="28" height="40"/>
+<rect class="bar" x="374" y="90" width="28" height="40"/>
+<text class="name" x="302" y="78" text-anchor="start">Queue</text>
+<path class="axis" fill="none" d="M 234 130 L 234 148"/>
+<text x="234" y="164" text-anchor="middle">pause at 6</text>
+<path class="axis" fill="none" d="M 346 130 L 346 148"/>
+<text x="346" y="164" text-anchor="middle">resume at 2</text>
+<path class="wave second" fill="none" d="M 290 90 L 290 32 L 50 32 L 50 76"/>
+<path class="dot" d="M50 82 L46.2 73 L53.8 73 Z"/>
+<text x="170" y="22" text-anchor="middle">pause / resume</text>
+<path class="wave" fill="none" d="M 402 110 L 432 110"/>
+<circle class="dot" cx="432" cy="110" r="3"/>
+<path class="wave" fill="none" d="M 432 40 L 432 180"/>
+<path class="wave" fill="none" d="M 582 40 L 582 180"/>
+<rect class="wave" x="462" y="20" width="90" height="40"/>
+<text class="name" x="507" y="45" text-anchor="middle">Worker 1</text>
+<path class="wave" fill="none" d="M 432 40 L 456 40"/>
+<path class="dot" d="M462 40 L453 43.8 L453 36.2 Z"/>
+<path class="wave" fill="none" d="M 552 40 L 582 40"/>
+<rect class="wave" x="462" y="90" width="90" height="40"/>
+<text class="name" x="507" y="115" text-anchor="middle">Worker 2</text>
+<path class="wave" fill="none" d="M 432 110 L 456 110"/>
+<path class="dot" d="M462 110 L453 113.8 L453 106.2 Z"/>
+<path class="wave" fill="none" d="M 552 110 L 582 110"/>
+<rect class="wave" x="462" y="160" width="90" height="40"/>
+<text class="name" x="507" y="185" text-anchor="middle">Worker 3</text>
+<path class="wave" fill="none" d="M 432 180 L 456 180"/>
+<path class="dot" d="M462 180 L453 183.8 L453 176.2 Z"/>
+<path class="wave" fill="none" d="M 552 180 L 582 180"/>
+<circle class="dot" cx="582" cy="110" r="3"/>
+<path class="wave" fill="none" d="M 582 110 L 642 110"/>
+<path class="dot" d="M648 110 L639 113.8 L639 106.2 Z"/>
+<rect class="wave" x="648" y="82" width="90" height="56"/>
+<text class="name" x="693" y="115" text-anchor="middle">Writer</text>
+</svg>
+<figcaption>Grey: full slots, the oldest record on the right. The queue has just reached 6 records, so it stops the reader. The 2 empty slots take records that are already on the way. The reader goes on when only 2 are left. Solid arrows: data. Dashed: control. Illustrative numbers.</figcaption>
+</figure>

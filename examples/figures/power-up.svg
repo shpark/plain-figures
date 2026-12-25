@@ -1,0 +1,79 @@
+<svg width="760" height="542" style="color:#000;--figure-bg:#fff" class="dia" viewBox="0 0 760 542" role="img" aria-labelledby="power-up-t power-up-d" xmlns="http://www.w3.org/2000/svg">
+<title id="power-up-t">From power to firmware</title>
+<desc id="power-up-d">The 3.3 V supply is on at 1 ms and the 1.1 V supply at 3 ms. Power good rises at 5 ms, and the reset is released at 8 ms. The boot ROM runs from 8 to 14 ms, the loader from 14 to 24 ms, and the firmware from 24 ms on. It sets the ready pin at 32 ms.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="0" y="0" width="760" height="542" fill="#fff"/>
+<line class="guide" x1="600.0" y1="31" x2="600.0" y2="502"/>
+<line class="guide" x1="480.0" y1="31" x2="480.0" y2="502"/>
+<line class="guide" x1="330.0" y1="31" x2="330.0" y2="502"/>
+<line class="guide" x1="240.0" y1="31" x2="240.0" y2="502"/>
+<text class="num" x="108" y="18" text-anchor="end">time (ms)</text>
+<text class="num" x="135.0" y="18" text-anchor="middle">1</text>
+<line class="axis" x1="135.0" y1="24" x2="135.0" y2="31"/>
+<text class="num" x="165.0" y="18" text-anchor="middle">3</text>
+<line class="axis" x1="165.0" y1="24" x2="165.0" y2="31"/>
+<text class="num" x="195.0" y="18" text-anchor="middle">5</text>
+<line class="axis" x1="195.0" y1="24" x2="195.0" y2="31"/>
+<text class="num" x="240.0" y="18" text-anchor="middle">8</text>
+<line class="axis" x1="240.0" y1="24" x2="240.0" y2="31"/>
+<text class="num" x="330.0" y="18" text-anchor="middle">14</text>
+<line class="axis" x1="330.0" y1="24" x2="330.0" y2="31"/>
+<text class="num" x="480.0" y="18" text-anchor="middle">24</text>
+<line class="axis" x1="480.0" y1="24" x2="480.0" y2="31"/>
+<text class="num" x="600.0" y="18" text-anchor="middle">32</text>
+<line class="axis" x1="600.0" y1="24" x2="600.0" y2="31"/>
+<text class="num" x="750.0" y="18" text-anchor="middle">42</text>
+<line class="axis" x1="750.0" y1="24" x2="750.0" y2="31"/>
+<line class="axis" x1="120" y1="31" x2="750.0" y2="31"/>
+<text class="" x="108" y="63.0" text-anchor="end">3.3 V supply</text>
+<path class="wave" d="M120.0 70H131.0L139.0 46H750.0"/>
+<text class="" x="108" y="123.0" text-anchor="end">1.1 V supply</text>
+<path class="wave" d="M120.0 130H161.0L169.0 106H750.0"/>
+<text class="" x="108" y="183.0" text-anchor="end">Power good</text>
+<path class="wave" d="M120.0 190H191.0L199.0 166H750.0"/>
+<text class="" x="108" y="243.0" text-anchor="end">RESET_N</text>
+<path class="wave" d="M120.0 250H236.0L244.0 226H750.0"/>
+<text class="" x="108" y="303.0" text-anchor="end">READY pin</text>
+<path class="wave" d="M120.0 310H596.0L604.0 286H750.0"/>
+<text class="" x="108" y="363.0" text-anchor="end">Boot ROM</text>
+<line class="axis" x1="120" y1="370" x2="750" y2="370"/>
+<rect class="blank" x="240" y="346" width="90" height="24"/>
+<rect class="bar" x="240" y="346" width="90" height="24"/>
+<text class="" x="285" y="363" text-anchor="middle">check</text>
+<text class="" x="108" y="423.0" text-anchor="end">Loader</text>
+<line class="axis" x1="120" y1="430" x2="750" y2="430"/>
+<rect class="blank" x="330" y="406" width="150" height="24"/>
+<rect class="bar" x="330" y="406" width="150" height="24"/>
+<text class="" x="405" y="423" text-anchor="middle">copy firmware</text>
+<text class="" x="108" y="483.0" text-anchor="end">Firmware</text>
+<line class="axis" x1="120" y1="490" x2="750" y2="490"/>
+<rect class="blank" x="480" y="466" width="120" height="24"/>
+<rect class="bar" x="480" y="466" width="120" height="24"/>
+<text class="" x="540" y="483" text-anchor="middle">set up</text>
+<rect class="blank" x="600" y="466" width="150" height="24"/>
+<rect class="bar" x="600" y="466" width="150" height="24"/>
+<text class="" x="675" y="483" text-anchor="middle">main loop</text>
+<line class="dimline" x1="240.0" y1="530" x2="600.0" y2="530"/>
+<line class="dimline" x1="240.0" y1="525" x2="240.0" y2="535"/>
+<line class="dimline" x1="600.0" y1="525" x2="600.0" y2="535"/>
+<path class="dot" d="M240 530 L249 526.2 L249 533.8 Z"/>
+<path class="dot" d="M600 530 L591 533.8 L591 526.2 Z"/>
+<text class="num" x="420.0" y="522" text-anchor="middle">24 ms from reset to ready</text>
+</svg>

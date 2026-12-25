@@ -1,0 +1,49 @@
+<svg width="378" height="189" style="color:#000;--figure-bg:#fff" class="dia" viewBox="1 12 378 189" role="img" aria-labelledby="rc-low-pass-t rc-low-pass-d" xmlns="http://www.w3.org/2000/svg">
+<title id="rc-low-pass-t">RC low-pass filter</title>
+<desc id="rc-low-pass-d">A voltage source feeds a series resistor R of 1.6 kilohm. A capacitor C of 100 nF goes from the output to ground. The corner frequency is 995 Hz.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="1" y="12" width="378" height="189" fill="#fff"/>
+<path class="wave" fill="none" d="M 60 86 L 60 94"/>
+<circle class="wave" cx="60" cy="110" r="16"/>
+<path class="wave" fill="none" d="M 60 126 L 60 134"/>
+<path class="wave" fill="none" d="M 56 103 L 64 103"/>
+<path class="wave" fill="none" d="M 60 99 L 60 107"/>
+<path class="wave" fill="none" d="M 56 117 L 64 117"/>
+<path class="wave" fill="none" d="M 60 86 L 60 50 L 136 50"/>
+<path class="wave" fill="none" d="M 136 50 L 140 42 L 148 58 L 156 42 L 164 58 L 172 42 L 180 58 L 184 50"/>
+<path class="wave" fill="none" d="M 184 50 L 327 50"/>
+<path class="wave" fill="none" d="M 260 86 L 260 106"/>
+<path class="wave" fill="none" d="M 248 106 L 272 106"/>
+<path class="wave" fill="none" d="M 260 134 L 260 114"/>
+<path class="wave" fill="none" d="M 248 114 L 272 114"/>
+<path class="wave" fill="none" d="M 260 50 L 260 86"/>
+<path class="wave" fill="none" d="M 60 134 L 60 170 L 260 170 L 260 134"/>
+<path class="wave" fill="none" d="M 160 170 L 160 182"/>
+<path class="wave" fill="none" d="M 148 182 L 172 182"/>
+<path class="wave" fill="none" d="M 152.5 187 L 167.5 187"/>
+<path class="wave" fill="none" d="M 157 192 L 163 192"/>
+<circle class="dot" cx="260" cy="50" r="3"/>
+<circle class="dot" cx="160" cy="170" r="3"/>
+<circle class="wave" cx="330" cy="50" r="3"/>
+<text x="32" y="115" text-anchor="end">V<tspan class="sub" dy="4">in</tspan></text>
+<text x="160" y="32" text-anchor="middle">R 1.6 kΩ</text>
+<text x="282" y="115" text-anchor="start">C 100 nF</text>
+<text x="341" y="55" text-anchor="start">V<tspan class="sub" dy="4">out</tspan></text>
+</svg>

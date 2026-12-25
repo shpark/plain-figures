@@ -1,0 +1,61 @@
+<svg width="526" height="308" style="color:#000;--figure-bg:#fff" class="dia" viewBox="17 9 526 308" role="img" aria-labelledby="full-adder-t full-adder-d" xmlns="http://www.w3.org/2000/svg">
+<title id="full-adder-t">Full adder from two half adders</title>
+<desc id="full-adder-d">Half adder 1 adds A and B with an XOR gate and an AND gate. Half adder 2 adds the carry input CI to the sum of the first in the same way and gives S. An OR gate joins the two carries into CO.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="17" y="9" width="526" height="308" fill="#fff"/>
+<rect class="shade" x="76" y="44" width="136" height="240"/>
+<rect class="shade" x="232" y="44" width="136" height="164"/>
+<text class="name" x="144" y="304" text-anchor="middle">Half adder 1</text>
+<text class="name" x="300" y="228" text-anchor="middle">Half adder 2</text>
+<path class="wave" fill="none" d="M 50 70 L 150 70"/>
+<path class="wave" fill="none" d="M 50 90 L 150 90"/>
+<path class="wave" fill="none" d="M 150 70 L 154.6 70"/>
+<path class="wave" fill="none" d="M 150 90 L 154.6 90"/>
+<path class="wave" d="M 150 100 A 36.3 36.3 0 0 0 150 60"/>
+<path class="wave" d="M 157 60 L 167 60 A 32.5 32.5 0 0 1 197 80 A 32.5 32.5 0 0 1 167 100 L 157 100 A 36.3 36.3 0 0 0 157 60 Z"/>
+<path class="wave" fill="none" d="M 120 70 L 120 240 L 150 240"/>
+<path class="wave" fill="none" d="M 96 90 L 96 260 L 150 260"/>
+<path class="wave" d="M 150 230 L 170 230 A 20 20 0 0 1 190 250 A 20 20 0 0 1 170 270 L 150 270 Z"/>
+<path class="wave" fill="none" d="M 50 24 L 276 24 L 276 160 L 306 160"/>
+<path class="wave" fill="none" d="M 276 60 L 306 60"/>
+<path class="wave" fill="none" d="M 197 80 L 306 80"/>
+<path class="wave" fill="none" d="M 306 60 L 310.6 60"/>
+<path class="wave" fill="none" d="M 306 80 L 310.6 80"/>
+<path class="wave" d="M 306 90 A 36.3 36.3 0 0 0 306 50"/>
+<path class="wave" d="M 313 50 L 323 50 A 32.5 32.5 0 0 1 353 70 A 32.5 32.5 0 0 1 323 90 L 313 90 A 36.3 36.3 0 0 0 313 50 Z"/>
+<path class="wave" fill="none" d="M 252 80 L 252 180 L 306 180"/>
+<path class="wave" d="M 306 150 L 326 150 A 20 20 0 0 1 346 170 A 20 20 0 0 1 326 190 L 306 190 Z"/>
+<path class="wave" fill="none" d="M 346 170 L 400 170 L 400 200 L 430 200"/>
+<path class="wave" fill="none" d="M 190 250 L 400 250 L 400 220 L 430 220"/>
+<path class="wave" fill="none" d="M 430 200 L 434.6 200"/>
+<path class="wave" fill="none" d="M 430 220 L 434.6 220"/>
+<path class="wave" d="M 430 190 L 440 190 A 32.5 32.5 0 0 1 470 210 A 32.5 32.5 0 0 1 440 230 L 430 230 A 36.3 36.3 0 0 0 430 190 Z"/>
+<path class="wave" fill="none" d="M 353 70 L 510 70"/>
+<path class="wave" fill="none" d="M 470 210 L 510 210"/>
+<circle class="dot" cx="120" cy="70" r="3"/>
+<circle class="dot" cx="96" cy="90" r="3"/>
+<circle class="dot" cx="276" cy="60" r="3"/>
+<circle class="dot" cx="252" cy="80" r="3"/>
+<text x="40" y="29" text-anchor="end">CI</text>
+<text x="40" y="75" text-anchor="end">A</text>
+<text x="40" y="95" text-anchor="end">B</text>
+<text x="520" y="75" text-anchor="start">S</text>
+<text x="520" y="215" text-anchor="start">CO</text>
+</svg>

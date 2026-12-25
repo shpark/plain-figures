@@ -1,0 +1,53 @@
+<svg width="244" height="210" style="color:#000;--figure-bg:#fff" class="dia" viewBox="63 9 244 210" role="img" aria-labelledby="cmos-inverter-t cmos-inverter-d" xmlns="http://www.w3.org/2000/svg">
+<title id="cmos-inverter-t">CMOS inverter</title>
+<desc id="cmos-inverter-d">A PMOS transistor from VDD to output Y and an NMOS transistor from Y to ground. Input A drives both gates. A = 0 turns on the PMOS transistor and Y is 1. A = 1 turns on the NMOS transistor and Y is 0.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="63" y="9" width="244" height="210" fill="#fff"/>
+<path class="wave" fill="none" d="M 188 40 L 212 40"/>
+<text x="200" y="29" text-anchor="middle">V<tspan class="sub" dy="4">DD</tspan></text>
+<path class="wave" fill="none" d="M 200 40 L 200 56"/>
+<path class="wave" fill="none" d="M 200 56 L 200 70 L 184 70"/>
+<path class="wave" fill="none" d="M 200 104 L 200 90 L 184 90"/>
+<path class="wave" fill="none" d="M 184 65 L 184 95"/>
+<path class="wave" fill="none" d="M 178 69 L 178 91"/>
+<path class="wave" fill="none" d="M 160 80 L 169 80"/>
+<circle class="wave" cx="173.5" cy="80" r="4.5"/>
+<path class="wave" fill="none" d="M 200 104 L 200 136"/>
+<path class="wave" fill="none" d="M 200 136 L 200 150 L 184 150"/>
+<path class="wave" fill="none" d="M 200 184 L 200 170 L 184 170"/>
+<path class="wave" fill="none" d="M 184 145 L 184 175"/>
+<path class="wave" fill="none" d="M 178 149 L 178 171"/>
+<path class="wave" fill="none" d="M 160 160 L 178 160"/>
+<path class="wave" fill="none" d="M 200 184 L 200 200"/>
+<path class="wave" fill="none" d="M 188 200 L 212 200"/>
+<path class="wave" fill="none" d="M 192.5 205 L 207.5 205"/>
+<path class="wave" fill="none" d="M 197 210 L 203 210"/>
+<path class="wave" fill="none" d="M 160 80 L 140 80 L 140 160 L 160 160"/>
+<path class="wave" fill="none" d="M 93 120 L 140 120"/>
+<path class="wave" fill="none" d="M 200 120 L 277 120"/>
+<circle class="dot" cx="140" cy="120" r="3"/>
+<circle class="dot" cx="200" cy="120" r="3"/>
+<circle class="wave" cx="90" cy="120" r="3"/>
+<circle class="wave" cx="280" cy="120" r="3"/>
+<text x="79" y="125" text-anchor="end">A</text>
+<text x="291" y="125" text-anchor="start">Y</text>
+<text x="220" y="85" text-anchor="start">PMOS</text>
+<text x="220" y="165" text-anchor="start">NMOS</text>
+</svg>

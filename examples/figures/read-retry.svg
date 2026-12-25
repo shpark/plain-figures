@@ -1,0 +1,57 @@
+<svg width="527" height="367" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-8 2 527 367" role="img" aria-labelledby="read-retry-t read-retry-d" xmlns="http://www.w3.org/2000/svg">
+<title id="read-retry-t">Read with retries</title>
+<desc id="read-retry-d">The count starts at 0. Data and checksum are read. If the checksum is correct, the data is used. If not, and the count is below 3, 1 is added to the count and the data is read again. Otherwise an error is reported.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="-8" y="2" width="527" height="367" fill="#fff"/>
+<rect class="wave" x="155" y="10" width="190" height="40"/>
+<text x="250" y="35" text-anchor="middle">Set count to 0</text>
+<rect class="wave" x="155" y="84" width="190" height="40"/>
+<text x="250" y="109" text-anchor="middle">Read data and checksum</text>
+<path class="wave" d="M 250 158 L 325 200 L 250 242 L 175 200 Z"/>
+<text x="250" y="196" text-anchor="middle">Checksum</text>
+<text x="250" y="214" text-anchor="middle">correct?</text>
+<path class="wave" d="M 250 276 L 325 318 L 250 360 L 175 318 Z"/>
+<text x="250" y="314" text-anchor="middle">count</text>
+<text x="250" y="332" text-anchor="middle">&lt; 3?</text>
+<rect class="wave" x="390" y="180" width="120" height="40"/>
+<text x="450" y="205" text-anchor="middle">Use data</text>
+<rect class="wave" x="390" y="298" width="120" height="40"/>
+<text x="450" y="323" text-anchor="middle">Report error</text>
+<rect class="wave" x="0" y="298" width="120" height="40"/>
+<text x="60" y="323" text-anchor="middle">Add 1 to count</text>
+<path class="wave" fill="none" d="M 250 50 L 250 78"/>
+<path class="dot" d="M250 84 L246.2 75 L253.8 75 Z"/>
+<path class="wave" fill="none" d="M 250 124 L 250 152"/>
+<path class="dot" d="M250 158 L246.2 149 L253.8 149 Z"/>
+<path class="wave" fill="none" d="M 250 242 L 250 270"/>
+<path class="dot" d="M250 276 L246.2 267 L253.8 267 Z"/>
+<path class="wave" fill="none" d="M 325 200 L 384 200"/>
+<path class="dot" d="M390 200 L381 203.8 L381 196.2 Z"/>
+<path class="wave" fill="none" d="M 325 318 L 384 318"/>
+<path class="dot" d="M390 318 L381 321.8 L381 314.2 Z"/>
+<path class="wave" fill="none" d="M 175 318 L 126 318"/>
+<path class="dot" d="M120 318 L129 314.2 L129 321.8 Z"/>
+<path class="wave" fill="none" d="M 60 298 L 60 104 L 149 104"/>
+<path class="dot" d="M155 104 L146 107.8 L146 100.2 Z"/>
+<text x="260" y="262" text-anchor="start">no</text>
+<text x="352" y="192" text-anchor="middle">yes</text>
+<text x="352" y="310" text-anchor="middle">no</text>
+<text x="150" y="310" text-anchor="middle">yes</text>
+</svg>

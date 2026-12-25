@@ -1,0 +1,45 @@
+<figure class="diagram" style="--min:427px">
+<svg class="dia" viewBox="-8 -8 477 463" style="max-width:477px" role="img" aria-labelledby="boot-chain-t boot-chain-d" xmlns="http://www.w3.org/2000/svg">
+<title id="boot-chain-t">Boot chain with checks</title>
+<desc id="boot-chain-d">Four stages from top to bottom. The boot ROM runs in ROM. It checks the first loader and starts it. The first loader runs in SRAM and sets up the DRAM. It checks the second loader and starts it. The second loader runs in DRAM. It checks the kernel and starts it. The kernel runs in DRAM and starts the tasks. If one of the three checks fails, that stage starts recovery mode instead.</desc>
+<rect class="wave" x="0" y="0" width="220" height="74"/>
+<text class="name" x="110" y="24" text-anchor="middle">Boot ROM</text>
+<text x="110" y="42" text-anchor="middle">runs in ROM</text>
+<text x="110" y="60" text-anchor="middle">checks the first loader</text>
+<path class="wave" fill="none" d="M 110 74 L 110 118"/>
+<path class="dot" d="M110 124 L106.2 115 L113.8 115 Z"/>
+<text x="124" y="103" text-anchor="start">correct: start it</text>
+<path class="wave" fill="none" d="M 220 37 L 324 37"/>
+<path class="dot" d="M330 37 L321 40.8 L321 33.2 Z"/>
+<text x="272" y="28" text-anchor="middle">wrong</text>
+<rect class="wave" x="0" y="124" width="220" height="74"/>
+<text class="name" x="110" y="148" text-anchor="middle">First loader</text>
+<text x="110" y="166" text-anchor="middle">runs in SRAM, sets up DRAM</text>
+<text x="110" y="184" text-anchor="middle">checks the second loader</text>
+<path class="wave" fill="none" d="M 110 198 L 110 242"/>
+<path class="dot" d="M110 248 L106.2 239 L113.8 239 Z"/>
+<text x="124" y="227" text-anchor="start">correct: start it</text>
+<path class="wave" fill="none" d="M 220 161 L 324 161"/>
+<path class="dot" d="M330 161 L321 164.8 L321 157.2 Z"/>
+<text x="272" y="152" text-anchor="middle">wrong</text>
+<rect class="wave" x="0" y="248" width="220" height="74"/>
+<text class="name" x="110" y="272" text-anchor="middle">Second loader</text>
+<text x="110" y="290" text-anchor="middle">runs in DRAM</text>
+<text x="110" y="308" text-anchor="middle">checks the kernel</text>
+<path class="wave" fill="none" d="M 110 322 L 110 366"/>
+<path class="dot" d="M110 372 L106.2 363 L113.8 363 Z"/>
+<text x="124" y="351" text-anchor="start">correct: start it</text>
+<path class="wave" fill="none" d="M 220 285 L 324 285"/>
+<path class="dot" d="M330 285 L321 288.8 L321 281.2 Z"/>
+<text x="272" y="276" text-anchor="middle">wrong</text>
+<rect class="wave" x="0" y="372" width="220" height="74"/>
+<text class="name" x="110" y="396" text-anchor="middle">Kernel</text>
+<text x="110" y="414" text-anchor="middle">runs in DRAM</text>
+<text x="110" y="432" text-anchor="middle">starts the tasks</text>
+<rect class="wave" x="330" y="0" width="130" height="322"/>
+<text class="name" x="395" y="148" text-anchor="middle">Recovery mode</text>
+<text x="395" y="166" text-anchor="middle">waits for</text>
+<text x="395" y="184" text-anchor="middle">a new image</text>
+</svg>
+<figcaption>Each stage checks the signature of the next one before it starts it. If the signature is wrong, recovery mode starts instead. Only the boot ROM is trusted without a check, because it cannot be changed.</figcaption>
+</figure>

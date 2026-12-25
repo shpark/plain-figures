@@ -1,0 +1,80 @@
+<svg width="679" height="353" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-63 -15 679 353" role="img" aria-labelledby="damping-t damping-d" xmlns="http://www.w3.org/2000/svg">
+<title id="damping-t">Step response for three damping ratios</title>
+<desc id="damping-d">Step response of a second-order system with final value 1, against ω0 times t from 0 to 15. Damping ratio 0.2 rises to 1.53 at 3.2 and rings. Damping ratio 0.7 peaks at 1.05 at 4.4. Damping ratio 2 does not overshoot and reaches 0.98 at 15.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="-63" y="-15" width="679" height="353" fill="#fff"/>
+<path class="grid" fill="none" d="M 120 280 L 120 0"/>
+<path class="grid" fill="none" d="M 240 280 L 240 0"/>
+<path class="grid" fill="none" d="M 360 280 L 360 0"/>
+<path class="grid" fill="none" d="M 480 280 L 480 0"/>
+<path class="grid" fill="none" d="M 600 280 L 600 0"/>
+<path class="grid" fill="none" d="M 0 245 L 600 245"/>
+<path class="grid" fill="none" d="M 0 210 L 600 210"/>
+<path class="grid" fill="none" d="M 0 175 L 600 175"/>
+<path class="grid" fill="none" d="M 0 140 L 600 140"/>
+<path class="grid" fill="none" d="M 0 105 L 600 105"/>
+<path class="grid" fill="none" d="M 0 70 L 600 70"/>
+<path class="grid" fill="none" d="M 0 35 L 600 35"/>
+<path class="grid" fill="none" d="M 0 0 L 600 0"/>
+<path class="wave" fill="none" d="M 0 0 L 0 280 L 600 280"/>
+<path class="axis" fill="none" d="M 0 280 L 0 285"/>
+<text class="num" x="0" y="301" text-anchor="middle">0</text>
+<path class="axis" fill="none" d="M 120 280 L 120 285"/>
+<text class="num" x="120" y="301" text-anchor="middle">3</text>
+<path class="axis" fill="none" d="M 240 280 L 240 285"/>
+<text class="num" x="240" y="301" text-anchor="middle">6</text>
+<path class="axis" fill="none" d="M 360 280 L 360 285"/>
+<text class="num" x="360" y="301" text-anchor="middle">9</text>
+<path class="axis" fill="none" d="M 480 280 L 480 285"/>
+<text class="num" x="480" y="301" text-anchor="middle">12</text>
+<path class="axis" fill="none" d="M 600 280 L 600 285"/>
+<text class="num" x="600" y="301" text-anchor="middle">15</text>
+<path class="axis" fill="none" d="M -5 280 L 0 280"/>
+<text class="num" x="-10" y="285" text-anchor="end">0.0</text>
+<path class="axis" fill="none" d="M -5 245 L 0 245"/>
+<text class="num" x="-10" y="250" text-anchor="end">0.2</text>
+<path class="axis" fill="none" d="M -5 210 L 0 210"/>
+<text class="num" x="-10" y="215" text-anchor="end">0.4</text>
+<path class="axis" fill="none" d="M -5 175 L 0 175"/>
+<text class="num" x="-10" y="180" text-anchor="end">0.6</text>
+<path class="axis" fill="none" d="M -5 140 L 0 140"/>
+<text class="num" x="-10" y="145" text-anchor="end">0.8</text>
+<path class="axis" fill="none" d="M -5 105 L 0 105"/>
+<text class="num" x="-10" y="110" text-anchor="end">1.0</text>
+<path class="axis" fill="none" d="M -5 70 L 0 70"/>
+<text class="num" x="-10" y="75" text-anchor="end">1.2</text>
+<path class="axis" fill="none" d="M -5 35 L 0 35"/>
+<text class="num" x="-10" y="40" text-anchor="end">1.4</text>
+<path class="axis" fill="none" d="M -5 0 L 0 0"/>
+<text class="num" x="-10" y="5" text-anchor="end">1.6</text>
+<text x="300" y="325" text-anchor="middle">Normalized time ω<tspan class="sub" dy="4">0</tspan><tspan dy="-4">t</tspan></text>
+<text x="-44.2" y="140" text-anchor="middle" transform="rotate(-90 -44.2 140)">Output / final value</text>
+<path class="wave" fill="none" d="M 0 280 L 2 279.8 L 4 279.1 L 6 278.1 L 8 276.6 L 10 274.7 L 12 272.5 L 14 269.9 L 16 266.9 L 18 263.6 L 20 259.9 L 22 256 L 24 251.7 L 26 247.2 L 28 242.4 L 30 237.4 L 32 232.1 L 34 226.6 L 36 221 L 38 215.1 L 40 209.1 L 42 203 L 44 196.7 L 46 190.4 L 48 183.9 L 50 177.4 L 52 170.8 L 54 164.2 L 56 157.6 L 58 151 L 60 144.4 L 62 137.9 L 64 131.3 L 66 124.9 L 68 118.5 L 70 112.2 L 72 106.1 L 74 100 L 76 94.1 L 78 88.3 L 80 82.7 L 82 77.2 L 84 72 L 86 66.9 L 88 62 L 90 57.3 L 92 52.8 L 94 48.5 L 96 44.5 L 98 40.7 L 100 37.1 L 102 33.8 L 104 30.7 L 106 27.8 L 108 25.2 L 110 22.9 L 112 20.8 L 114 18.9 L 116 17.3 L 118 16 L 120 14.9 L 122 14 L 124 13.4 L 126 13 L 128 12.8 L 130 12.9 L 132 13.2 L 134 13.8 L 136 14.5 L 138 15.5 L 140 16.6 L 142 18 L 144 19.5 L 146 21.3 L 148 23.2 L 150 25.2 L 152 27.4 L 154 29.8 L 156 32.3 L 158 34.9 L 160 37.7 L 162 40.6 L 164 43.5 L 166 46.6 L 168 49.8 L 170 53 L 172 56.3 L 174 59.6 L 176 63 L 178 66.4 L 180 69.9 L 182 73.4 L 184 76.8 L 186 80.3 L 188 83.8 L 190 87.3 L 192 90.7 L 194 94.1 L 196 97.5 L 198 100.8 L 200 104 L 202 107.2 L 204 110.4 L 206 113.4 L 208 116.4 L 210 119.3 L 212 122.1 L 214 124.7 L 216 127.3 L 218 129.8 L 220 132.2 L 222 134.5 L 224 136.6 L 226 138.6 L 228 140.5 L 230 142.3 L 232 143.9 L 234 145.5 L 236 146.8 L 238 148.1 L 240 149.2 L 242 150.2 L 244 151.1 L 246 151.8 L 248 152.4 L 250 152.9 L 252 153.2 L 254 153.4 L 256 153.5 L 258 153.5 L 260 153.4 L 262 153.1 L 264 152.7 L 266 152.2 L 268 151.6 L 270 150.9 L 272 150.1 L 274 149.2 L 276 148.2 L 278 147.2 L 280 146 L 282 144.8 L 284 143.5 L 286 142.1 L 288 140.6 L 290 139.1 L 292 137.6 L 294 136 L 296 134.3 L 298 132.6 L 300 130.9 L 302 129.1 L 304 127.3 L 306 125.5 L 308 123.7 L 310 121.9 L 312 120.1 L 314 118.2 L 316 116.4 L 318 114.6 L 320 112.8 L 322 111 L 324 109.2 L 326 107.4 L 328 105.7 L 330 104 L 332 102.4 L 334 100.8 L 336 99.2 L 338 97.7 L 340 96.2 L 342 94.8 L 344 93.4 L 346 92.1 L 348 90.8 L 350 89.6 L 352 88.5 L 354 87.4 L 356 86.4 L 358 85.5 L 360 84.6 L 362 83.8 L 364 83.1 L 366 82.4 L 368 81.8 L 370 81.3 L 372 80.8 L 374 80.4 L 376 80.1 L 378 79.8 L 380 79.6 L 382 79.5 L 384 79.4 L 386 79.5 L 388 79.5 L 390 79.7 L 392 79.8 L 394 80.1 L 396 80.4 L 398 80.8 L 400 81.2 L 402 81.6 L 404 82.2 L 406 82.7 L 408 83.3 L 410 84 L 412 84.7 L 414 85.4 L 416 86.1 L 418 86.9 L 420 87.7 L 422 88.6 L 424 89.5 L 426 90.3 L 428 91.3 L 430 92.2 L 432 93.1 L 434 94.1 L 436 95 L 438 96 L 440 96.9 L 442 97.9 L 444 98.9 L 446 99.8 L 448 100.8 L 450 101.7 L 452 102.7 L 454 103.6 L 456 104.5 L 458 105.4 L 460 106.3 L 462 107.1 L 464 107.9 L 466 108.8 L 468 109.5 L 470 110.3 L 472 111 L 474 111.7 L 476 112.4 L 478 113 L 480 113.6 L 482 114.2 L 484 114.7 L 486 115.2 L 488 115.7 L 490 116.1 L 492 116.5 L 494 116.9 L 496 117.2 L 498 117.5 L 500 117.7 L 502 117.9 L 504 118.1 L 506 118.2 L 508 118.4 L 510 118.4 L 512 118.5 L 514 118.5 L 516 118.4 L 518 118.4 L 520 118.3 L 522 118.1 L 524 118 L 526 117.8 L 528 117.6 L 530 117.3 L 532 117.1 L 534 116.8 L 536 116.5 L 538 116.1 L 540 115.8 L 542 115.4 L 544 115 L 546 114.6 L 548 114.1 L 550 113.7 L 552 113.2 L 554 112.8 L 556 112.3 L 558 111.8 L 560 111.3 L 562 110.8 L 564 110.3 L 566 109.8 L 568 109.3 L 570 108.8 L 572 108.3 L 574 107.8 L 576 107.3 L 578 106.8 L 580 106.3 L 582 105.8 L 584 105.3 L 586 104.9 L 588 104.4 L 590 103.9 L 592 103.5 L 594 103.1 L 596 102.7 L 598 102.3 L 600 101.9"/>
+<path class="wave second" fill="none" d="M 0 280 L 2 279.8 L 4 279.2 L 6 278.2 L 8 276.8 L 10 275.1 L 12 273.2 L 14 270.9 L 16 268.4 L 18 265.7 L 20 262.8 L 22 259.7 L 24 256.4 L 26 253 L 28 249.5 L 30 245.8 L 32 242.1 L 34 238.2 L 36 234.4 L 38 230.4 L 40 226.5 L 42 222.5 L 44 218.5 L 46 214.4 L 48 210.4 L 50 206.4 L 52 202.5 L 54 198.6 L 56 194.7 L 58 190.8 L 60 187 L 62 183.3 L 64 179.6 L 66 176 L 68 172.5 L 70 169 L 72 165.7 L 74 162.4 L 76 159.2 L 78 156 L 80 153 L 82 150.1 L 84 147.2 L 86 144.4 L 88 141.8 L 90 139.2 L 92 136.7 L 94 134.3 L 96 132 L 98 129.8 L 100 127.6 L 102 125.6 L 104 123.7 L 106 121.8 L 108 120 L 110 118.3 L 112 116.7 L 114 115.2 L 116 113.7 L 118 112.4 L 120 111.1 L 122 109.8 L 124 108.7 L 126 107.6 L 128 106.6 L 130 105.6 L 132 104.7 L 134 103.9 L 136 103.1 L 138 102.4 L 140 101.8 L 142 101.2 L 144 100.6 L 146 100.1 L 148 99.6 L 150 99.2 L 152 98.8 L 154 98.5 L 156 98.2 L 158 97.9 L 160 97.7 L 162 97.5 L 164 97.4 L 166 97.2 L 168 97.1 L 170 97 L 172 97 L 174 97 L 176 97 L 178 97 L 180 97 L 182 97 L 184 97.1 L 186 97.2 L 188 97.3 L 190 97.4 L 192 97.5 L 194 97.6 L 196 97.7 L 198 97.9 L 200 98 L 202 98.2 L 204 98.4 L 206 98.5 L 208 98.7 L 210 98.9 L 212 99.1 L 214 99.2 L 216 99.4 L 218 99.6 L 220 99.8 L 222 100 L 224 100.2 L 226 100.3 L 228 100.5 L 230 100.7 L 232 100.9 L 234 101.1 L 236 101.2 L 238 101.4 L 240 101.6 L 242 101.7 L 244 101.9 L 246 102.1 L 248 102.2 L 250 102.4 L 252 102.5 L 254 102.7 L 256 102.8 L 258 102.9 L 260 103.1 L 262 103.2 L 264 103.3 L 266 103.4 L 268 103.5 L 270 103.7 L 272 103.8 L 274 103.9 L 276 104 L 278 104.1 L 280 104.1 L 282 104.2 L 284 104.3 L 286 104.4 L 288 104.5 L 290 104.5 L 292 104.6 L 294 104.7 L 296 104.7 L 298 104.8 L 300 104.8 L 302 104.9 L 304 104.9 L 306 105 L 308 105 L 310 105.1 L 312 105.1 L 314 105.1 L 316 105.1 L 318 105.2 L 320 105.2 L 322 105.2 L 324 105.2 L 326 105.3 L 328 105.3 L 330 105.3 L 332 105.3 L 334 105.3 L 336 105.3 L 338 105.3 L 340 105.4 L 342 105.4 L 344 105.4 L 346 105.4 L 348 105.4 L 350 105.4 L 352 105.4 L 354 105.4 L 356 105.4 L 358 105.4 L 360 105.4 L 362 105.4 L 364 105.4 L 366 105.4 L 368 105.3 L 370 105.3 L 372 105.3 L 374 105.3 L 376 105.3 L 378 105.3 L 380 105.3 L 382 105.3 L 384 105.3 L 386 105.3 L 388 105.3 L 390 105.3 L 392 105.3 L 394 105.2 L 396 105.2 L 398 105.2 L 400 105.2 L 402 105.2 L 404 105.2 L 406 105.2 L 408 105.2 L 410 105.2 L 412 105.2 L 414 105.2 L 416 105.2 L 418 105.1 L 420 105.1 L 422 105.1 L 424 105.1 L 426 105.1 L 428 105.1 L 430 105.1 L 432 105.1 L 434 105.1 L 436 105.1 L 438 105.1 L 440 105.1 L 442 105.1 L 444 105.1 L 446 105.1 L 448 105.1 L 450 105.1 L 452 105 L 454 105 L 456 105 L 458 105 L 460 105 L 462 105 L 464 105 L 466 105 L 468 105 L 470 105 L 472 105 L 474 105 L 476 105 L 478 105 L 480 105 L 482 105 L 484 105 L 486 105 L 488 105 L 490 105 L 492 105 L 494 105 L 496 105 L 498 105 L 500 105 L 502 105 L 504 105 L 506 105 L 508 105 L 510 105 L 512 105 L 514 105 L 516 105 L 518 105 L 520 105 L 522 105 L 524 105 L 526 105 L 528 105 L 530 105 L 532 105 L 534 105 L 536 105 L 538 105 L 540 105 L 542 105 L 544 105 L 546 105 L 548 105 L 550 105 L 552 105 L 554 105 L 556 105 L 558 105 L 560 105 L 562 105 L 564 105 L 566 105 L 568 105 L 570 105 L 572 105 L 574 105 L 576 105 L 578 105 L 580 105 L 582 105 L 584 105 L 586 105 L 588 105 L 590 105 L 592 105 L 594 105 L 596 105 L 598 105 L 600 105"/>
+<path class="wave third" fill="none" d="M 0 280 L 2 279.8 L 4 279.2 L 6 278.4 L 8 277.3 L 10 276 L 12 274.6 L 14 273 L 16 271.3 L 18 269.6 L 20 267.8 L 22 266 L 24 264.1 L 26 262.2 L 28 260.3 L 30 258.4 L 32 256.5 L 34 254.6 L 36 252.7 L 38 250.8 L 40 248.9 L 42 247 L 44 245.2 L 46 243.4 L 48 241.5 L 50 239.7 L 52 238 L 54 236.2 L 56 234.5 L 58 232.8 L 60 231.1 L 62 229.4 L 64 227.8 L 66 226.1 L 68 224.5 L 70 222.9 L 72 221.4 L 74 219.8 L 76 218.3 L 78 216.8 L 80 215.3 L 82 213.8 L 84 212.4 L 86 211 L 88 209.6 L 90 208.2 L 92 206.8 L 94 205.4 L 96 204.1 L 98 202.8 L 100 201.5 L 102 200.2 L 104 198.9 L 106 197.7 L 108 196.5 L 110 195.2 L 112 194 L 114 192.9 L 116 191.7 L 118 190.5 L 120 189.4 L 122 188.3 L 124 187.2 L 126 186.1 L 128 185 L 130 183.9 L 132 182.9 L 134 181.8 L 136 180.8 L 138 179.8 L 140 178.8 L 142 177.8 L 144 176.9 L 146 175.9 L 148 175 L 150 174 L 152 173.1 L 154 172.2 L 156 171.3 L 158 170.4 L 160 169.6 L 162 168.7 L 164 167.8 L 166 167 L 168 166.2 L 170 165.4 L 172 164.6 L 174 163.8 L 176 163 L 178 162.2 L 180 161.5 L 182 160.7 L 184 160 L 186 159.2 L 188 158.5 L 190 157.8 L 192 157.1 L 194 156.4 L 196 155.7 L 198 155 L 200 154.4 L 202 153.7 L 204 153.1 L 206 152.4 L 208 151.8 L 210 151.2 L 212 150.6 L 214 150 L 216 149.4 L 218 148.8 L 220 148.2 L 222 147.6 L 224 147 L 226 146.5 L 228 145.9 L 230 145.4 L 232 144.9 L 234 144.3 L 236 143.8 L 238 143.3 L 240 142.8 L 242 142.3 L 244 141.8 L 246 141.3 L 248 140.8 L 250 140.3 L 252 139.9 L 254 139.4 L 256 138.9 L 258 138.5 L 260 138 L 262 137.6 L 264 137.2 L 266 136.7 L 268 136.3 L 270 135.9 L 272 135.5 L 274 135.1 L 276 134.7 L 278 134.3 L 280 133.9 L 282 133.5 L 284 133.1 L 286 132.8 L 288 132.4 L 290 132 L 292 131.7 L 294 131.3 L 296 131 L 298 130.6 L 300 130.3 L 302 129.9 L 304 129.6 L 306 129.3 L 308 129 L 310 128.6 L 312 128.3 L 314 128 L 316 127.7 L 318 127.4 L 320 127.1 L 322 126.8 L 324 126.5 L 326 126.2 L 328 125.9 L 330 125.7 L 332 125.4 L 334 125.1 L 336 124.9 L 338 124.6 L 340 124.3 L 342 124.1 L 344 123.8 L 346 123.6 L 348 123.3 L 350 123.1 L 352 122.8 L 354 122.6 L 356 122.4 L 358 122.1 L 360 121.9 L 362 121.7 L 364 121.5 L 366 121.2 L 368 121 L 370 120.8 L 372 120.6 L 374 120.4 L 376 120.2 L 378 120 L 380 119.8 L 382 119.6 L 384 119.4 L 386 119.2 L 388 119 L 390 118.8 L 392 118.6 L 394 118.5 L 396 118.3 L 398 118.1 L 400 117.9 L 402 117.8 L 404 117.6 L 406 117.4 L 408 117.3 L 410 117.1 L 412 116.9 L 414 116.8 L 416 116.6 L 418 116.5 L 420 116.3 L 422 116.2 L 424 116 L 426 115.9 L 428 115.7 L 430 115.6 L 432 115.4 L 434 115.3 L 436 115.2 L 438 115 L 440 114.9 L 442 114.8 L 444 114.6 L 446 114.5 L 448 114.4 L 450 114.3 L 452 114.1 L 454 114 L 456 113.9 L 458 113.8 L 460 113.7 L 462 113.5 L 464 113.4 L 466 113.3 L 468 113.2 L 470 113.1 L 472 113 L 474 112.9 L 476 112.8 L 478 112.7 L 480 112.6 L 482 112.5 L 484 112.4 L 486 112.3 L 488 112.2 L 490 112.1 L 492 112 L 494 111.9 L 496 111.8 L 498 111.7 L 500 111.6 L 502 111.5 L 504 111.4 L 506 111.4 L 508 111.3 L 510 111.2 L 512 111.1 L 514 111 L 516 110.9 L 518 110.9 L 520 110.8 L 522 110.7 L 524 110.6 L 526 110.6 L 528 110.5 L 530 110.4 L 532 110.3 L 534 110.3 L 536 110.2 L 538 110.1 L 540 110.1 L 542 110 L 544 109.9 L 546 109.9 L 548 109.8 L 550 109.7 L 552 109.7 L 554 109.6 L 556 109.5 L 558 109.5 L 560 109.4 L 562 109.4 L 564 109.3 L 566 109.3 L 568 109.2 L 570 109.1 L 572 109.1 L 574 109 L 576 109 L 578 108.9 L 580 108.9 L 582 108.8 L 584 108.8 L 586 108.7 L 588 108.7 L 590 108.6 L 592 108.6 L 594 108.5 L 596 108.5 L 598 108.4 L 600 108.4"/>
+<rect class="blank" x="360" y="175" width="240" height="87.5"/>
+<rect class="axis" x="360" y="175" width="240" height="87.5"/>
+<path class="wave" fill="none" d="M 376 195 L 432 195"/>
+<text x="444" y="200" text-anchor="start">damping ratio 0.2</text>
+<path class="wave second" fill="none" d="M 376 219 L 432 219"/>
+<text x="444" y="224" text-anchor="start">damping ratio 0.7</text>
+<path class="wave third" fill="none" d="M 376 243 L 432 243"/>
+<text x="444" y="248" text-anchor="start">damping ratio 2</text>
+</svg>

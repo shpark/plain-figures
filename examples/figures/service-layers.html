@@ -1,0 +1,67 @@
+<figure class="diagram" style="--min:667px">
+<svg class="dia" viewBox="-8 -8 745 385" style="max-width:745px" role="img" aria-labelledby="service-layers-t service-layers-d" xmlns="http://www.w3.org/2000/svg">
+<title id="service-layers-t">Layers of a service</title>
+<desc id="service-layers-d">Three layers in one process, from top to bottom. Entry points: web API, command line, timer jobs. Business rules: orders, stock, invoices. Clients: database client, broker client, mail client. Each layer calls the one below it. All three use the shared code: log, settings, metrics. Each client talks over the network to its own system: database, message broker, mail server.</desc>
+<rect class="wave" x="0" y="0" width="568" height="72"/>
+<text class="name" x="16" y="32" text-anchor="start">Entry</text>
+<text class="name" x="16" y="50" text-anchor="start">points</text>
+<rect class="wave" x="130" y="16" width="130" height="40"/>
+<text x="195" y="41" text-anchor="middle">Web API</text>
+<rect class="wave" x="276" y="16" width="130" height="40"/>
+<text x="341" y="41" text-anchor="middle">Command line</text>
+<rect class="wave" x="422" y="16" width="130" height="40"/>
+<text x="487" y="41" text-anchor="middle">Timer jobs</text>
+<path class="wave" fill="none" d="M 568 36 L 612 36"/>
+<path class="dot" d="M618 36 L609 39.8 L609 32.2 Z"/>
+<rect class="wave" x="0" y="104" width="568" height="72"/>
+<text class="name" x="16" y="136" text-anchor="start">Business</text>
+<text class="name" x="16" y="154" text-anchor="start">rules</text>
+<rect class="wave" x="130" y="120" width="130" height="40"/>
+<text x="195" y="145" text-anchor="middle">Orders</text>
+<rect class="wave" x="276" y="120" width="130" height="40"/>
+<text x="341" y="145" text-anchor="middle">Stock</text>
+<rect class="wave" x="422" y="120" width="130" height="40"/>
+<text x="487" y="145" text-anchor="middle">Invoices</text>
+<path class="wave" fill="none" d="M 568 140 L 612 140"/>
+<path class="dot" d="M618 140 L609 143.8 L609 136.2 Z"/>
+<path class="wave" fill="none" d="M 341 72 L 341 98"/>
+<path class="dot" d="M341 104 L337.2 95 L344.8 95 Z"/>
+<text x="353" y="93" text-anchor="start">calls</text>
+<rect class="wave" x="0" y="208" width="568" height="72"/>
+<text class="name" x="16" y="249" text-anchor="start">Clients</text>
+<rect class="wave" x="130" y="224" width="130" height="40"/>
+<text x="195" y="249" text-anchor="middle">Database client</text>
+<rect class="wave" x="276" y="224" width="130" height="40"/>
+<text x="341" y="249" text-anchor="middle">Broker client</text>
+<rect class="wave" x="422" y="224" width="130" height="40"/>
+<text x="487" y="249" text-anchor="middle">Mail client</text>
+<path class="wave" fill="none" d="M 568 244 L 612 244"/>
+<path class="dot" d="M618 244 L609 247.8 L609 240.2 Z"/>
+<path class="wave" fill="none" d="M 341 176 L 341 202"/>
+<path class="dot" d="M341 208 L337.2 199 L344.8 199 Z"/>
+<text x="353" y="197" text-anchor="start">calls</text>
+<rect class="wave" x="618" y="0" width="110" height="280"/>
+<text class="name" x="673" y="118" text-anchor="middle">Shared code</text>
+<text x="673" y="136" text-anchor="middle">log</text>
+<text x="673" y="154" text-anchor="middle">settings</text>
+<text x="673" y="172" text-anchor="middle">metrics</text>
+<text class="name" x="16" y="344" text-anchor="start">Other</text>
+<text class="name" x="16" y="362" text-anchor="start">systems</text>
+<rect class="wave" x="130" y="328" width="130" height="40"/>
+<text x="195" y="353" text-anchor="middle">Database</text>
+<path class="wave second" fill="none" d="M 195 270 L 195 322"/>
+<path class="dot" d="M195 328 L191.2 319 L198.8 319 Z"/>
+<path class="dot" d="M195 264 L198.8 273 L191.2 273 Z"/>
+<rect class="wave" x="276" y="328" width="130" height="40"/>
+<text x="341" y="353" text-anchor="middle">Message broker</text>
+<path class="wave second" fill="none" d="M 341 270 L 341 322"/>
+<path class="dot" d="M341 328 L337.2 319 L344.8 319 Z"/>
+<path class="dot" d="M341 264 L344.8 273 L337.2 273 Z"/>
+<rect class="wave" x="422" y="328" width="130" height="40"/>
+<text x="487" y="353" text-anchor="middle">Mail server</text>
+<path class="wave second" fill="none" d="M 487 270 L 487 322"/>
+<path class="dot" d="M487 328 L483.2 319 L490.8 319 Z"/>
+<path class="dot" d="M487 264 L490.8 273 L483.2 273 Z"/>
+</svg>
+<figcaption>Calls go down one layer at a time, never up, so a new kind of database should change only the clients. Every layer may use the shared code on the right. Dashed: messages over the network to other systems.</figcaption>
+</figure>

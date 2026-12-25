@@ -1,0 +1,67 @@
+<svg width="760" height="234" style="color:#000;--figure-bg:#fff" class="dia" viewBox="0 0 760 234" role="img" aria-labelledby="quiet-interval-t quiet-interval-d" xmlns="http://www.w3.org/2000/svg">
+<title id="quiet-interval-t">Periodic measurement with a long quiet interval</title>
+<desc id="quiet-interval-d">START rises at 20 µs and again at 1,020 µs, for 10 µs each time. BUSY is high from 20 to 60 µs and from 1,020 to 1,060 µs. RESULT changes from sample S0 to S1 at 60 µs, and to S2 at 1,060 µs.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="0" y="0" width="760" height="234" fill="#fff"/>
+<line class="guide" x1="552.5" y1="31" x2="552.5" y2="202"/>
+<line class="guide" x1="182.5" y1="31" x2="182.5" y2="202"/>
+<text class="num" x="108" y="18" text-anchor="end">time (µs)</text>
+<text class="num" x="120.0" y="18" text-anchor="middle">0</text>
+<line class="axis" x1="120.0" y1="24" x2="120.0" y2="31"/>
+<text class="num" x="182.5" y="18" text-anchor="middle">20</text>
+<line class="axis" x1="182.5" y1="24" x2="182.5" y2="31"/>
+<text class="num" x="307.5" y="18" text-anchor="middle">60</text>
+<line class="axis" x1="307.5" y1="24" x2="307.5" y2="31"/>
+<text class="num" x="370.0" y="18" text-anchor="middle">80</text>
+<line class="axis" x1="370.0" y1="24" x2="370.0" y2="31"/>
+<text class="num" x="490.0" y="18" text-anchor="middle">1,000</text>
+<line class="axis" x1="490.0" y1="24" x2="490.0" y2="31"/>
+<text class="num" x="552.5" y="18" text-anchor="middle">1,020</text>
+<line class="axis" x1="552.5" y1="24" x2="552.5" y2="31"/>
+<text class="num" x="677.5" y="18" text-anchor="middle">1,060</text>
+<line class="axis" x1="677.5" y1="24" x2="677.5" y2="31"/>
+<line class="axis" x1="120" y1="31" x2="740.0" y2="31"/>
+<line class="axis" x1="424" y1="37" x2="430" y2="25"/>
+<line class="axis" x1="430" y1="37" x2="436" y2="25"/>
+<text class="" x="108" y="63.0" text-anchor="end">START</text>
+<path class="wave" d="M120.0 70H178.5L186.5 46H209.8L217.8 70H548.5L556.5 46H579.8L587.8 70H740.0"/>
+<text class="" x="108" y="123.0" text-anchor="end">BUSY</text>
+<path class="wave" d="M120.0 130H178.5L186.5 106H303.5L311.5 130H548.5L556.5 106H673.5L681.5 130H740.0"/>
+<text class="" x="108" y="183.0" text-anchor="end">RESULT</text>
+<line class="wave" x1="120.0" y1="166" x2="303.5" y2="166"/>
+<line class="wave" x1="120.0" y1="190" x2="303.5" y2="190"/>
+<text class="lab" x="213.8" y="183.0" text-anchor="middle">S0</text>
+<line class="wave" x1="311.5" y1="166" x2="673.5" y2="166"/>
+<line class="wave" x1="311.5" y1="190" x2="673.5" y2="190"/>
+<line class="wave" x1="303.5" y1="166" x2="311.5" y2="190"/>
+<line class="wave" x1="303.5" y1="190" x2="311.5" y2="166"/>
+<text class="lab" x="492.5" y="183.0" text-anchor="middle">S1</text>
+<line class="wave" x1="681.5" y1="166" x2="740.0" y2="166"/>
+<line class="wave" x1="681.5" y1="190" x2="740.0" y2="190"/>
+<line class="wave" x1="673.5" y1="166" x2="681.5" y2="190"/>
+<line class="wave" x1="673.5" y1="190" x2="681.5" y2="166"/>
+<text class="lab" x="708.8" y="183.0" text-anchor="middle">S2</text>
+<line class="dimline" x1="182.5" y1="222" x2="552.5" y2="222"/>
+<line class="dimline" x1="182.5" y1="217" x2="182.5" y2="227"/>
+<line class="dimline" x1="552.5" y1="217" x2="552.5" y2="227"/>
+<path class="dot" d="M182.5 222 L191.5 218.2 L191.5 225.8 Z"/>
+<path class="dot" d="M552.5 222 L543.5 225.8 L543.5 218.2 Z"/>
+<text class="num" x="367.5" y="214" text-anchor="middle">1,000 µs</text>
+</svg>

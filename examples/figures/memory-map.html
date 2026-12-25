@@ -1,0 +1,58 @@
+<figure class="diagram" style="--min:635px">
+<svg class="dia" viewBox="-97 -34 710 514" style="max-width:710px" role="img" aria-labelledby="memory-map-t memory-map-d" xmlns="http://www.w3.org/2000/svg">
+<title id="memory-map-t">Memory map of a small firmware</title>
+<desc id="memory-map-d">Flash, from address 0x0000_0000 up: vector table, code from 0x0000_0400, constants from 0x0003_0000, initial values from 0x0003_8000, unused from 0x0003_9000 to the end at 0x0008_0000. SRAM, from address 0x2000_0000 up: .data, .bss from 0x2000_1000, heap from 0x2000_3000 to 0x2000_6000, free memory up to 0x2001_F000, stack up to the end at 0x2002_0000. The startup code copies the initial values from flash to .data. The stack grows down and the heap grows up.</desc>
+<text class="name" x="75" y="-14" text-anchor="middle">Flash, 512 KB</text>
+<text class="name" x="385" y="-14" text-anchor="middle">SRAM, 128 KB</text>
+<rect class="bar" x="0" y="0" width="150" height="264"/>
+<text x="75" y="137" text-anchor="middle">Unused</text>
+<text class="num" x="-8" y="5" text-anchor="end">0x0008_0000</text>
+<rect class="wave" x="0" y="264" width="150" height="44"/>
+<text x="75" y="291" text-anchor="middle">Initial values</text>
+<text class="num" x="-8" y="269" text-anchor="end">0x0003_9000</text>
+<rect class="wave" x="0" y="308" width="150" height="44"/>
+<text x="75" y="335" text-anchor="middle">Constants</text>
+<text class="num" x="-8" y="313" text-anchor="end">0x0003_8000</text>
+<rect class="wave" x="0" y="352" width="150" height="66"/>
+<text x="75" y="390" text-anchor="middle">Code</text>
+<text class="num" x="-8" y="357" text-anchor="end">0x0003_0000</text>
+<rect class="wave" x="0" y="418" width="150" height="44"/>
+<text x="75" y="445" text-anchor="middle">Vector table</text>
+<text class="num" x="-8" y="423" text-anchor="end">0x0000_0400</text>
+<text class="num" x="-8" y="467" text-anchor="end">0x0000_0000</text>
+<rect class="wave" x="310" y="0" width="150" height="44"/>
+<text x="385" y="27" text-anchor="middle">Stack</text>
+<text class="num" x="302" y="5" text-anchor="end">0x2002_0000</text>
+<rect class="bar" x="310" y="44" width="150" height="132"/>
+<text x="385" y="115" text-anchor="middle"></text>
+<text class="num" x="302" y="49" text-anchor="end">0x2001_F000</text>
+<rect class="wave" x="310" y="176" width="150" height="44"/>
+<text x="385" y="203" text-anchor="middle">Heap</text>
+<text class="num" x="302" y="181" text-anchor="end">0x2000_6000</text>
+<rect class="wave" x="310" y="220" width="150" height="44"/>
+<text x="385" y="247" text-anchor="middle">.bss (zeros)</text>
+<text class="num" x="302" y="225" text-anchor="end">0x2000_3000</text>
+<rect class="wave" x="310" y="264" width="150" height="44"/>
+<text x="385" y="291" text-anchor="middle">.data</text>
+<text class="num" x="302" y="269" text-anchor="end">0x2000_1000</text>
+<text class="num" x="302" y="313" text-anchor="end">0x2000_0000</text>
+<path class="wave" fill="none" d="M 385 44 L 385 78"/>
+<path class="dot" d="M385 84 L381.2 75 L388.8 75 Z"/>
+<text x="385" y="115" text-anchor="middle">Free</text>
+<path class="wave" fill="none" d="M 385 176 L 385 142"/>
+<path class="dot" d="M385 136 L388.8 145 L381.2 145 Z"/>
+<path class="wave second" fill="none" d="M 150 286 L 304 286"/>
+<path class="dot" d="M310 286 L301 289.8 L301 282.2 Z"/>
+<text x="178" y="278" text-anchor="middle">copy</text>
+<path class="axis" fill="none" d="M 500 0 L 470 0"/>
+<path class="dot" d="M464 0 L473 -3.8 L473 3.8 Z"/>
+<text x="508" y="5" text-anchor="start">stack start</text>
+<path class="axis" fill="none" d="M 500 44 L 470 44"/>
+<path class="dot" d="M464 44 L473 40.2 L473 47.8 Z"/>
+<text x="508" y="49" text-anchor="start">stack pointer</text>
+<path class="axis" fill="none" d="M 500 176 L 470 176"/>
+<path class="dot" d="M464 176 L473 172.2 L473 179.8 Z"/>
+<text x="508" y="181" text-anchor="start">heap end</text>
+</svg>
+<figcaption>Stack and heap grow toward each other. If they meet, they overwrite each other. The dashed arrow is the copy that the startup code makes. Grey: free or unused. The top address of each memory is the first one after its end. Illustrative sizes, not to scale.</figcaption>
+</figure>

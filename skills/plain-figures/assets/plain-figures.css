@@ -1,0 +1,32 @@
+/* Plain datasheet-style figures. Inline SVG takes the text colour of the page through currentColor.
+   Set --figure-bg to the page background (default: the --bg of mdBook, or white). */
+/* --min: smallest readable width of the figure. A narrower column scrolls; circuits set their own --min. */
+.diagram { --min: 680px; container-type: inline-size; margin: 1.5em 0; overflow-x: auto; }
+.diagram svg { display: block; width: 100%; min-width: var(--min); height: auto; color: inherit; }
+.diagram figcaption { font-size: .85em; opacity: .85; margin-top: .4em; position: sticky; left: 0; }
+/* Scroll hint. Its height is 0 unless the column (100cqw) is narrower than --min. */
+.diagram::before { content: "Scroll sideways to see the whole figure."; content: "Scroll sideways to see the whole figure." / "";
+  display: block; overflow: hidden; position: sticky; left: 0; font-size: .85em; line-height: 1.6; font-style: italic;
+  max-height: clamp(0px, (var(--min) - 100cqw) * 999, 3.2em); }
+/* One style for all figures, like a datasheet: one letter size, one line width, black and grey only. */
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+/* On paper every figure is black on white, also when the reader prints from a dark theme with backgrounds on. */
+@media print {
+  .diagram, .navy .diagram, .coal .diagram, .ayu .diagram, html:not(.js) .diagram { --min: 0px !important; --figure-bg: #fff; color: #000; background: #fff; overflow: visible; break-inside: avoid; }
+  .diagram::before { display: none; }
+}

@@ -1,0 +1,67 @@
+<svg width="689" height="323" style="color:#000;--figure-bg:#fff" class="dia" viewBox="26 35 689 323" role="img" aria-labelledby="queueing-delay-t queueing-delay-d" xmlns="http://www.w3.org/2000/svg">
+<title id="queueing-delay-t">Response time and load</title>
+<desc id="queueing-delay-d">Mean response time of one server against its load. Every request needs 10 ms of work on average. With varying work the response time is 20 ms at 50% load, 50 ms at 80% and 100 ms at 90%. With equal work it is 15 ms at 50%, 30 ms at 80% and 55 ms at 90%.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="26" y="35" width="689" height="323" fill="#fff"/>
+<path class="grid" fill="none" d="M 202 300 L 202 50"/>
+<path class="grid" fill="none" d="M 314 300 L 314 50"/>
+<path class="grid" fill="none" d="M 426 300 L 426 50"/>
+<path class="grid" fill="none" d="M 538 300 L 538 50"/>
+<path class="grid" fill="none" d="M 650 300 L 650 50"/>
+<path class="grid" fill="none" d="M 90 237.5 L 650 237.5"/>
+<path class="grid" fill="none" d="M 90 175 L 650 175"/>
+<path class="grid" fill="none" d="M 90 112.5 L 650 112.5"/>
+<path class="grid" fill="none" d="M 90 50 L 650 50"/>
+<path class="wave" fill="none" d="M 90 50 L 90 300 L 650 300"/>
+<path class="axis" fill="none" d="M 90 300 L 90 305"/>
+<text class="num" x="90" y="321" text-anchor="middle">0</text>
+<path class="axis" fill="none" d="M 202 300 L 202 305"/>
+<text class="num" x="202" y="321" text-anchor="middle">20</text>
+<path class="axis" fill="none" d="M 314 300 L 314 305"/>
+<text class="num" x="314" y="321" text-anchor="middle">40</text>
+<path class="axis" fill="none" d="M 426 300 L 426 305"/>
+<text class="num" x="426" y="321" text-anchor="middle">60</text>
+<path class="axis" fill="none" d="M 538 300 L 538 305"/>
+<text class="num" x="538" y="321" text-anchor="middle">80</text>
+<path class="axis" fill="none" d="M 650 300 L 650 305"/>
+<text class="num" x="650" y="321" text-anchor="middle">100</text>
+<path class="axis" fill="none" d="M 85 300 L 90 300"/>
+<text class="num" x="80" y="305" text-anchor="end">0</text>
+<path class="axis" fill="none" d="M 85 237.5 L 90 237.5"/>
+<text class="num" x="80" y="242.5" text-anchor="end">50</text>
+<path class="axis" fill="none" d="M 85 175 L 90 175"/>
+<text class="num" x="80" y="180" text-anchor="end">100</text>
+<path class="axis" fill="none" d="M 85 112.5 L 90 112.5"/>
+<text class="num" x="80" y="117.5" text-anchor="end">150</text>
+<path class="axis" fill="none" d="M 85 50 L 90 50"/>
+<text class="num" x="80" y="55" text-anchor="end">200</text>
+<text x="370" y="345" text-anchor="middle">Load of the server (%)</text>
+<text x="45.8" y="175" text-anchor="middle" transform="rotate(-90 45.8 175)">Mean response time (ms)</text>
+<path class="wave" fill="none" d="M 90 287.5 L 92.8 287.4 L 95.6 287.4 L 98.4 287.3 L 101.2 287.2 L 104 287.2 L 106.8 287.1 L 109.6 287 L 112.4 287 L 115.2 286.9 L 118 286.8 L 120.8 286.8 L 123.6 286.7 L 126.4 286.6 L 129.2 286.6 L 132 286.5 L 134.8 286.4 L 137.6 286.3 L 140.4 286.3 L 143.2 286.2 L 146 286.1 L 148.8 286 L 151.6 286 L 154.4 285.9 L 157.2 285.8 L 160 285.7 L 162.8 285.6 L 165.6 285.5 L 168.4 285.5 L 171.2 285.4 L 174 285.3 L 176.8 285.2 L 179.6 285.1 L 182.4 285 L 185.2 284.9 L 188 284.8 L 190.8 284.8 L 193.6 284.7 L 196.4 284.6 L 199.2 284.5 L 202 284.4 L 204.8 284.3 L 207.6 284.2 L 210.4 284.1 L 213.2 284 L 216 283.9 L 218.8 283.8 L 221.6 283.7 L 224.4 283.6 L 227.2 283.4 L 230 283.3 L 232.8 283.2 L 235.6 283.1 L 238.4 283 L 241.2 282.9 L 244 282.8 L 246.8 282.6 L 249.6 282.5 L 252.4 282.4 L 255.2 282.3 L 258 282.1 L 260.8 282 L 263.6 281.9 L 266.4 281.8 L 269.2 281.6 L 272 281.5 L 274.8 281.3 L 277.6 281.2 L 280.4 281.1 L 283.2 280.9 L 286 280.8 L 288.8 280.6 L 291.6 280.5 L 294.4 280.3 L 297.2 280.2 L 300 280 L 302.8 279.8 L 305.6 279.7 L 308.4 279.5 L 311.2 279.3 L 314 279.2 L 316.8 279 L 319.6 278.8 L 322.4 278.6 L 325.2 278.4 L 328 278.3 L 330.8 278.1 L 333.6 277.9 L 336.4 277.7 L 339.2 277.5 L 342 277.3 L 344.8 277.1 L 347.6 276.9 L 350.4 276.6 L 353.2 276.4 L 356 276.2 L 358.8 276 L 361.6 275.7 L 364.4 275.5 L 367.2 275.2 L 370 275 L 372.8 274.7 L 375.6 274.5 L 378.4 274.2 L 381.2 274 L 384 273.7 L 386.8 273.4 L 389.6 273.1 L 392.4 272.8 L 395.2 272.5 L 398 272.2 L 400.8 271.9 L 403.6 271.6 L 406.4 271.3 L 409.2 270.9 L 412 270.6 L 414.8 270.2 L 417.6 269.9 L 420.4 269.5 L 423.2 269.1 L 426 268.8 L 428.8 268.4 L 431.6 267.9 L 434.4 267.5 L 437.2 267.1 L 440 266.7 L 442.8 266.2 L 445.6 265.8 L 448.4 265.3 L 451.2 264.8 L 454 264.3 L 456.8 263.8 L 459.6 263.2 L 462.4 262.7 L 465.2 262.1 L 468 261.5 L 470.8 260.9 L 473.6 260.3 L 476.4 259.7 L 479.2 259 L 482 258.3 L 484.8 257.6 L 487.6 256.9 L 490.4 256.1 L 493.2 255.4 L 496 254.5 L 498.8 253.7 L 501.6 252.8 L 504.4 251.9 L 507.2 251 L 510 250 L 512.8 249 L 515.6 247.9 L 518.4 246.8 L 521.2 245.7 L 524 244.4 L 526.8 243.2 L 529.6 241.9 L 532.4 240.5 L 535.2 239 L 538 237.5 L 540.8 235.9 L 543.6 234.2 L 546.4 232.4 L 549.2 230.6 L 552 228.6 L 554.8 226.5 L 557.6 224.2 L 560.4 221.9 L 563.2 219.4 L 566 216.7 L 568.8 213.8 L 571.6 210.7 L 574.4 207.4 L 577.2 203.8 L 580 200 L 582.8 195.8 L 585.6 191.3 L 588.4 186.4 L 591.2 181 L 594 175 L 596.8 168.4 L 599.6 161.1 L 602.4 152.9 L 605.2 143.7 L 608 133.3 L 610.8 121.4 L 613.6 107.7 L 616.4 91.7 L 619.2 72.7 L 622 50"/>
+<circle class="dot" cx="594" cy="175" r="4"/>
+<path class="wave second" fill="none" d="M 90 287.5 L 92.8 287.5 L 95.6 287.4 L 98.4 287.4 L 101.2 287.4 L 104 287.3 L 106.8 287.3 L 109.6 287.3 L 112.4 287.2 L 115.2 287.2 L 118 287.2 L 120.8 287.1 L 123.6 287.1 L 126.4 287.1 L 129.2 287 L 132 287 L 134.8 287 L 137.6 286.9 L 140.4 286.9 L 143.2 286.8 L 146 286.8 L 148.8 286.8 L 151.6 286.7 L 154.4 286.7 L 157.2 286.6 L 160 286.6 L 162.8 286.6 L 165.6 286.5 L 168.4 286.5 L 171.2 286.4 L 174 286.4 L 176.8 286.4 L 179.6 286.3 L 182.4 286.3 L 185.2 286.2 L 188 286.2 L 190.8 286.1 L 193.6 286.1 L 196.4 286 L 199.2 286 L 202 285.9 L 204.8 285.9 L 207.6 285.8 L 210.4 285.8 L 213.2 285.7 L 216 285.7 L 218.8 285.6 L 221.6 285.6 L 224.4 285.5 L 227.2 285.5 L 230 285.4 L 232.8 285.4 L 235.6 285.3 L 238.4 285.2 L 241.2 285.2 L 244 285.1 L 246.8 285.1 L 249.6 285 L 252.4 284.9 L 255.2 284.9 L 258 284.8 L 260.8 284.8 L 263.6 284.7 L 266.4 284.6 L 269.2 284.6 L 272 284.5 L 274.8 284.4 L 277.6 284.4 L 280.4 284.3 L 283.2 284.2 L 286 284.1 L 288.8 284.1 L 291.6 284 L 294.4 283.9 L 297.2 283.8 L 300 283.8 L 302.8 283.7 L 305.6 283.6 L 308.4 283.5 L 311.2 283.4 L 314 283.3 L 316.8 283.2 L 319.6 283.2 L 322.4 283.1 L 325.2 283 L 328 282.9 L 330.8 282.8 L 333.6 282.7 L 336.4 282.6 L 339.2 282.5 L 342 282.4 L 344.8 282.3 L 347.6 282.2 L 350.4 282.1 L 353.2 282 L 356 281.8 L 358.8 281.7 L 361.6 281.6 L 364.4 281.5 L 367.2 281.4 L 370 281.2 L 372.8 281.1 L 375.6 281 L 378.4 280.9 L 381.2 280.7 L 384 280.6 L 386.8 280.5 L 389.6 280.3 L 392.4 280.2 L 395.2 280 L 398 279.9 L 400.8 279.7 L 403.6 279.5 L 406.4 279.4 L 409.2 279.2 L 412 279 L 414.8 278.9 L 417.6 278.7 L 420.4 278.5 L 423.2 278.3 L 426 278.1 L 428.8 277.9 L 431.6 277.7 L 434.4 277.5 L 437.2 277.3 L 440 277.1 L 442.8 276.9 L 445.6 276.6 L 448.4 276.4 L 451.2 276.1 L 454 275.9 L 456.8 275.6 L 459.6 275.4 L 462.4 275.1 L 465.2 274.8 L 468 274.5 L 470.8 274.2 L 473.6 273.9 L 476.4 273.6 L 479.2 273.3 L 482 272.9 L 484.8 272.6 L 487.6 272.2 L 490.4 271.8 L 493.2 271.4 L 496 271 L 498.8 270.6 L 501.6 270.2 L 504.4 269.7 L 507.2 269.2 L 510 268.8 L 512.8 268.2 L 515.6 267.7 L 518.4 267.2 L 521.2 266.6 L 524 266 L 526.8 265.3 L 529.6 264.7 L 532.4 264 L 535.2 263.3 L 538 262.5 L 540.8 261.7 L 543.6 260.9 L 546.4 260 L 549.2 259 L 552 258 L 554.8 257 L 557.6 255.9 L 560.4 254.7 L 563.2 253.4 L 566 252.1 L 568.8 250.6 L 571.6 249.1 L 574.4 247.5 L 577.2 245.7 L 580 243.8 L 582.8 241.7 L 585.6 239.4 L 588.4 236.9 L 591.2 234.2 L 594 231.2 L 596.8 228 L 599.6 224.3 L 602.4 220.2 L 605.2 215.6 L 608 210.4 L 610.8 204.5 L 613.6 197.6 L 616.4 189.6 L 619.2 180.1 L 622 168.8"/>
+<circle class="dot" cx="594" cy="231.2" r="4"/>
+<circle class="dot" cx="538" cy="237.5" r="4"/>
+<text class="lab" x="528" y="229.5" text-anchor="end">50 ms</text>
+<text class="lab" x="584" y="167" text-anchor="end">100 ms</text>
+<text class="lab" x="602" y="248.2" text-anchor="start">55 ms</text>
+<text class="lab" x="608" y="86.2" text-anchor="end">work varies</text>
+<text class="lab" x="632" y="173.8" text-anchor="start">equal work</text>
+</svg>

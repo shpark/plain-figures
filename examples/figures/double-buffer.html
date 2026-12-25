@@ -1,0 +1,101 @@
+<figure class="diagram" style="--min:680px">
+<svg class="dia" viewBox="0 0 760 294" role="img" aria-labelledby="double-buffer-t double-buffer-d" xmlns="http://www.w3.org/2000/svg">
+<title id="double-buffer-t">Double buffering between DMA and CPU</title>
+<desc id="double-buffer-d">The DMA engine fills buffer A from 0 to 10 ms, B from 10 to 20 ms, A from 20 to 30 ms and B from 30 to 40 ms. After each full buffer it interrupts the CPU. The CPU processes A from 11 to 18 ms, B from 21 to 28 ms and A from 31 to 38 ms. Each time it is ready 2 ms before the DMA engine needs the buffer again.</desc>
+<text class="num" x="108" y="18" text-anchor="end">time (ms)</text>
+<text class="num" x="120.0" y="18" text-anchor="middle">0</text>
+<line class="axis" x1="120.0" y1="24" x2="120.0" y2="31"/>
+<text class="num" x="275.0" y="18" text-anchor="middle">10</text>
+<line class="axis" x1="275.0" y1="24" x2="275.0" y2="31"/>
+<text class="num" x="430.0" y="18" text-anchor="middle">20</text>
+<line class="axis" x1="430.0" y1="24" x2="430.0" y2="31"/>
+<text class="num" x="585.0" y="18" text-anchor="middle">30</text>
+<line class="axis" x1="585.0" y1="24" x2="585.0" y2="31"/>
+<text class="num" x="740.0" y="18" text-anchor="middle">40</text>
+<line class="axis" x1="740.0" y1="24" x2="740.0" y2="31"/>
+<line class="axis" x1="120" y1="31" x2="740.0" y2="31"/>
+<text class="" x="108" y="63.0" text-anchor="end">DMA engine</text>
+<line class="axis" x1="120" y1="70" x2="740" y2="70"/>
+<rect class="blank" x="120" y="46" width="155" height="24"/>
+<rect class="bar" x="120" y="46" width="155" height="24"/>
+<text class="" x="197.5" y="63" text-anchor="middle">fill A</text>
+<rect class="blank" x="275" y="46" width="155" height="24"/>
+<rect class="bar" x="275" y="46" width="155" height="24"/>
+<text class="" x="352.5" y="63" text-anchor="middle">fill B</text>
+<rect class="blank" x="430" y="46" width="155" height="24"/>
+<rect class="bar" x="430" y="46" width="155" height="24"/>
+<text class="" x="507.5" y="63" text-anchor="middle">fill A</text>
+<rect class="blank" x="585" y="46" width="155" height="24"/>
+<rect class="bar" x="585" y="46" width="155" height="24"/>
+<text class="" x="662.5" y="63" text-anchor="middle">fill B</text>
+<text class="" x="108" y="123.0" text-anchor="end">CPU</text>
+<line class="axis" x1="120" y1="130" x2="740" y2="130"/>
+<rect class="blank" x="290.5" y="106" width="108.5" height="24"/>
+<rect class="bar" x="290.5" y="106" width="108.5" height="24"/>
+<text class="" x="344.8" y="123" text-anchor="middle">process A</text>
+<rect class="blank" x="445.5" y="106" width="108.5" height="24"/>
+<rect class="bar" x="445.5" y="106" width="108.5" height="24"/>
+<text class="" x="499.8" y="123" text-anchor="middle">process B</text>
+<rect class="blank" x="600.5" y="106" width="108.5" height="24"/>
+<rect class="bar" x="600.5" y="106" width="108.5" height="24"/>
+<text class="" x="654.8" y="123" text-anchor="middle">process A</text>
+<line class="wave" x1="275" y1="70" x2="288.1" y2="100.5"/>
+<path class="dot" d="M290.5 106 L283.5 99.2 L290.4 96.2 Z"/>
+<text class="lab" x="293.3" y="93" text-anchor="start">A full</text>
+<line class="wave" x1="430" y1="70" x2="443.1" y2="100.5"/>
+<path class="dot" d="M445.5 106 L438.5 99.2 L445.4 96.2 Z"/>
+<text class="lab" x="448.3" y="93" text-anchor="start">B full</text>
+<line class="wave" x1="585" y1="70" x2="598.1" y2="100.5"/>
+<path class="dot" d="M600.5 106 L593.5 99.2 L600.4 96.2 Z"/>
+<text class="lab" x="603.3" y="93" text-anchor="start">A full</text>
+<text class="" x="108" y="183.0" text-anchor="end">Buffer A</text>
+<line class="wave" x1="120.0" y1="166" x2="271.0" y2="166"/>
+<line class="wave" x1="120.0" y1="190" x2="271.0" y2="190"/>
+<text class="lab" x="197.5" y="183.0" text-anchor="middle">DMA</text>
+<line class="wave" x1="279.0" y1="166" x2="426.0" y2="166"/>
+<line class="wave" x1="279.0" y1="190" x2="426.0" y2="190"/>
+<line class="wave" x1="271.0" y1="166" x2="279.0" y2="190"/>
+<line class="wave" x1="271.0" y1="190" x2="279.0" y2="166"/>
+<text class="lab" x="352.5" y="183.0" text-anchor="middle">CPU</text>
+<line class="wave" x1="434.0" y1="166" x2="581.0" y2="166"/>
+<line class="wave" x1="434.0" y1="190" x2="581.0" y2="190"/>
+<line class="wave" x1="426.0" y1="166" x2="434.0" y2="190"/>
+<line class="wave" x1="426.0" y1="190" x2="434.0" y2="166"/>
+<text class="lab" x="507.5" y="183.0" text-anchor="middle">DMA</text>
+<line class="wave" x1="589.0" y1="166" x2="740.0" y2="166"/>
+<line class="wave" x1="589.0" y1="190" x2="740.0" y2="190"/>
+<line class="wave" x1="581.0" y1="166" x2="589.0" y2="190"/>
+<line class="wave" x1="581.0" y1="190" x2="589.0" y2="166"/>
+<text class="lab" x="662.5" y="183.0" text-anchor="middle">CPU</text>
+<text class="" x="108" y="243.0" text-anchor="end">Buffer B</text>
+<line class="wave" x1="120.0" y1="226" x2="271.0" y2="226"/>
+<line class="wave" x1="120.0" y1="250" x2="271.0" y2="250"/>
+<text class="lab" x="197.5" y="243.0" text-anchor="middle">empty</text>
+<line class="wave" x1="279.0" y1="226" x2="426.0" y2="226"/>
+<line class="wave" x1="279.0" y1="250" x2="426.0" y2="250"/>
+<line class="wave" x1="271.0" y1="226" x2="279.0" y2="250"/>
+<line class="wave" x1="271.0" y1="250" x2="279.0" y2="226"/>
+<text class="lab" x="352.5" y="243.0" text-anchor="middle">DMA</text>
+<line class="wave" x1="434.0" y1="226" x2="581.0" y2="226"/>
+<line class="wave" x1="434.0" y1="250" x2="581.0" y2="250"/>
+<line class="wave" x1="426.0" y1="226" x2="434.0" y2="250"/>
+<line class="wave" x1="426.0" y1="250" x2="434.0" y2="226"/>
+<text class="lab" x="507.5" y="243.0" text-anchor="middle">CPU</text>
+<line class="wave" x1="589.0" y1="226" x2="740.0" y2="226"/>
+<line class="wave" x1="589.0" y1="250" x2="740.0" y2="250"/>
+<line class="wave" x1="581.0" y1="226" x2="589.0" y2="250"/>
+<line class="wave" x1="581.0" y1="250" x2="589.0" y2="226"/>
+<text class="lab" x="662.5" y="243.0" text-anchor="middle">DMA</text>
+<line class="dimline" x1="275.0" y1="282" x2="430.0" y2="282"/>
+<line class="dimline" x1="275.0" y1="277" x2="275.0" y2="287"/>
+<line class="dimline" x1="430.0" y1="277" x2="430.0" y2="287"/>
+<path class="dot" d="M275 282 L284 278.2 L284 285.8 Z"/>
+<path class="dot" d="M430 282 L421 285.8 L421 278.2 Z"/>
+<text class="num" x="352.5" y="274" text-anchor="middle">10 ms</text>
+<line class="dimline" x1="554.0" y1="282" x2="585.0" y2="282"/>
+<line class="dimline" x1="554.0" y1="277" x2="554.0" y2="287"/>
+<line class="dimline" x1="585.0" y1="277" x2="585.0" y2="287"/>
+<text class="num" x="569.5" y="274" text-anchor="middle">2 ms</text>
+</svg>
+<figcaption>The DMA engine fills one buffer while the CPU processes the other. The buffer rows name who may use the buffer. The CPU has 10 ms for each buffer, and 2 ms are left. Grey: working. 480 samples per buffer at 48 kHz. Illustrative processing times, to scale.</figcaption>
+</figure>

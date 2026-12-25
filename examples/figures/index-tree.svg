@@ -1,0 +1,102 @@
+<svg width="763" height="233" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-8 -8 763 233" role="img" aria-labelledby="index-tree-t index-tree-d" xmlns="http://www.w3.org/2000/svg">
+<title id="index-tree-t">Search in an index tree</title>
+<desc id="index-tree-d">A tree with three levels. The root holds 50. The inner nodes hold 20, 35 and 65, 80. The leaves hold 5, 12; 20, 28; 35, 41; 50, 58; 65, 72; 80, 93. Each leaf points to the next one. The search for 72 goes from the root to the node 65, 80 and to the leaf 65, 72.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="-8" y="-8" width="763" height="233" fill="#fff"/>
+<rect class="bar" x="369" y="0" width="76" height="32"/>
+<circle class="dot" cx="378" cy="16" r="3"/>
+<path class="axis" fill="none" d="M 387 0 L 387 32"/>
+<path class="axis" fill="none" d="M 427 0 L 427 32"/>
+<text class="num" x="407" y="21" text-anchor="middle">50</text>
+<circle class="dot" cx="436" cy="16" r="3"/>
+<path class="wave" fill="none" d="M 378 16 L 378 54 L 230 54 L 230 86"/>
+<path class="dot" d="M230 92 L226.2 83 L233.8 83 Z"/>
+<path class="wave" fill="none" d="M 436 16 L 436 54 L 584 54 L 584 86"/>
+<path class="dot" d="M584 92 L580.2 83 L587.8 83 Z"/>
+<rect class="wave" x="163" y="92" width="134" height="32"/>
+<circle class="dot" cx="172" cy="108" r="3"/>
+<path class="axis" fill="none" d="M 181 92 L 181 124"/>
+<path class="axis" fill="none" d="M 221 92 L 221 124"/>
+<text class="num" x="201" y="113" text-anchor="middle">20</text>
+<circle class="dot" cx="230" cy="108" r="3"/>
+<path class="axis" fill="none" d="M 239 92 L 239 124"/>
+<path class="axis" fill="none" d="M 279 92 L 279 124"/>
+<text class="num" x="259" y="113" text-anchor="middle">35</text>
+<circle class="dot" cx="288" cy="108" r="3"/>
+<path class="wave" fill="none" d="M 172 108 L 172 154 L 112 154 L 112 178"/>
+<path class="dot" d="M112 184 L108.2 175 L115.8 175 Z"/>
+<path class="wave" fill="none" d="M 230 108 L 230 178"/>
+<path class="dot" d="M230 184 L226.2 175 L233.8 175 Z"/>
+<path class="wave" fill="none" d="M 288 108 L 288 154 L 348 154 L 348 178"/>
+<path class="dot" d="M348 184 L344.2 175 L351.8 175 Z"/>
+<rect class="bar" x="517" y="92" width="134" height="32"/>
+<circle class="dot" cx="526" cy="108" r="3"/>
+<path class="axis" fill="none" d="M 535 92 L 535 124"/>
+<path class="axis" fill="none" d="M 575 92 L 575 124"/>
+<text class="num" x="555" y="113" text-anchor="middle">65</text>
+<circle class="dot" cx="584" cy="108" r="3"/>
+<path class="axis" fill="none" d="M 593 92 L 593 124"/>
+<path class="axis" fill="none" d="M 633 92 L 633 124"/>
+<text class="num" x="613" y="113" text-anchor="middle">80</text>
+<circle class="dot" cx="642" cy="108" r="3"/>
+<path class="wave" fill="none" d="M 526 108 L 526 154 L 466 154 L 466 178"/>
+<path class="dot" d="M466 184 L462.2 175 L469.8 175 Z"/>
+<path class="wave" fill="none" d="M 584 108 L 584 178"/>
+<path class="dot" d="M584 184 L580.2 175 L587.8 175 Z"/>
+<path class="wave" fill="none" d="M 642 108 L 642 154 L 702 154 L 702 178"/>
+<path class="dot" d="M702 184 L698.2 175 L705.8 175 Z"/>
+<rect class="wave" x="68" y="184" width="88" height="32"/>
+<path class="axis" fill="none" d="M 112 184 L 112 216"/>
+<text class="num" x="90" y="205" text-anchor="middle">5</text>
+<text class="num" x="134" y="205" text-anchor="middle">12</text>
+<path class="wave second" fill="none" d="M 156 200 L 180 200"/>
+<path class="dot" d="M186 200 L177 203.8 L177 196.2 Z"/>
+<rect class="wave" x="186" y="184" width="88" height="32"/>
+<path class="axis" fill="none" d="M 230 184 L 230 216"/>
+<text class="num" x="208" y="205" text-anchor="middle">20</text>
+<text class="num" x="252" y="205" text-anchor="middle">28</text>
+<path class="wave second" fill="none" d="M 274 200 L 298 200"/>
+<path class="dot" d="M304 200 L295 203.8 L295 196.2 Z"/>
+<rect class="wave" x="304" y="184" width="88" height="32"/>
+<path class="axis" fill="none" d="M 348 184 L 348 216"/>
+<text class="num" x="326" y="205" text-anchor="middle">35</text>
+<text class="num" x="370" y="205" text-anchor="middle">41</text>
+<path class="wave second" fill="none" d="M 392 200 L 416 200"/>
+<path class="dot" d="M422 200 L413 203.8 L413 196.2 Z"/>
+<rect class="wave" x="422" y="184" width="88" height="32"/>
+<path class="axis" fill="none" d="M 466 184 L 466 216"/>
+<text class="num" x="444" y="205" text-anchor="middle">50</text>
+<text class="num" x="488" y="205" text-anchor="middle">58</text>
+<path class="wave second" fill="none" d="M 510 200 L 534 200"/>
+<path class="dot" d="M540 200 L531 203.8 L531 196.2 Z"/>
+<rect class="bar" x="540" y="184" width="88" height="32"/>
+<path class="axis" fill="none" d="M 584 184 L 584 216"/>
+<text class="num" x="562" y="205" text-anchor="middle">65</text>
+<text class="num" x="606" y="205" text-anchor="middle">72</text>
+<path class="wave second" fill="none" d="M 628 200 L 652 200"/>
+<path class="dot" d="M658 200 L649 203.8 L649 196.2 Z"/>
+<rect class="wave" x="658" y="184" width="88" height="32"/>
+<path class="axis" fill="none" d="M 702 184 L 702 216"/>
+<text class="num" x="680" y="205" text-anchor="middle">80</text>
+<text class="num" x="724" y="205" text-anchor="middle">93</text>
+<text class="name" x="0" y="21" text-anchor="start">Root</text>
+<text class="name" x="0" y="113" text-anchor="start">Inner nodes</text>
+<text class="name" x="0" y="205" text-anchor="start">Leaves</text>
+</svg>

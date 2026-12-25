@@ -1,0 +1,87 @@
+<svg width="760" height="234" style="color:#000;--figure-bg:#fff" class="dia" viewBox="0 0 760 234" role="img" aria-labelledby="bus-read-t bus-read-d" xmlns="http://www.w3.org/2000/svg">
+<title id="bus-read-t">Bus read with a latency of two clock cycles</title>
+<desc id="bus-read-d">CLK has a period of 10 ns and rises at 5, 15, 25, 35, 45 and 55 ns. ADDR is A0 from 7 to 17 ns, A1 from 17 to 27 ns and A2 from 27 to 37 ns. DATA is D0 from 29 to 37 ns, D1 from 39 to 47 ns and D2 from 49 to 57 ns.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="0" y="0" width="760" height="234" fill="#fff"/>
+<line class="guide" x1="481.7" y1="31" x2="481.7" y2="202"/>
+<line class="guide" x1="275.0" y1="31" x2="275.0" y2="202"/>
+<text class="num" x="108" y="18" text-anchor="end">time (ns)</text>
+<text class="num" x="120.0" y="18" text-anchor="middle">0</text>
+<line class="axis" x1="120.0" y1="24" x2="120.0" y2="31"/>
+<text class="num" x="171.7" y="18" text-anchor="middle">5</text>
+<line class="axis" x1="171.7" y1="24" x2="171.7" y2="31"/>
+<text class="num" x="275.0" y="18" text-anchor="middle">15</text>
+<line class="axis" x1="275.0" y1="24" x2="275.0" y2="31"/>
+<text class="num" x="378.3" y="18" text-anchor="middle">25</text>
+<line class="axis" x1="378.3" y1="24" x2="378.3" y2="31"/>
+<text class="num" x="481.7" y="18" text-anchor="middle">35</text>
+<line class="axis" x1="481.7" y1="24" x2="481.7" y2="31"/>
+<text class="num" x="585.0" y="18" text-anchor="middle">45</text>
+<line class="axis" x1="585.0" y1="24" x2="585.0" y2="31"/>
+<text class="num" x="688.3" y="18" text-anchor="middle">55</text>
+<line class="axis" x1="688.3" y1="24" x2="688.3" y2="31"/>
+<line class="axis" x1="120" y1="31" x2="740.0" y2="31"/>
+<text class="" x="108" y="63.0" text-anchor="end">CLK</text>
+<path class="wave" d="M120.0 70H167.7L175.7 46H219.3L227.3 70H271.0L279.0 46H322.7L330.7 70H374.3L382.3 46H426.0L434.0 70H477.7L485.7 46H529.3L537.3 70H581.0L589.0 46H632.7L640.7 70H684.3L692.3 46H740.0"/>
+<text class="" x="108" y="123.0" text-anchor="end">ADDR</text>
+<rect class="changing" x="120.0" y="106" width="72.3" height="24"/>
+<line class="wave" x1="192.3" y1="106" x2="291.7" y2="106"/>
+<line class="wave" x1="192.3" y1="130" x2="291.7" y2="130"/>
+<text class="lab" x="244.0" y="123.0" text-anchor="middle">A0</text>
+<line class="wave" x1="192.3" y1="106" x2="192.3" y2="130"/>
+<line class="wave" x1="299.7" y1="106" x2="395.0" y2="106"/>
+<line class="wave" x1="299.7" y1="130" x2="395.0" y2="130"/>
+<line class="wave" x1="291.7" y1="106" x2="299.7" y2="130"/>
+<line class="wave" x1="291.7" y1="130" x2="299.7" y2="106"/>
+<text class="lab" x="347.4" y="123.0" text-anchor="middle">A1</text>
+<line class="wave" x1="403.0" y1="106" x2="502.3" y2="106"/>
+<line class="wave" x1="403.0" y1="130" x2="502.3" y2="130"/>
+<line class="wave" x1="395.0" y1="106" x2="403.0" y2="130"/>
+<line class="wave" x1="395.0" y1="130" x2="403.0" y2="106"/>
+<text class="lab" x="450.6" y="123.0" text-anchor="middle">A2</text>
+<rect class="changing" x="502.3" y="106" width="237.7" height="24"/>
+<line class="wave" x1="502.3" y1="106" x2="502.3" y2="130"/>
+<text class="" x="108" y="183.0" text-anchor="end">DATA</text>
+<rect class="changing" x="120.0" y="166" width="299.7" height="24"/>
+<line class="wave" x1="419.7" y1="166" x2="502.3" y2="166"/>
+<line class="wave" x1="419.7" y1="190" x2="502.3" y2="190"/>
+<text class="lab" x="461.0" y="183.0" text-anchor="middle">D0</text>
+<line class="wave" x1="419.7" y1="166" x2="419.7" y2="190"/>
+<rect class="changing" x="502.3" y="166" width="20.7" height="24"/>
+<line class="wave" x1="502.3" y1="166" x2="502.3" y2="190"/>
+<line class="wave" x1="523.0" y1="166" x2="605.7" y2="166"/>
+<line class="wave" x1="523.0" y1="190" x2="605.7" y2="190"/>
+<text class="lab" x="564.4" y="183.0" text-anchor="middle">D1</text>
+<line class="wave" x1="523.0" y1="166" x2="523.0" y2="190"/>
+<rect class="changing" x="605.7" y="166" width="20.6" height="24"/>
+<line class="wave" x1="605.7" y1="166" x2="605.7" y2="190"/>
+<line class="wave" x1="626.3" y1="166" x2="709.0" y2="166"/>
+<line class="wave" x1="626.3" y1="190" x2="709.0" y2="190"/>
+<text class="lab" x="667.6" y="183.0" text-anchor="middle">D2</text>
+<line class="wave" x1="626.3" y1="166" x2="626.3" y2="190"/>
+<rect class="changing" x="709.0" y="166" width="31.0" height="24"/>
+<line class="wave" x1="709.0" y1="166" x2="709.0" y2="190"/>
+<line class="dimline" x1="275.0" y1="222" x2="481.7" y2="222"/>
+<line class="dimline" x1="275.0" y1="217" x2="275.0" y2="227"/>
+<line class="dimline" x1="481.7" y1="217" x2="481.7" y2="227"/>
+<path class="dot" d="M275 222 L284 218.2 L284 225.8 Z"/>
+<path class="dot" d="M481.7 222 L472.7 225.8 L472.7 218.2 Z"/>
+<text class="num" x="378.4" y="214" text-anchor="middle">2 cycles = 20 ns</text>
+</svg>

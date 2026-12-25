@@ -1,0 +1,36 @@
+<figure class="diagram" style="--min:624px">
+<svg class="dia" viewBox="2 12 697 175" style="max-width:697px" role="img" aria-labelledby="clock-loop-t clock-loop-d" xmlns="http://www.w3.org/2000/svg">
+<title id="clock-loop-t">Clock multiplier with feedback</title>
+<desc id="clock-loop-d">A 100 MHz reference goes through a phase detector, a loop filter and an oscillator. The output is 2 GHz. It also goes through a divider by 20, and the resulting 100 MHz go back to the phase detector.</desc>
+<rect class="wave" x="90" y="20" width="130" height="56"/>
+<text class="name" x="155" y="53" text-anchor="middle">Phase detector</text>
+<rect class="wave" x="280" y="20" width="120" height="56"/>
+<text class="name" x="340" y="53" text-anchor="middle">Loop filter</text>
+<rect class="wave" x="460" y="20" width="120" height="56"/>
+<text class="name" x="520" y="53" text-anchor="middle">Oscillator</text>
+<rect class="wave" x="280" y="122" width="120" height="56"/>
+<text class="name" x="340" y="146" text-anchor="middle">Divider</text>
+<text x="340" y="164" text-anchor="middle">÷ 20</text>
+<path class="wave" fill="none" d="M 10 48 L 84 48"/>
+<path class="dot" d="M90 48 L81 51.8 L81 44.2 Z"/>
+<path class="wave" fill="none" d="M 220 48 L 274 48"/>
+<path class="dot" d="M280 48 L271 51.8 L271 44.2 Z"/>
+<path class="wave" fill="none" d="M 400 48 L 454 48"/>
+<path class="dot" d="M460 48 L451 51.8 L451 44.2 Z"/>
+<path class="wave" fill="none" d="M 580 48 L 684 48"/>
+<path class="dot" d="M690 48 L681 51.8 L681 44.2 Z"/>
+<path class="wave" fill="none" d="M 620 48 L 620 150 L 406 150"/>
+<path class="dot" d="M400 150 L409 146.2 L409 153.8 Z"/>
+<circle class="dot" cx="620" cy="48" r="3"/>
+<path class="wave" fill="none" d="M 280 150 L 155 150 L 155 82"/>
+<path class="dot" d="M155 76 L158.8 85 L151.2 85 Z"/>
+<text x="46" y="38" text-anchor="middle">f<tspan class="sub" dy="4">ref</tspan></text>
+<text x="46" y="68" text-anchor="middle">100 MHz</text>
+<text x="247" y="38" text-anchor="middle">error</text>
+<text x="427" y="38" text-anchor="middle">V<tspan class="sub" dy="4">ctrl</tspan></text>
+<text x="655" y="38" text-anchor="middle">f<tspan class="sub" dy="4">out</tspan></text>
+<text x="655" y="68" text-anchor="middle">2 GHz</text>
+<text x="217" y="140" text-anchor="middle">f<tspan class="sub" dy="4">out</tspan><tspan dy="-4"> / 20</tspan></text>
+</svg>
+<figcaption>The loop settles when both inputs of the phase detector have the same frequency. The output is then 20 times the reference. Illustrative values.</figcaption>
+</figure>

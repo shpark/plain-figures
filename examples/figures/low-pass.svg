@@ -1,0 +1,113 @@
+<svg width="690" height="353" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-63 -15 690 353" role="img" aria-labelledby="low-pass-t low-pass-d" xmlns="http://www.w3.org/2000/svg">
+<title id="low-pass-t">Gain of an RC low-pass filter on a logarithmic axis</title>
+<desc id="low-pass-d">Gain in dB against frequency from 1 Hz to 100 kHz on a logarithmic axis, for R = 10 kΩ and C = 100 nF. The gain is 0 dB at low frequency, −3 dB at 159 Hz, −16 dB at 1 kHz, −36 dB at 10 kHz and −56 dB at 100 kHz.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="-63" y="-15" width="690" height="353" fill="#fff"/>
+<path class="grid" fill="none" d="M 36.1 280 L 36.1 0"/>
+<path class="grid" fill="none" d="M 57.3 280 L 57.3 0"/>
+<path class="grid" fill="none" d="M 72.2 280 L 72.2 0"/>
+<path class="grid" fill="none" d="M 83.9 280 L 83.9 0"/>
+<path class="grid" fill="none" d="M 93.4 280 L 93.4 0"/>
+<path class="grid" fill="none" d="M 101.4 280 L 101.4 0"/>
+<path class="grid" fill="none" d="M 108.4 280 L 108.4 0"/>
+<path class="grid" fill="none" d="M 114.5 280 L 114.5 0"/>
+<path class="grid" fill="none" d="M 156.1 280 L 156.1 0"/>
+<path class="grid" fill="none" d="M 177.3 280 L 177.3 0"/>
+<path class="grid" fill="none" d="M 192.2 280 L 192.2 0"/>
+<path class="grid" fill="none" d="M 203.9 280 L 203.9 0"/>
+<path class="grid" fill="none" d="M 213.4 280 L 213.4 0"/>
+<path class="grid" fill="none" d="M 221.4 280 L 221.4 0"/>
+<path class="grid" fill="none" d="M 228.4 280 L 228.4 0"/>
+<path class="grid" fill="none" d="M 234.5 280 L 234.5 0"/>
+<path class="grid" fill="none" d="M 276.1 280 L 276.1 0"/>
+<path class="grid" fill="none" d="M 297.3 280 L 297.3 0"/>
+<path class="grid" fill="none" d="M 312.2 280 L 312.2 0"/>
+<path class="grid" fill="none" d="M 323.9 280 L 323.9 0"/>
+<path class="grid" fill="none" d="M 333.4 280 L 333.4 0"/>
+<path class="grid" fill="none" d="M 341.4 280 L 341.4 0"/>
+<path class="grid" fill="none" d="M 348.4 280 L 348.4 0"/>
+<path class="grid" fill="none" d="M 354.5 280 L 354.5 0"/>
+<path class="grid" fill="none" d="M 396.1 280 L 396.1 0"/>
+<path class="grid" fill="none" d="M 417.3 280 L 417.3 0"/>
+<path class="grid" fill="none" d="M 432.2 280 L 432.2 0"/>
+<path class="grid" fill="none" d="M 443.9 280 L 443.9 0"/>
+<path class="grid" fill="none" d="M 453.4 280 L 453.4 0"/>
+<path class="grid" fill="none" d="M 461.4 280 L 461.4 0"/>
+<path class="grid" fill="none" d="M 468.4 280 L 468.4 0"/>
+<path class="grid" fill="none" d="M 474.5 280 L 474.5 0"/>
+<path class="grid" fill="none" d="M 516.1 280 L 516.1 0"/>
+<path class="grid" fill="none" d="M 537.3 280 L 537.3 0"/>
+<path class="grid" fill="none" d="M 552.2 280 L 552.2 0"/>
+<path class="grid" fill="none" d="M 563.9 280 L 563.9 0"/>
+<path class="grid" fill="none" d="M 573.4 280 L 573.4 0"/>
+<path class="grid" fill="none" d="M 581.4 280 L 581.4 0"/>
+<path class="grid" fill="none" d="M 588.4 280 L 588.4 0"/>
+<path class="grid" fill="none" d="M 594.5 280 L 594.5 0"/>
+<path class="grid" fill="none" d="M 120 280 L 120 0"/>
+<path class="grid" fill="none" d="M 240 280 L 240 0"/>
+<path class="grid" fill="none" d="M 360 280 L 360 0"/>
+<path class="grid" fill="none" d="M 480 280 L 480 0"/>
+<path class="grid" fill="none" d="M 600 280 L 600 0"/>
+<path class="grid" fill="none" d="M 0 240 L 600 240"/>
+<path class="grid" fill="none" d="M 0 200 L 600 200"/>
+<path class="grid" fill="none" d="M 0 160 L 600 160"/>
+<path class="grid" fill="none" d="M 0 120 L 600 120"/>
+<path class="grid" fill="none" d="M 0 80 L 600 80"/>
+<path class="grid" fill="none" d="M 0 40 L 600 40"/>
+<path class="grid" fill="none" d="M 0 0 L 600 0"/>
+<path class="wave" fill="none" d="M 0 0 L 0 280 L 600 280"/>
+<path class="axis" fill="none" d="M 0 280 L 0 285"/>
+<text class="num" x="0" y="301" text-anchor="middle">1</text>
+<path class="axis" fill="none" d="M 120 280 L 120 285"/>
+<text class="num" x="120" y="301" text-anchor="middle">10</text>
+<path class="axis" fill="none" d="M 240 280 L 240 285"/>
+<text class="num" x="240" y="301" text-anchor="middle">100</text>
+<path class="axis" fill="none" d="M 360 280 L 360 285"/>
+<text class="num" x="360" y="301" text-anchor="middle">1 k</text>
+<path class="axis" fill="none" d="M 480 280 L 480 285"/>
+<text class="num" x="480" y="301" text-anchor="middle">10 k</text>
+<path class="axis" fill="none" d="M 600 280 L 600 285"/>
+<text class="num" x="600" y="301" text-anchor="middle">100 k</text>
+<path class="axis" fill="none" d="M -5 280 L 0 280"/>
+<text class="num" x="-10" y="285" text-anchor="end">−60</text>
+<path class="axis" fill="none" d="M -5 240 L 0 240"/>
+<text class="num" x="-10" y="245" text-anchor="end">−50</text>
+<path class="axis" fill="none" d="M -5 200 L 0 200"/>
+<text class="num" x="-10" y="205" text-anchor="end">−40</text>
+<path class="axis" fill="none" d="M -5 160 L 0 160"/>
+<text class="num" x="-10" y="165" text-anchor="end">−30</text>
+<path class="axis" fill="none" d="M -5 120 L 0 120"/>
+<text class="num" x="-10" y="125" text-anchor="end">−20</text>
+<path class="axis" fill="none" d="M -5 80 L 0 80"/>
+<text class="num" x="-10" y="85" text-anchor="end">−10</text>
+<path class="axis" fill="none" d="M -5 40 L 0 40"/>
+<text class="num" x="-10" y="45" text-anchor="end">0</text>
+<path class="axis" fill="none" d="M -5 0 L 0 0"/>
+<text class="num" x="-10" y="5" text-anchor="end">10</text>
+<text x="300" y="325" text-anchor="middle">Frequency (Hz)</text>
+<text x="-44.2" y="140" text-anchor="middle" transform="rotate(-90 -44.2 140)">Gain (dB)</text>
+<path class="guide" fill="none" d="M 0 40 L 264.2 40 L 600 263.9"/>
+<path class="wave" fill="none" d="M 0 40 L 4 40 L 8 40 L 12 40 L 16 40 L 20 40 L 24 40 L 28 40 L 32 40 L 36 40 L 40 40 L 44 40 L 48 40 L 52 40 L 56 40 L 60 40 L 64 40 L 68 40 L 72 40 L 76 40 L 80 40 L 84 40 L 88 40 L 92 40 L 96 40 L 100 40 L 104 40 L 108 40 L 112 40.1 L 116 40.1 L 120 40.1 L 124 40.1 L 128 40.1 L 132 40.1 L 136 40.1 L 140 40.1 L 144 40.2 L 148 40.2 L 152 40.2 L 156 40.3 L 160 40.3 L 164 40.4 L 168 40.4 L 172 40.5 L 176 40.6 L 180 40.7 L 184 40.8 L 188 40.9 L 192 41.1 L 196 41.2 L 200 41.4 L 204 41.6 L 208 41.9 L 212 42.2 L 216 42.5 L 220 42.9 L 224 43.4 L 228 43.9 L 232 44.4 L 236 45.1 L 240 45.8 L 244 46.6 L 248 47.5 L 252 48.4 L 256 49.5 L 260 50.7 L 264 52 L 268 53.3 L 272 54.8 L 276 56.4 L 280 58.1 L 284 59.9 L 288 61.7 L 292 63.7 L 296 65.7 L 300 67.8 L 304 69.9 L 308 72.2 L 312 74.4 L 316 76.8 L 320 79.1 L 324 81.5 L 328 84 L 332 86.4 L 336 88.9 L 340 91.4 L 344 94 L 348 96.5 L 352 99.1 L 356 101.7 L 360 104.3 L 364 106.9 L 368 109.5 L 372 112.1 L 376 114.8 L 380 117.4 L 384 120 L 388 122.7 L 392 125.3 L 396 128 L 400 130.6 L 404 133.3 L 408 135.9 L 412 138.6 L 416 141.2 L 420 143.9 L 424 146.6 L 428 149.2 L 432 151.9 L 436 154.5 L 440 157.2 L 444 159.9 L 448 162.5 L 452 165.2 L 456 167.9 L 460 170.5 L 464 173.2 L 468 175.9 L 472 178.5 L 476 181.2 L 480 183.9 L 484 186.5 L 488 189.2 L 492 191.9 L 496 194.5 L 500 197.2 L 504 199.9 L 508 202.5 L 512 205.2 L 516 207.9 L 520 210.5 L 524 213.2 L 528 215.9 L 532 218.5 L 536 221.2 L 540 223.9 L 544 226.5 L 548 229.2 L 552 231.9 L 556 234.5 L 560 237.2 L 564 239.9 L 568 242.5 L 572 245.2 L 576 247.9 L 580 250.5 L 584 253.2 L 588 255.9 L 592 258.5 L 596 261.2 L 600 263.9"/>
+<circle class="dot" cx="264.2" cy="52" r="4"/>
+<rect class="blank" x="145.2" y="65" width="111" height="19"/>
+<text x="252.2" y="79" text-anchor="end">−3 dB at 159 Hz</text>
+<rect class="blank" x="439.9" y="131" width="132" height="19"/>
+<text x="443.9" y="145" text-anchor="start">−20 dB per decade</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg width="568" height="314" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-5 13 568 314" role="img" aria-labelledby="load-switch-t load-switch-d" xmlns="http://www.w3.org/2000/svg">
+<title id="load-switch-t">Voltage divider and load switch</title>
+<desc id="load-switch-d">A 12 V source feeds a rail. Switch S, R1 of 10 kilohm and R2 of 10 kilohm are in series from the rail to ground. The gate of an NMOS transistor is between R1 and R2. The load is a relay coil, drawn as L of 100 mH in series with RL of 240 ohm, from the rail to the drain. Diode D1 is parallel to the coil and points to the rail. With S closed the gate is at 6 V and the coil current settles at about 50 mA.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="-5" y="13" width="568" height="314" fill="#fff"/>
+<path class="wave" fill="none" d="M 60 136 L 60 144"/>
+<circle class="wave" cx="60" cy="160" r="16"/>
+<path class="wave" fill="none" d="M 60 176 L 60 184"/>
+<path class="wave" fill="none" d="M 56 153 L 64 153"/>
+<path class="wave" fill="none" d="M 60 149 L 60 157"/>
+<path class="wave" fill="none" d="M 56 167 L 64 167"/>
+<path class="wave" fill="none" d="M 60 136 L 60 24 L 520 24 L 520 68"/>
+<path class="wave" fill="none" d="M 60 184 L 60 296 L 400 296 L 400 220"/>
+<text x="32" y="165" text-anchor="end">12 V</text>
+<path class="wave" fill="none" d="M 190 24 L 190 46"/>
+<path class="wave" fill="none" d="M 190 46 L 190 53"/>
+<circle class="wave" cx="190" cy="56" r="3"/>
+<path class="wave" fill="none" d="M 190 94 L 190 87"/>
+<circle class="wave" cx="190" cy="84" r="3"/>
+<path class="wave" fill="none" d="M 188.5 58.6 L 176 82"/>
+<path class="wave" fill="none" d="M 190 94 L 190 112"/>
+<path class="wave" fill="none" d="M 190 112 L 182 116 L 198 124 L 182 132 L 198 140 L 182 148 L 198 156 L 190 160"/>
+<path class="wave" fill="none" d="M 190 160 L 190 224"/>
+<path class="wave" fill="none" d="M 190 224 L 182 228 L 198 236 L 182 244 L 198 252 L 182 260 L 198 268 L 190 272"/>
+<path class="wave" fill="none" d="M 190 272 L 190 296"/>
+<text x="210" y="75" text-anchor="start">S</text>
+<text x="210" y="141" text-anchor="start">R<tspan class="sub" dy="4">1</tspan><tspan dy="-4"> 10 kΩ</tspan></text>
+<text x="210" y="253" text-anchor="start">R<tspan class="sub" dy="4">2</tspan><tspan dy="-4"> 10 kΩ</tspan></text>
+<path class="wave" fill="none" d="M 190 196 L 360 196"/>
+<path class="wave" fill="none" d="M 400 172 L 400 186 L 384 186"/>
+<path class="wave" fill="none" d="M 400 220 L 400 206 L 384 206"/>
+<path class="wave" fill="none" d="M 384 181 L 384 211"/>
+<path class="wave" fill="none" d="M 378 185 L 378 207"/>
+<path class="wave" fill="none" d="M 360 196 L 378 196"/>
+<text x="420" y="201" text-anchor="start">NMOS</text>
+<path class="wave" fill="none" d="M 400 24 L 400 40"/>
+<path class="wave" d="M 400 40 L 400 44 A 5 5 0 0 1 405 49 A 5 5 0 0 1 400 54 A 5 5 0 0 1 405 59 A 5 5 0 0 1 400 64 A 5 5 0 0 1 405 69 A 5 5 0 0 1 400 74 A 5 5 0 0 1 405 79 A 5 5 0 0 1 400 84 L 400 88"/>
+<path class="wave" fill="none" d="M 400 88 L 400 98"/>
+<path class="wave" fill="none" d="M 400 98 L 392 102 L 408 110 L 392 118 L 408 126 L 392 134 L 408 142 L 400 146"/>
+<path class="wave" fill="none" d="M 400 146 L 400 172"/>
+<path class="wave" fill="none" d="M 400 160 L 520 160 L 520 116"/>
+<path class="wave" fill="none" d="M 520 116 L 520 100"/>
+<path class="wave" d="M 510 100 L 530 100 L 520 84 Z"/>
+<path class="wave" fill="none" d="M 510 84 L 530 84"/>
+<path class="wave" fill="none" d="M 520 84 L 520 68"/>
+<text x="420" y="69" text-anchor="start">L 100 mH</text>
+<text x="420" y="127" text-anchor="start">R<tspan class="sub" dy="4">L</tspan><tspan dy="-4"> 240 Ω</tspan></text>
+<text x="540" y="97" text-anchor="start">D<tspan class="sub" dy="4">1</tspan></text>
+<path class="wave" fill="none" d="M 290 296 L 290 308"/>
+<path class="wave" fill="none" d="M 278 308 L 302 308"/>
+<path class="wave" fill="none" d="M 282.5 313 L 297.5 313"/>
+<path class="wave" fill="none" d="M 287 318 L 293 318"/>
+<circle class="dot" cx="190" cy="24" r="3"/>
+<circle class="dot" cx="400" cy="24" r="3"/>
+<circle class="dot" cx="190" cy="196" r="3"/>
+<circle class="dot" cx="400" cy="160" r="3"/>
+<circle class="dot" cx="190" cy="296" r="3"/>
+<circle class="dot" cx="290" cy="296" r="3"/>
+</svg>

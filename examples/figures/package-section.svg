@@ -1,0 +1,71 @@
+<svg width="678" height="291" style="color:#000;--figure-bg:#fff" class="dia" viewBox="32 4 678 291" role="img" aria-labelledby="package-section-t package-section-d" xmlns="http://www.w3.org/2000/svg">
+<title id="package-section-t">Cross-section of a chip package</title>
+<desc id="package-section-d">From top to bottom: lid, thermal paste, die, bumps in underfill, substrate, solder balls, board. The edges of the lid stand on the substrate.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="32" y="4" width="678" height="291" fill="#fff"/>
+<path class="wave" d="M 110 78 H 470 V 196 H 446 V 108 H 134 V 196 H 110 Z"/>
+<text x="290" y="98" text-anchor="middle">Lid</text>
+<rect class="changing" x="200" y="108" width="180" height="14"/>
+<rect class="wave" x="200" y="122" width="180" height="58"/>
+<text x="290" y="156" text-anchor="middle">Die</text>
+<path class="shade" d="M 200 180 L 190 196 L 390 196 L 380 180 Z"/>
+<circle class="blank" cx="213" cy="188" r="7.2"/>
+<circle class="wave" cx="213" cy="188" r="7.2"/>
+<circle class="blank" cx="235" cy="188" r="7.2"/>
+<circle class="wave" cx="235" cy="188" r="7.2"/>
+<circle class="blank" cx="257" cy="188" r="7.2"/>
+<circle class="wave" cx="257" cy="188" r="7.2"/>
+<circle class="blank" cx="279" cy="188" r="7.2"/>
+<circle class="wave" cx="279" cy="188" r="7.2"/>
+<circle class="blank" cx="301" cy="188" r="7.2"/>
+<circle class="wave" cx="301" cy="188" r="7.2"/>
+<circle class="blank" cx="323" cy="188" r="7.2"/>
+<circle class="wave" cx="323" cy="188" r="7.2"/>
+<circle class="blank" cx="345" cy="188" r="7.2"/>
+<circle class="wave" cx="345" cy="188" r="7.2"/>
+<circle class="blank" cx="367" cy="188" r="7.2"/>
+<circle class="wave" cx="367" cy="188" r="7.2"/>
+<rect class="wave" x="90" y="196" width="400" height="40"/>
+<text x="290" y="221" text-anchor="middle">Substrate</text>
+<circle class="wave" cx="110" cy="246" r="9.2"/>
+<circle class="wave" cx="150" cy="246" r="9.2"/>
+<circle class="wave" cx="190" cy="246" r="9.2"/>
+<circle class="wave" cx="230" cy="246" r="9.2"/>
+<circle class="wave" cx="270" cy="246" r="9.2"/>
+<circle class="wave" cx="310" cy="246" r="9.2"/>
+<circle class="wave" cx="350" cy="246" r="9.2"/>
+<circle class="wave" cx="390" cy="246" r="9.2"/>
+<circle class="wave" cx="430" cy="246" r="9.2"/>
+<circle class="wave" cx="470" cy="246" r="9.2"/>
+<rect class="wave" x="40" y="256" width="500" height="30"/>
+<text x="290" y="276" text-anchor="middle">Board</text>
+<path class="wave" fill="none" d="M 290 78 L 290 40"/>
+<path class="dot" d="M290 34 L293.8 43 L286.2 43 Z"/>
+<text x="290" y="24" text-anchor="middle">heat</text>
+<path class="axis" fill="none" d="M 366 115 L 560 115"/>
+<circle class="dot" cx="366" cy="115" r="2"/>
+<text x="568" y="120" text-anchor="start">Thermal paste</text>
+<path class="axis" fill="none" d="M 367 188 L 560 188"/>
+<circle class="dot" cx="367" cy="188" r="2"/>
+<text x="568" y="193" text-anchor="start">Bumps in underfill</text>
+<path class="axis" fill="none" d="M 470 246 L 560 246"/>
+<circle class="dot" cx="470" cy="246" r="2"/>
+<text x="568" y="251" text-anchor="start">Solder balls</text>
+</svg>

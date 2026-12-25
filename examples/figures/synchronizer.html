@@ -1,0 +1,27 @@
+<figure class="diagram" style="--min:445px">
+<svg class="dia" viewBox="35 20 497 154" style="max-width:497px" role="img" aria-labelledby="synchronizer-t synchronizer-d" xmlns="http://www.w3.org/2000/svg">
+<title id="synchronizer-t">Two-flip-flop synchronizer</title>
+<desc id="synchronizer-d">Input async goes to D of flip-flop FF1. Q of FF1, named meta, goes to D of FF2. Q of FF2 is the output sync. Both flip-flops use the rising edge of clk.</desc>
+<path class="wave" fill="none" d="M 90 70 L 170 70"/>
+<rect class="wave" x="170" y="50" width="64" height="76"/>
+<text x="178" y="75" text-anchor="start">D</text>
+<text x="226" y="75" text-anchor="end">Q</text>
+<path class="wave" fill="none" d="M 170 99 L 181 106 L 170 113"/>
+<text class="name" x="202" y="40" text-anchor="middle">FF1</text>
+<path class="wave" fill="none" d="M 234 70 L 350 70"/>
+<rect class="wave" x="350" y="50" width="64" height="76"/>
+<text x="358" y="75" text-anchor="start">D</text>
+<text x="406" y="75" text-anchor="end">Q</text>
+<path class="wave" fill="none" d="M 350 99 L 361 106 L 350 113"/>
+<text class="name" x="382" y="40" text-anchor="middle">FF2</text>
+<path class="wave" fill="none" d="M 414 70 L 484 70"/>
+<path class="wave" fill="none" d="M 90 156 L 320 156 L 320 106 L 350 106"/>
+<path class="wave" fill="none" d="M 140 156 L 140 106 L 170 106"/>
+<circle class="dot" cx="140" cy="156" r="3"/>
+<text x="80" y="75" text-anchor="end">async</text>
+<text x="80" y="161" text-anchor="end">clk</text>
+<text x="292" y="60" text-anchor="middle">meta</text>
+<text x="494" y="75" text-anchor="start">sync</text>
+</svg>
+<figcaption>FF1 can become metastable when async changes close to a clock edge. Its output, meta, has almost one clock period to settle before FF2 samples it.</figcaption>
+</figure>

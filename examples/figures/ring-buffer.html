@@ -1,0 +1,52 @@
+<figure class="diagram" style="--min:691px">
+<svg class="dia" viewBox="-57 30 772 274" style="max-width:772px" role="img" aria-labelledby="ring-buffer-t ring-buffer-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ring-buffer-t">Ring buffer</title>
+<desc id="ring-buffer-d">A buffer with 8 slots, drawn as a ring and as it lies in memory. Tail is 6 and head is 3. Slots 6, 7, 0, 1, 2 are full, from the oldest to the newest. Slots 3, 4 and 5 are empty.</desc>
+<path class="bar" d="M 150.0 38.0 A 112 112 0 0 1 229.2 70.8 L 193.8 106.2 A 62 62 0 0 0 150.0 88.0 Z"/>
+<text class="num" x="183.3" y="74.6" text-anchor="middle">0</text>
+<path class="bar" d="M 229.2 70.8 A 112 112 0 0 1 262.0 150.0 L 212.0 150.0 A 62 62 0 0 0 193.8 106.2 Z"/>
+<text class="num" x="230.4" y="121.7" text-anchor="middle">1</text>
+<path class="bar" d="M 262.0 150.0 A 112 112 0 0 1 229.2 229.2 L 193.8 193.8 A 62 62 0 0 0 212.0 150.0 Z"/>
+<text class="num" x="230.4" y="188.3" text-anchor="middle">2</text>
+<path class="wave" d="M 229.2 229.2 A 112 112 0 0 1 150.0 262.0 L 150.0 212.0 A 62 62 0 0 0 193.8 193.8 Z"/>
+<text class="num" x="183.3" y="235.4" text-anchor="middle">3</text>
+<path class="wave" d="M 150.0 262.0 A 112 112 0 0 1 70.8 229.2 L 106.2 193.8 A 62 62 0 0 0 150.0 212.0 Z"/>
+<text class="num" x="116.7" y="235.4" text-anchor="middle">4</text>
+<path class="wave" d="M 70.8 229.2 A 112 112 0 0 1 38.0 150.0 L 88.0 150.0 A 62 62 0 0 0 106.2 193.8 Z"/>
+<text class="num" x="69.6" y="188.3" text-anchor="middle">5</text>
+<path class="bar" d="M 38.0 150.0 A 112 112 0 0 1 70.8 70.8 L 106.2 106.2 A 62 62 0 0 0 88.0 150.0 Z"/>
+<text class="num" x="69.6" y="121.7" text-anchor="middle">6</text>
+<path class="bar" d="M 70.8 70.8 A 112 112 0 0 1 150.0 38.0 L 150.0 88.0 A 62 62 0 0 0 106.2 106.2 Z"/>
+<text class="num" x="116.7" y="74.6" text-anchor="middle">7</text>
+<path class="wave" fill="none" d="M 13.3 93.4 L 41 104.8"/>
+<path class="dot" d="M46.5 107.1 L36.8 107.2 L39.7 100.2 Z"/>
+<text class="name" x="9.3" y="98.4" text-anchor="end">tail = 6</text>
+<path class="wave" fill="none" d="M 206.6 286.7 L 195.2 259"/>
+<path class="dot" d="M192.9 253.5 L199.8 260.3 L192.8 263.2 Z"/>
+<text class="name" x="210.6" y="291.7" text-anchor="start">head = 3</text>
+<text x="538" y="100" text-anchor="middle">The same buffer in memory</text>
+<rect class="bar" x="370" y="122" width="42" height="40"/>
+<text x="391" y="147" text-anchor="middle">0</text>
+<rect class="bar" x="412" y="122" width="42" height="40"/>
+<text x="433" y="147" text-anchor="middle">1</text>
+<rect class="bar" x="454" y="122" width="42" height="40"/>
+<text x="475" y="147" text-anchor="middle">2</text>
+<rect class="wave" x="496" y="122" width="42" height="40"/>
+<text x="517" y="147" text-anchor="middle">3</text>
+<rect class="wave" x="538" y="122" width="42" height="40"/>
+<text x="559" y="147" text-anchor="middle">4</text>
+<rect class="wave" x="580" y="122" width="42" height="40"/>
+<text x="601" y="147" text-anchor="middle">5</text>
+<rect class="bar" x="622" y="122" width="42" height="40"/>
+<text x="643" y="147" text-anchor="middle">6</text>
+<rect class="bar" x="664" y="122" width="42" height="40"/>
+<text x="685" y="147" text-anchor="middle">7</text>
+<path class="wave" fill="none" d="M 643 198 L 643 168"/>
+<path class="dot" d="M643 162 L646.8 171 L639.2 171 Z"/>
+<text class="name" x="643" y="214" text-anchor="middle">tail</text>
+<path class="wave" fill="none" d="M 517 198 L 517 168"/>
+<path class="dot" d="M517 162 L520.8 171 L513.2 171 Z"/>
+<text class="name" x="517" y="214" text-anchor="middle">head</text>
+</svg>
+<figcaption>Grey: the full slots 6, 7, 0, 1, 2, oldest first. Tail is the next slot to read, head the next slot to write. After slot 7 comes slot 0. The buffer is empty when head = tail. It counts as full with one slot still free, because otherwise full would look like empty.</figcaption>
+</figure>

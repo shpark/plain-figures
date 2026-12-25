@@ -1,0 +1,101 @@
+<svg width="760" height="294" style="color:#000;--figure-bg:#fff" class="dia" viewBox="0 0 760 294" role="img" aria-labelledby="priority-inversion-t priority-inversion-d" xmlns="http://www.w3.org/2000/svg">
+<title id="priority-inversion-t">Priority inversion</title>
+<desc id="priority-inversion-d">Three tasks share one CPU. Low runs from 0 ms and takes the lock at 2 ms. High starts at 5 ms, takes the CPU, and asks for the lock at 7 ms. Low has the lock, so High waits and Low runs again. Medium starts at 8 ms, takes the CPU and runs until 20 ms, because its priority is above Low. Low then runs until 22 ms and releases the lock. High runs from 22 to 27 ms, and has the lock until 25 ms. Low runs from 27 to 29 ms.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="0" y="0" width="760" height="294" fill="#fff"/>
+<text class="num" x="108" y="18" text-anchor="end">time (ms)</text>
+<text class="num" x="120.0" y="18" text-anchor="middle">0</text>
+<line class="axis" x1="120.0" y1="24" x2="120.0" y2="31"/>
+<text class="num" x="162.8" y="18" text-anchor="middle">2</text>
+<line class="axis" x1="162.8" y1="24" x2="162.8" y2="31"/>
+<text class="num" x="226.9" y="18" text-anchor="middle">5</text>
+<line class="axis" x1="226.9" y1="24" x2="226.9" y2="31"/>
+<text class="num" x="269.7" y="18" text-anchor="middle">7</text>
+<line class="axis" x1="269.7" y1="24" x2="269.7" y2="31"/>
+<text class="num" x="291.0" y="18" text-anchor="middle">8</text>
+<line class="axis" x1="291.0" y1="24" x2="291.0" y2="31"/>
+<text class="num" x="547.6" y="18" text-anchor="middle">20</text>
+<line class="axis" x1="547.6" y1="24" x2="547.6" y2="31"/>
+<text class="num" x="590.3" y="18" text-anchor="middle">22</text>
+<line class="axis" x1="590.3" y1="24" x2="590.3" y2="31"/>
+<text class="num" x="654.5" y="18" text-anchor="middle">25</text>
+<line class="axis" x1="654.5" y1="24" x2="654.5" y2="31"/>
+<text class="num" x="697.2" y="18" text-anchor="middle">27</text>
+<line class="axis" x1="697.2" y1="24" x2="697.2" y2="31"/>
+<text class="num" x="740.0" y="18" text-anchor="middle">29</text>
+<line class="axis" x1="740.0" y1="24" x2="740.0" y2="31"/>
+<line class="axis" x1="120" y1="31" x2="740.0" y2="31"/>
+<text class="" x="108" y="63.0" text-anchor="end">High</text>
+<line class="axis" x1="120" y1="70" x2="740" y2="70"/>
+<rect class="blank" x="226.9" y="46" width="42.8" height="24"/>
+<rect class="bar" x="226.9" y="46" width="42.8" height="24"/>
+<rect class="blank" x="269.7" y="46" width="320.6" height="24"/>
+<rect class="wave" x="269.7" y="46" width="320.6" height="24"/>
+<text class="" x="430" y="63" text-anchor="middle">waits for the lock</text>
+<rect class="blank" x="590.3" y="46" width="106.9" height="24"/>
+<rect class="bar" x="590.3" y="46" width="106.9" height="24"/>
+<text class="" x="108" y="123.0" text-anchor="end">Medium</text>
+<line class="axis" x1="120" y1="130" x2="740" y2="130"/>
+<rect class="blank" x="291" y="106" width="256.6" height="24"/>
+<rect class="bar" x="291" y="106" width="256.6" height="24"/>
+<text class="" x="108" y="183.0" text-anchor="end">Low</text>
+<line class="axis" x1="120" y1="190" x2="740" y2="190"/>
+<rect class="blank" x="120" y="166" width="106.9" height="24"/>
+<rect class="bar" x="120" y="166" width="106.9" height="24"/>
+<rect class="blank" x="226.9" y="166" width="42.8" height="24"/>
+<rect class="wave" x="226.9" y="166" width="42.8" height="24"/>
+<rect class="blank" x="269.7" y="166" width="21.3" height="24"/>
+<rect class="bar" x="269.7" y="166" width="21.3" height="24"/>
+<rect class="blank" x="291" y="166" width="256.6" height="24"/>
+<rect class="wave" x="291" y="166" width="256.6" height="24"/>
+<text class="" x="419.3" y="183" text-anchor="middle">ready</text>
+<rect class="blank" x="547.6" y="166" width="42.7" height="24"/>
+<rect class="bar" x="547.6" y="166" width="42.7" height="24"/>
+<rect class="blank" x="590.3" y="166" width="106.9" height="24"/>
+<rect class="wave" x="590.3" y="166" width="106.9" height="24"/>
+<text class="" x="643.8" y="183" text-anchor="middle">ready</text>
+<rect class="blank" x="697.2" y="166" width="42.8" height="24"/>
+<rect class="bar" x="697.2" y="166" width="42.8" height="24"/>
+<text class="" x="108" y="243.0" text-anchor="end">Lock owner</text>
+<line class="wave" x1="120.0" y1="226" x2="158.8" y2="226"/>
+<line class="wave" x1="120.0" y1="250" x2="158.8" y2="250"/>
+<text class="lab" x="141.4" y="243.0" text-anchor="middle">free</text>
+<line class="wave" x1="166.8" y1="226" x2="586.3" y2="226"/>
+<line class="wave" x1="166.8" y1="250" x2="586.3" y2="250"/>
+<line class="wave" x1="158.8" y1="226" x2="166.8" y2="250"/>
+<line class="wave" x1="158.8" y1="250" x2="166.8" y2="226"/>
+<text class="lab" x="376.5" y="243.0" text-anchor="middle">Low</text>
+<line class="wave" x1="594.3" y1="226" x2="650.5" y2="226"/>
+<line class="wave" x1="594.3" y1="250" x2="650.5" y2="250"/>
+<line class="wave" x1="586.3" y1="226" x2="594.3" y2="250"/>
+<line class="wave" x1="586.3" y1="250" x2="594.3" y2="226"/>
+<text class="lab" x="622.4" y="243.0" text-anchor="middle">High</text>
+<line class="wave" x1="658.5" y1="226" x2="740.0" y2="226"/>
+<line class="wave" x1="658.5" y1="250" x2="740.0" y2="250"/>
+<line class="wave" x1="650.5" y1="226" x2="658.5" y2="250"/>
+<line class="wave" x1="650.5" y1="250" x2="658.5" y2="226"/>
+<text class="lab" x="697.2" y="243.0" text-anchor="middle">free</text>
+<line class="dimline" x1="269.7" y1="282" x2="590.3" y2="282"/>
+<line class="dimline" x1="269.7" y1="277" x2="269.7" y2="287"/>
+<line class="dimline" x1="590.3" y1="277" x2="590.3" y2="287"/>
+<path class="dot" d="M269.7 282 L278.7 278.2 L278.7 285.8 Z"/>
+<path class="dot" d="M590.3 282 L581.3 285.8 L581.3 278.2 Z"/>
+<text class="num" x="430.0" y="274" text-anchor="middle">15 ms</text>
+</svg>

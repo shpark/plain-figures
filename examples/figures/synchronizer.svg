@@ -1,0 +1,43 @@
+<svg width="497" height="154" style="color:#000;--figure-bg:#fff" class="dia" viewBox="35 20 497 154" role="img" aria-labelledby="synchronizer-t synchronizer-d" xmlns="http://www.w3.org/2000/svg">
+<title id="synchronizer-t">Two-flip-flop synchronizer</title>
+<desc id="synchronizer-d">Input async goes to D of flip-flop FF1. Q of FF1, named meta, goes to D of FF2. Q of FF2 is the output sync. Both flip-flops use the rising edge of clk.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="35" y="20" width="497" height="154" fill="#fff"/>
+<path class="wave" fill="none" d="M 90 70 L 170 70"/>
+<rect class="wave" x="170" y="50" width="64" height="76"/>
+<text x="178" y="75" text-anchor="start">D</text>
+<text x="226" y="75" text-anchor="end">Q</text>
+<path class="wave" fill="none" d="M 170 99 L 181 106 L 170 113"/>
+<text class="name" x="202" y="40" text-anchor="middle">FF1</text>
+<path class="wave" fill="none" d="M 234 70 L 350 70"/>
+<rect class="wave" x="350" y="50" width="64" height="76"/>
+<text x="358" y="75" text-anchor="start">D</text>
+<text x="406" y="75" text-anchor="end">Q</text>
+<path class="wave" fill="none" d="M 350 99 L 361 106 L 350 113"/>
+<text class="name" x="382" y="40" text-anchor="middle">FF2</text>
+<path class="wave" fill="none" d="M 414 70 L 484 70"/>
+<path class="wave" fill="none" d="M 90 156 L 320 156 L 320 106 L 350 106"/>
+<path class="wave" fill="none" d="M 140 156 L 140 106 L 170 106"/>
+<circle class="dot" cx="140" cy="156" r="3"/>
+<text x="80" y="75" text-anchor="end">async</text>
+<text x="80" y="161" text-anchor="end">clk</text>
+<text x="292" y="60" text-anchor="middle">meta</text>
+<text x="494" y="75" text-anchor="start">sync</text>
+</svg>

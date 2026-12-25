@@ -1,0 +1,35 @@
+<figure class="diagram" style="--min:614px">
+<svg class="dia" viewBox="2 20 686 211" style="max-width:686px" role="img" aria-labelledby="sender-states-t sender-states-d" xmlns="http://www.w3.org/2000/svg">
+<title id="sender-states-t">State machine of a sender</title>
+<desc id="sender-states-d">Reset leads to IDLE. start moves IDLE to SEND. sent moves SEND to WAIT. WAIT stays in WAIT until ack or a timeout comes. A timeout moves WAIT back to SEND, and ack moves WAIT to IDLE.</desc>
+<circle class="wave" cx="100" cy="90" r="36"/>
+<text class="name" x="100" y="87" text-anchor="middle">IDLE</text>
+<text class="small" x="100" y="104" text-anchor="middle">ready = 1</text>
+<circle class="wave" cx="310" cy="90" r="36"/>
+<text class="name" x="310" y="87" text-anchor="middle">SEND</text>
+<text class="small" x="310" y="104" text-anchor="middle">ready = 0</text>
+<circle class="wave" cx="520" cy="90" r="36"/>
+<text class="name" x="520" y="87" text-anchor="middle">WAIT</text>
+<text class="small" x="520" y="104" text-anchor="middle">ready = 0</text>
+<path class="wave" fill="none" d="M 10 90 L 58 90"/>
+<path class="dot" d="M64 90 L55 93.8 L55 86.2 Z"/>
+<text x="33" y="80" text-anchor="middle">reset</text>
+<path class="wave" fill="none" d="M 136 90 L 268 90"/>
+<path class="dot" d="M274 90 L265 93.8 L265 86.2 Z"/>
+<text x="202" y="80" text-anchor="middle">start</text>
+<path class="wave" d="M 341 72 C 385 42 445 42 484 68.6"/>
+<path class="dot" d="M489 72 L479.4 70.1 L483.7 63.8 Z"/>
+<text x="415" y="40" text-anchor="middle">sent</text>
+<path class="wave" d="M 489 108 C 445 138 385 138 346 111.4"/>
+<path class="dot" d="M341 108 L350.6 109.9 L346.3 116.2 Z"/>
+<text x="415" y="150" text-anchor="middle">timeout</text>
+<path class="wave" d="M 508 124 C 470 225 150 225 114.1 129.6"/>
+<path class="dot" d="M112 124 L118.7 131.1 L111.6 133.8 Z"/>
+<text x="310" y="218" text-anchor="middle">ack</text>
+<path class="wave" d="M 552.6 75 C 610 42 610 138 557.8 108"/>
+<path class="dot" d="M552.6 105 L562.3 106.2 L558.5 112.8 Z"/>
+<text x="605" y="86" text-anchor="start">no ack,</text>
+<text x="605" y="104" text-anchor="start">no timeout</text>
+</svg>
+<figcaption>The sender repeats the message after a timeout and returns to IDLE only after an ack.</figcaption>
+</figure>

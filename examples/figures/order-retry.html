@@ -1,0 +1,58 @@
+<figure class="diagram" style="--min:529px">
+<svg class="dia" viewBox="-65 -8 591 439" style="max-width:591px" role="img" aria-labelledby="order-retry-t order-retry-d" xmlns="http://www.w3.org/2000/svg">
+<title id="order-retry-t">Retry with an idempotency key</title>
+<desc id="order-retry-d">The client sends an order with key 41. The service stores the key and order 7 in the database. Then the connection is lost, so no answer reaches the client. After 2 s without an answer the client gives up. It waits 1 s and sends the same request with the same key. The service tries to store key 41 with a new order 8, but the database reports that the key already belongs to order 7. The service answers 201 Created, order 7.</desc>
+<line class="axis" x1="0" y1="32" x2="0" y2="422"/>
+<line class="axis" x1="230" y1="32" x2="230" y2="422"/>
+<line class="axis" x1="460" y1="32" x2="460" y2="422"/>
+<rect class="blank" x="225" y="68" width="10" height="108"/>
+<rect class="bar" x="225" y="68" width="10" height="108"/>
+<rect class="blank" x="225" y="292" width="10" height="108"/>
+<rect class="bar" x="225" y="292" width="10" height="108"/>
+<rect class="wave" x="-45" y="0" width="90" height="32"/>
+<text class="name" x="0" y="21" text-anchor="middle">Client</text>
+<rect class="wave" x="185" y="0" width="90" height="32"/>
+<text class="name" x="230" y="21" text-anchor="middle">Service</text>
+<rect class="wave" x="415" y="0" width="90" height="32"/>
+<text class="name" x="460" y="21" text-anchor="middle">Database</text>
+<rect class="blank" x="31.5" y="48" width="162" height="17"/>
+<text x="112.5" y="61" text-anchor="middle">POST /orders, key 41</text>
+<path class="wave" fill="none" d="M 0 68 L 219 68"/>
+<path class="dot" d="M225 68 L216 71.8 L216 64.2 Z"/>
+<rect class="blank" x="263.1" y="84" width="168.8" height="17"/>
+<text x="347.5" y="97" text-anchor="middle">insert key 41, order 7</text>
+<path class="wave" fill="none" d="M 235 104 L 454 104"/>
+<path class="dot" d="M460 104 L451 107.8 L451 100.2 Z"/>
+<rect class="blank" x="322.3" y="120" width="50.4" height="17"/>
+<text x="347.5" y="133" text-anchor="middle">stored</text>
+<path class="wave second" fill="none" d="M 460 140 L 241 140"/>
+<path class="dot" d="M235 140 L244 136.2 L244 143.8 Z"/>
+<rect class="blank" x="166.5" y="159" width="127" height="24"/>
+<rect class="shade" x="166.5" y="159" width="127" height="24"/>
+<text x="230" y="176" text-anchor="middle">connection lost</text>
+<path class="wave" fill="none" d="M 0 206 L 24 206 L 24 222 L 6 222"/>
+<path class="dot" d="M0 222 L9 218.2 L9 225.8 Z"/>
+<text class="lab" x="32" y="219" text-anchor="start">timeout after 2 s</text>
+<rect class="blank" x="188.7" y="242" width="82.6" height="20"/>
+<text x="230" y="256" text-anchor="middle">1 s later</text>
+<path class="guide" fill="none" d="M -57 251 L 188.7 251"/>
+<path class="guide" fill="none" d="M 271.3 251 L 517 251"/>
+<rect class="blank" x="31.5" y="272" width="162" height="17"/>
+<text x="112.5" y="285" text-anchor="middle">POST /orders, key 41</text>
+<path class="wave" fill="none" d="M 0 292 L 219 292"/>
+<path class="dot" d="M225 292 L216 295.8 L216 288.2 Z"/>
+<rect class="blank" x="263.1" y="308" width="168.8" height="17"/>
+<text x="347.5" y="321" text-anchor="middle">insert key 41, order 8</text>
+<path class="wave" fill="none" d="M 235 328 L 454 328"/>
+<path class="dot" d="M460 328 L451 331.8 L451 324.2 Z"/>
+<rect class="blank" x="274.2" y="344" width="146.6" height="17"/>
+<text x="347.5" y="357" text-anchor="middle">key exists: order 7</text>
+<path class="wave second" fill="none" d="M 460 364 L 241 364"/>
+<path class="dot" d="M235 364 L244 360.2 L244 367.8 Z"/>
+<rect class="blank" x="34.5" y="380" width="156" height="17"/>
+<text x="112.5" y="393" text-anchor="middle">201 Created, order 7</text>
+<path class="wave second" fill="none" d="M 225 400 L 6 400"/>
+<path class="dot" d="M0 400 L9 396.2 L9 403.8 Z"/>
+</svg>
+<figcaption>Both requests carry the same key, so the retry gets the stored order and makes no second one. Key and order are stored together, in one transaction. Dashed arrows are answers. Time runs down, not to scale. Illustrative values.</figcaption>
+</figure>

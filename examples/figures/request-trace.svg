@@ -1,0 +1,111 @@
+<svg width="760" height="414" style="color:#000;--figure-bg:#fff" class="dia" viewBox="0 0 760 414" role="img" aria-labelledby="request-trace-t request-trace-d" xmlns="http://www.w3.org/2000/svg">
+<title id="request-trace-t">Trace of one request</title>
+<desc id="request-trace-d">The gateway works from 0 to 10 ms, calls the login service, which works from 10 to 30 ms, works again from 30 to 40 ms and calls the product service. That works from 40 to 50 ms and then calls three services at the same time. Stock works from 50 to 110 ms, prices from 50 to 80 ms, reviews from 50 to 95 ms. The product service continues when all three have answered, from 110 to 125 ms. The gateway answers the request at 140 ms. The longest path is gateway 10, login 20, gateway 10, product 10, stock 60, product 15 and gateway 15 ms.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+</style>
+<rect x="0" y="0" width="760" height="414" fill="#fff"/>
+<text class="num" x="108" y="18" text-anchor="end">time (ms)</text>
+<text class="num" x="120.0" y="18" text-anchor="middle">0</text>
+<line class="axis" x1="120.0" y1="24" x2="120.0" y2="31"/>
+<text class="num" x="164.3" y="18" text-anchor="middle">10</text>
+<line class="axis" x1="164.3" y1="24" x2="164.3" y2="31"/>
+<text class="num" x="252.9" y="18" text-anchor="middle">30</text>
+<line class="axis" x1="252.9" y1="24" x2="252.9" y2="31"/>
+<text class="num" x="297.1" y="18" text-anchor="middle">40</text>
+<line class="axis" x1="297.1" y1="24" x2="297.1" y2="31"/>
+<text class="num" x="341.4" y="18" text-anchor="middle">50</text>
+<line class="axis" x1="341.4" y1="24" x2="341.4" y2="31"/>
+<text class="num" x="474.3" y="18" text-anchor="middle">80</text>
+<line class="axis" x1="474.3" y1="24" x2="474.3" y2="31"/>
+<text class="num" x="540.7" y="18" text-anchor="middle">95</text>
+<line class="axis" x1="540.7" y1="24" x2="540.7" y2="31"/>
+<text class="num" x="607.1" y="18" text-anchor="middle">110</text>
+<line class="axis" x1="607.1" y1="24" x2="607.1" y2="31"/>
+<text class="num" x="673.6" y="18" text-anchor="middle">125</text>
+<line class="axis" x1="673.6" y1="24" x2="673.6" y2="31"/>
+<text class="num" x="740.0" y="18" text-anchor="middle">140</text>
+<line class="axis" x1="740.0" y1="24" x2="740.0" y2="31"/>
+<line class="axis" x1="120" y1="31" x2="740.0" y2="31"/>
+<text class="" x="108" y="63.0" text-anchor="end">Gateway</text>
+<line class="axis" x1="120" y1="70" x2="740" y2="70"/>
+<rect class="blank" x="120" y="46" width="44.3" height="24"/>
+<rect class="bar" x="120" y="46" width="44.3" height="24"/>
+<text class="" x="142.2" y="63" text-anchor="middle">10</text>
+<rect class="blank" x="164.3" y="46" width="88.6" height="24"/>
+<rect class="wave" x="164.3" y="46" width="88.6" height="24"/>
+<text class="" x="208.6" y="63" text-anchor="middle">waits</text>
+<rect class="blank" x="252.9" y="46" width="44.2" height="24"/>
+<rect class="bar" x="252.9" y="46" width="44.2" height="24"/>
+<text class="" x="275" y="63" text-anchor="middle">10</text>
+<rect class="blank" x="297.1" y="46" width="376.5" height="24"/>
+<rect class="wave" x="297.1" y="46" width="376.5" height="24"/>
+<text class="" x="485.4" y="63" text-anchor="middle">waits for Product</text>
+<rect class="blank" x="673.6" y="46" width="66.4" height="24"/>
+<rect class="bar" x="673.6" y="46" width="66.4" height="24"/>
+<text class="" x="706.8" y="63" text-anchor="middle">15</text>
+<text class="" x="108" y="123.0" text-anchor="end">Login</text>
+<line class="axis" x1="120" y1="130" x2="740" y2="130"/>
+<rect class="blank" x="164.3" y="106" width="88.6" height="24"/>
+<rect class="bar" x="164.3" y="106" width="88.6" height="24"/>
+<text class="" x="208.6" y="123" text-anchor="middle">20</text>
+<text class="" x="108" y="183.0" text-anchor="end">Product</text>
+<line class="axis" x1="120" y1="190" x2="740" y2="190"/>
+<rect class="blank" x="297.1" y="166" width="44.3" height="24"/>
+<rect class="bar" x="297.1" y="166" width="44.3" height="24"/>
+<text class="" x="319.2" y="183" text-anchor="middle">10</text>
+<rect class="blank" x="341.4" y="166" width="265.7" height="24"/>
+<rect class="wave" x="341.4" y="166" width="265.7" height="24"/>
+<text class="" x="474.2" y="183" text-anchor="middle">waits for all three</text>
+<rect class="blank" x="607.1" y="166" width="66.5" height="24"/>
+<rect class="bar" x="607.1" y="166" width="66.5" height="24"/>
+<text class="" x="640.4" y="183" text-anchor="middle">15</text>
+<text class="" x="108" y="243.0" text-anchor="end">Stock</text>
+<line class="axis" x1="120" y1="250" x2="740" y2="250"/>
+<rect class="blank" x="341.4" y="226" width="265.7" height="24"/>
+<rect class="bar" x="341.4" y="226" width="265.7" height="24"/>
+<text class="" x="474.2" y="243" text-anchor="middle">60</text>
+<text class="" x="108" y="303.0" text-anchor="end">Prices</text>
+<line class="axis" x1="120" y1="310" x2="740" y2="310"/>
+<rect class="blank" x="341.4" y="286" width="132.9" height="24"/>
+<rect class="bar" x="341.4" y="286" width="132.9" height="24"/>
+<text class="" x="407.9" y="303" text-anchor="middle">30</text>
+<text class="" x="108" y="363.0" text-anchor="end">Reviews</text>
+<line class="axis" x1="120" y1="370" x2="740" y2="370"/>
+<rect class="blank" x="341.4" y="346" width="199.3" height="24"/>
+<rect class="bar" x="341.4" y="346" width="199.3" height="24"/>
+<text class="" x="441.1" y="363" text-anchor="middle">45</text>
+<line class="wave" x1="164.3" y1="70" x2="164.3" y2="100"/>
+<path class="dot" d="M164.3 106 L160.5 97 L168.1 97 Z"/>
+<line class="wave" x1="252.9" y1="106" x2="252.9" y2="76"/>
+<path class="dot" d="M252.9 70 L256.7 79 L249.1 79 Z"/>
+<line class="wave" x1="297.1" y1="70" x2="297.1" y2="160"/>
+<path class="dot" d="M297.1 166 L293.3 157 L300.9 157 Z"/>
+<line class="wave" x1="341.4" y1="190" x2="341.4" y2="220"/>
+<path class="dot" d="M341.4 226 L337.6 217 L345.2 217 Z"/>
+<line class="wave" x1="607.1" y1="226" x2="607.1" y2="196"/>
+<path class="dot" d="M607.1 190 L610.9 199 L603.3 199 Z"/>
+<line class="wave" x1="673.6" y1="166" x2="673.6" y2="76"/>
+<path class="dot" d="M673.6 70 L677.4 79 L669.8 79 Z"/>
+<line class="dimline" x1="120.0" y1="402" x2="740.0" y2="402"/>
+<line class="dimline" x1="120.0" y1="397" x2="120.0" y2="407"/>
+<line class="dimline" x1="740.0" y1="397" x2="740.0" y2="407"/>
+<path class="dot" d="M120 402 L129 398.2 L129 405.8 Z"/>
+<path class="dot" d="M740 402 L731 405.8 L731 398.2 Z"/>
+<text class="num" x="430.0" y="394" text-anchor="middle">140 ms</text>
+</svg>
