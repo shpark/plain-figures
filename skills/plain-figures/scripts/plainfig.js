@@ -454,7 +454,7 @@ export class Fig {
 
   /** Calculation with labelled blocks. x: where the text after the names begins, y: top edge. rows: [name, part, ...].
       A part is a text such as "= (" or a list: [number, name] is a grey block with the name below the number,
-      [number, name, "key"] the darker block for the one term that matters, [result, "", "result"] a bold result. */
+      [number, name, "key"] the stronger grey block for the one term that matters, [result, "", "result"] a bold result. */
   sums(x, y, rows) {
     for (const [name, ...parts] of rows) {
       this.text(x - 8, y + 27, name, "end");

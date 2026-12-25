@@ -1,5 +1,6 @@
 /* Plain datasheet-style figures. Inline SVG takes the text colour of the page through currentColor.
-   Set --figure-bg to the page background (default: the --bg of mdBook, or white). */
+   Set --figure-bg to the page background (default: the --bg of mdBook, or the standard background of the browser).
+   Dark pages: set color-scheme on the page, as mdBook does. Without it, a dark page gets the colours for a light one. */
 /* --min: smallest readable width of the figure. A narrower column scrolls; circuits set their own --min. */
 .diagram { --min: 680px; container-type: inline-size; margin: 1.5em 0; overflow-x: auto; }
 .diagram svg { display: block; width: 100%; min-width: var(--min); height: auto; color: inherit; }
@@ -31,8 +32,19 @@
 .dia path:is(.blue, .orange, .red) { stroke: var(--hue); } .dia path.bar:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; stroke: currentColor; }
 .dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
 .dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
+/* Dark pages. light-dark() takes its second colour where the color-scheme of the page is dark. The rules above are the light
+   ones, and all that an SVG file or an old browser gets: only lines that start with ".dia " go into SVG files, so keep these indented. */
+@supports (color: light-dark(#000, #fff)) {
+  .dia .lab { stroke: var(--figure-bg, var(--bg, Canvas)); }
+  .dia .blank { fill: var(--figure-bg, var(--bg, Canvas)); }
+  .dia :is(.shade, .changing, .bar) { fill: light-dark(color-mix(in srgb, currentColor 12%, transparent), color-mix(in srgb, currentColor 16%, transparent)); fill-opacity: 1; }
+  .dia .blue { --hue: var(--figure-blue, light-dark(#2a7fc1, #5aa9e6)); }
+  .dia .orange { --hue: var(--figure-orange, light-dark(#c77700, #e59a30)); }
+  .dia .red { --hue: var(--figure-red, light-dark(#d0402b, #f0705a)); }
+  .dia :is(rect, path.bar):is(.blue, .orange, .red) { fill: light-dark(color-mix(in srgb, var(--hue) 28%, transparent), color-mix(in srgb, var(--hue) 24%, transparent)); fill-opacity: 1; }   /* a brighter hue, so less of it: text on it needs contrast */
+}
 /* On paper every figure is black on white, also when the reader prints from a dark theme with backgrounds on. */
 @media print {
-  .diagram, .navy .diagram, .coal .diagram, .ayu .diagram, html:not(.js) .diagram { --min: 0px !important; --figure-bg: #fff; color: #000; background: #fff; overflow: visible; break-inside: avoid; }
+  .diagram, .navy .diagram, .coal .diagram, .ayu .diagram, html:not(.js) .diagram { --min: 0px !important; color-scheme: light; --figure-bg: #fff; color: #000; background: #fff; overflow: visible; break-inside: avoid; }
   .diagram::before { display: none; }
 }

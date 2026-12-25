@@ -29,9 +29,8 @@ plainfig.main(HERE / "figures")
 <title>Plain Figures: examples</title>
 <link rel="stylesheet" href="skills/plain-figures/assets/plain-figures.css">
 <style>
-:root {{ color-scheme: light dark; --figure-bg: #fff; --ink: #111; }}
-@media (prefers-color-scheme: dark) {{ :root {{ --figure-bg: #161923; --ink: #ccd; }} }}
-@media print {{ :root {{ color-scheme: light; --figure-bg: #fff; --ink: #111; }} h2, h3, h2 + p {{ break-after: avoid; }} }}
+:root {{ color-scheme: light dark; --figure-bg: light-dark(#fff, #161923); --ink: light-dark(#111, #ccd); }}
+@media print {{ :root {{ color-scheme: light; }} h2, h3, h2 + p {{ break-after: avoid; }} }}
 body {{ max-width: 760px; margin: 2rem auto; padding: 0 1rem; background: var(--figure-bg); color: var(--ink); font: 16px/1.5 "Open Sans", system-ui, sans-serif; }}
 a {{ color: inherit; }}
 </style>

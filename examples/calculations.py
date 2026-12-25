@@ -13,7 +13,7 @@ def budget(name, drawing, key):
 @figure("frame-budget", "Frame time at 60 frames per second",
         f"{FRAME} ms minus {LOGIC} ms for game logic and {PLAIN} ms for drawing leaves {FRAME - LOGIC - PLAIN:.1f} ms. "
         f"With shadows, drawing takes {SHADOWS} ms and {SHADOWS + LOGIC - FRAME:.1f} ms are missing.",
-        "Without shadows the frame is ready in time. With shadows it is late. The darker blocks are the only difference. Illustrative values.")
+        "Without shadows the frame is ready in time. With shadows it is late. The stronger blocks are the only difference. Illustrative values.")
 def _(f):
     f.sums(130, 0, [budget("without shadows", PLAIN, "key"), budget("with shadows", SHADOWS, "key")])
 

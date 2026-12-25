@@ -64,6 +64,20 @@ The libraries write only class names, such as `wave` for a line or `bar` for a g
 
 Lines and letters take the text colour of the page, and grey is that colour made partly transparent. This is why a figure fits a light and a dark page without a second version.
 
+### Dark pages
+
+A few colours need a second value on a dark page: the blue, orange and red highlights are brighter there, and the light grey is a little stronger. The CSS function `light-dark()` chooses between the two by the `color-scheme` of the page. So a page that can be dark must set it:
+
+| The page | What to write |
+|---|---|
+| follows the system of the reader | `:root { color-scheme: light dark; }` |
+| has its own switch | `color-scheme: dark` or `light`, set by the switch |
+| is an mdBook | nothing, its themes do it |
+
+`color-scheme` is used instead of `@media (prefers-color-scheme)` because the media query knows only the system of the reader, not a switch in the page. If a dark page does not set it, the lines and letters are still right, because they take the text colour of the page. Only the greys and highlights are then the ones for a light page.
+
+SVG files contain only the light values, and paper gets them too.
+
 ## Keeping both languages the same
 
 ![One list of drawing calls goes to plainfig.py and to plainfig.js. The test compares the two SVG texts line by line.](../examples/figures/design-test.svg)

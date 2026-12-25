@@ -65,12 +65,12 @@ main("figures")
 ```
 
 This writes `figures/NAME.html` (a `<figure>` to put into a page) and `figures/NAME.svg` (a file for an image link, black on white).
-- Any HTML page: load the CSS, paste the fragment, and set `--figure-bg` to the page background. Smallest page, also good for the checker:
+- Any HTML page: load the CSS, paste the fragment, and set `--figure-bg` to the page background. A page that can be dark must set `color-scheme`, also when it has its own dark switch: the figures choose their dark greys and highlight colours by it. Smallest page, also good for the checker:
 
   ```sh
-  { echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="PATH/TO/plain-figures/assets/plain-figures.css"><style>:root{color-scheme:light dark;--figure-bg:#fff}body{font-family:system-ui,sans-serif;max-width:760px;margin:20px auto;padding:0 12px;background:var(--figure-bg);color:#111}@media(prefers-color-scheme:dark){:root{--figure-bg:#181818}body{color:#ddd}}</style>'; cat figures/*.html; } > page.html
+  { echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="PATH/TO/plain-figures/assets/plain-figures.css"><style>:root{color-scheme:light dark;--figure-bg:light-dark(#fff,#181818)}body{font-family:system-ui,sans-serif;max-width:760px;margin:20px auto;padding:0 12px;background:var(--figure-bg);color:light-dark(#111,#ddd)}</style>'; cat figures/*.html; } > page.html
   ```
-- mdBook: list the CSS in `additional-css`, and write `{{#include figures/NAME.html}}` on its own line with an empty line before and after.
+- mdBook: list the CSS in `additional-css`, and write `{{#include figures/NAME.html}}` on its own line with an empty line before and after. Its dark themes work without further settings.
 - GitHub README: `![what it shows](figures/NAME.svg)`, with the caption as text below it, because the file does not contain it. An image cannot scroll on a phone: keep it below about 500 px wide if you can.
 
 ## Style rules
@@ -115,5 +115,5 @@ When colour is justified:
 
 ## Words
 - The title names the figure. The description gives a blind reader all values. The caption tells everybody what to see.
-- Captions must be true in a dark theme too: write "grey", "shaded" or "thick", not "black", "white", "dark" or "light".
+- Captions must be true in a dark theme too: write "grey", "shaded", "stronger" or "thick", not "black", "white", "dark", "darker" or "light".
 - Every figure name is unique on its page, and in an mdBook in the whole book, because the ids come from it. Use only letters, digits, - and _.
