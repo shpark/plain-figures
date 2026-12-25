@@ -256,8 +256,10 @@ export class Wave {
   // annotations
   /** Vertical dashed line through all rows drawn so far. */
   guide(t, ...more) {
-    const { cls } = options(more, { cls: "guide" }), x = float(this.x(t));
-    this.o.unshift(`<line class="${cls}" x1="${x}" y1="${this.top}" x2="${x}" y2="${this._y(this.y - GAP + 2)}"/>`);
+    const { cls, start } = options(more, { cls: "guide", start: null }), x = float(this.x(t));
+    check(start === null || start in this.rows, `${this.name}: no row ${start}`);
+    const top = start === null ? this.top : n(this.rows[start] + AMP);
+    this.o.unshift(`<line class="${cls}" x1="${x}" y1="${top}" x2="${x}" y2="${this._y(this.y - GAP + 2)}"/>`);
   }
 
   /** Interval behind one row. cls: 'window' (setup or hold time) or 'shade'. */

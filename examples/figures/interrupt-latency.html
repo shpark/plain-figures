@@ -2,11 +2,19 @@
 <svg class="dia" viewBox="0 0 760 294" role="img" aria-labelledby="interrupt-latency-t interrupt-latency-d" xmlns="http://www.w3.org/2000/svg">
 <title id="interrupt-latency-t">An interrupt wakes a task</title>
 <desc id="interrupt-latency-d">The device raises its interrupt at 10 µs. The handler runs from 12 to 16 µs and wakes the driver task. The scheduler needs until 20 µs to start it, and the driver task runs from 20 to 34 µs. The logger task runs from 0 to 12 µs, waits, and runs again from 34 to 50 µs.</desc>
+<line class="guide" x1="541.6" y1="31" x2="541.6" y2="262"/>
+<line class="guide" x1="368.0" y1="31" x2="368.0" y2="262"/>
+<line class="guide" x1="268.8" y1="130" x2="268.8" y2="262"/>
+<line class="guide" x1="244.0" y1="70" x2="244.0" y2="262"/>
 <text class="num" x="108" y="18" text-anchor="end">time (µs)</text>
 <text class="num" x="120.0" y="18" text-anchor="middle">0</text>
 <line class="axis" x1="120.0" y1="24" x2="120.0" y2="31"/>
 <text class="num" x="244.0" y="18" text-anchor="middle">10</text>
 <line class="axis" x1="244.0" y1="24" x2="244.0" y2="31"/>
+<text class="num" x="268.8" y="18" text-anchor="middle">12</text>
+<line class="axis" x1="268.8" y1="24" x2="268.8" y2="31"/>
+<text class="num" x="318.4" y="18" text-anchor="middle">16</text>
+<line class="axis" x1="318.4" y1="24" x2="318.4" y2="31"/>
 <text class="num" x="368.0" y="18" text-anchor="middle">20</text>
 <line class="axis" x1="368.0" y1="24" x2="368.0" y2="31"/>
 <text class="num" x="541.6" y="18" text-anchor="middle">34</text>

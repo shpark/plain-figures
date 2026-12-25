@@ -186,9 +186,10 @@ class Wave:
             self.line(n(self.x(t) + d - 3), 37, n(self.x(t) + d + 3), 25, "axis")
 
     # annotations
-    def guide(self, t, cls="guide"):
-        """Vertical dashed line through all rows drawn so far."""
-        self.o.insert(0, f'<line class="{cls}" x1="{self.x(t)}" y1="{self.top}" x2="{self.x(t)}" y2="{self.y - GAP + 2}"/>')
+    def guide(self, t, cls="guide", start=None):
+        """Vertical dashed line through all rows drawn so far. start: the row below which it begins, for example to miss a label."""
+        top = self.top if start is None else n(self.rows[start] + AMP)
+        self.o.insert(0, f'<line class="{cls}" x1="{self.x(t)}" y1="{top}" x2="{self.x(t)}" y2="{self.y - GAP + 2}"/>')
 
     def band(self, label, a, b, cls):
         """Interval behind one row. cls: 'window' (setup or hold time) or 'shade'."""

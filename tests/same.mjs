@@ -53,7 +53,7 @@ const figures = [
   wave("no-ticks", [[-5, 0], [5, 333.3]], {}, ["bit", ["A", 0, [0]]], ["line", [10, 20, 30, 40.5, "axis"]], ["text", [10.5, 20, "x"]], ["text", [10, 20, "x", "end"], { cls: "num" }]),
   wave("tick-labels", [[-1234567.5, 0], [0, 200], [1, 600]], { ticks: [-1234567.5, -1000, 0.00005, 0.25, 1] }, ["bit", ["A", 0, []]]),
   wave("half-pixels", [[0, 0], [7, 600]], { ticks: [] },
-    ["bit", ["A", 0, [1]]], ["strip", [2.5]], ["bus", ["B", [[0, 3, "stable", "x"], [3, 7, "changing", "y"]]]], ["guide", [3]], ["band", ["B", 1, 2, "shade"]],
+    ["bit", ["A", 0, [1]]], ["strip", [2.5]], ["bus", ["B", [[0, 3, "stable", "x"], [3, 7, "changing", "y"]]]], ["guide", [3]], ["guide", [5], { start: "A" }], ["guide", [6], { start: "B", cls: "axis" }], ["band", ["B", 1, 2, "shade"]],
     ["strip", [3]], ["span", [1, 3, "s"]], ["strip", [.5]], ["note", [2, "tie"]]),
   wave("tie-down", [[0, 0], [7, 600]], {}, ["bit", ["A", 0, []]], ["strip", [2.5]]),
   wave("tie-up", [[0, 0], [7, 600]], {}, ["bit", ["A", 0, []]], ["strip", [1.5]]),

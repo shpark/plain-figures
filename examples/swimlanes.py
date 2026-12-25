@@ -5,7 +5,7 @@ from plainfig import waveform
 @waveform("interrupt-latency", "An interrupt wakes a task", "The device raises its interrupt at 10 µs. The handler runs from 12 to 16 µs and wakes the driver task. The scheduler needs until 20 µs to start it, and the driver task runs from 20 to 34 µs. "
           "The logger task runs from 0 to 12 µs, waits, and runs again from 34 to 50 µs.",
           "The driver task starts 10 µs after the interrupt. From 16 to 20 µs the scheduler switches tasks. Grey: running. Empty box: ready, but not running. Illustrative values, to scale.",
-          scale=[(0, 0), (50, 620)], unit="µs", ticks=[0, 10, 20, 34, 50])
+          scale=[(0, 0), (50, 620)], unit="µs", ticks=[0, 10, 12, 16, 20, 34, 50])
 def _(w):
     w.lane("Device", [])
     w.event("Device", 10, "data ready")
@@ -14,6 +14,10 @@ def _(w):
     w.lane("Logger task", [(0, 12, "run", "write log"), (12, 34, "wait", "ready"), (34, 50, "run", "write log")])
     w.message("Device", 10, "Handler", 12, "interrupt")
     w.message("Handler", 16, "Driver task", 16, "wake")
+    w.guide(10, start="Device")
+    w.guide(12, start="Handler")
+    w.guide(20)
+    w.guide(34)
     w.span(10, 20, "10 µs")
 
 

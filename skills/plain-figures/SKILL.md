@@ -80,7 +80,7 @@ This writes `figures/NAME.html` (a `<figure>` to put into a page) and `figures/N
 - Bold only for names of blocks and states.
 - One direction of reading: left to right or top to bottom. Lines run straight or with right angles, and cross as little as possible. Curves are for state machines.
 - An arrow means one thing in one figure (a call, data, or control). If there are two, make one dashed and explain it.
-- Lanes: grey is running, an empty box is waiting, only the line is idle. Sort lanes so that messages go to a neighbour lane. To mark a phase of all lanes, such as a stop of all threads, put a `guide` at both ends after the last lane and a named `span` below.
+- Lanes: grey is running, an empty box is waiting, only the line is idle. Sort lanes so that messages go to a neighbour lane. To mark a phase of all lanes, such as a stop of all threads, put a `guide` at both ends after the last lane and a named `span` below. A `guide` also helps where a change in one lane causes a change in another; `start="Handler"` lets it begin below that lane, so that it misses a label.
 - Bars start at zero: `f.rect(x, y, w, h, "bar")` after `f.axes(...)`, with the value written beside them.
 - Resistors are zigzags. Rectangles are blocks or physical parts, never resistors. A dot joins wires; crossing wires without a dot are not joined. A small open circle is a terminal: end the wire at its edge.
 - Signal edges are sloped, never vertical. The labelled time is the middle of the edge. Two edges need at least 8 px between them, so at most about 38 clock periods fit into one figure. Draw a shorter example instead of a longer clock.
