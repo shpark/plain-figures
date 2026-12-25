@@ -84,7 +84,8 @@ This writes `figures/NAME.html` (a `<figure>` to put into a page) and `figures/N
 - Bars start at zero: `f.rect(x, y, w, h, "bar")` after `f.axes(...)`, with the value written beside them.
 - Resistors are zigzags. Rectangles are blocks or physical parts, never resistors. A dot joins wires; crossing wires without a dot are not joined. A small open circle is a terminal: end the wire at its edge.
 - Signal edges are sloped, never vertical. The labelled time is the middle of the edge. Two edges need at least 8 px between them, so at most about 38 clock periods fit into one figure. Draw a shorter example instead of a longer clock.
-- Grey boxes in a bus mean "may be changing". The stronger grey means "undecided"; write that word in the box.
+- `bus` draws an X wherever one part follows another, also before and after grey: that is where the value changes. The row stays open at both ends of the picture, because the signal goes on. Use it for signal values only. Tasks and other activities are lanes, with straight ends.
+- Grey in a bus means "may be changing". The stronger grey means "undecided"; write that word inside.
 - Stacked parts: a flat section shows layers and connections best, a slanted view shows how parts stand side by side or line up. In a slanted view draw outlines only, from the back to the front and from the bottom to the top. Grey marks one kind of part, never light or shadow. To show what is between layers, draw them apart and say so.
 - Plots use calculated points or measured data. Keep the formula or the data in the script. Axis titles look like "Clock frequency (GHz)".
 - Write numbers as 1,000 and 63.2%. Say "not to scale" when it is not, and "illustrative" when values are invented.

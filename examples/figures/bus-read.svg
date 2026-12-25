@@ -46,43 +46,31 @@
 <text class="" x="108" y="63.0" text-anchor="end">CLK</text>
 <path class="wave" d="M120.0 70H167.7L175.7 46H219.3L227.3 70H271.0L279.0 46H322.7L330.7 70H374.3L382.3 46H426.0L434.0 70H477.7L485.7 46H529.3L537.3 70H581.0L589.0 46H632.7L640.7 70H684.3L692.3 46H740.0"/>
 <text class="" x="108" y="123.0" text-anchor="end">ADDR</text>
-<rect class="changing" x="120.0" y="106" width="72.3" height="24"/>
-<line class="wave" x1="192.3" y1="106" x2="291.7" y2="106"/>
-<line class="wave" x1="192.3" y1="130" x2="291.7" y2="130"/>
+<path class="changing" d="M120 106H188.3L192.3 118L188.3 130H120Z"/>
+<path class="wave" d="M120 106H188.3L192.3 118M120 130H188.3L192.3 118"/>
+<path class="wave" d="M192.3 118L196.3 106H291.7L295.7 118M192.3 118L196.3 130H291.7L295.7 118"/>
 <text class="lab" x="244.0" y="123.0" text-anchor="middle">A0</text>
-<line class="wave" x1="192.3" y1="106" x2="192.3" y2="130"/>
-<line class="wave" x1="299.7" y1="106" x2="395.0" y2="106"/>
-<line class="wave" x1="299.7" y1="130" x2="395.0" y2="130"/>
-<line class="wave" x1="291.7" y1="106" x2="299.7" y2="130"/>
-<line class="wave" x1="291.7" y1="130" x2="299.7" y2="106"/>
+<path class="wave" d="M295.7 118L299.7 106H395L399 118M295.7 118L299.7 130H395L399 118"/>
 <text class="lab" x="347.4" y="123.0" text-anchor="middle">A1</text>
-<line class="wave" x1="403.0" y1="106" x2="502.3" y2="106"/>
-<line class="wave" x1="403.0" y1="130" x2="502.3" y2="130"/>
-<line class="wave" x1="395.0" y1="106" x2="403.0" y2="130"/>
-<line class="wave" x1="395.0" y1="130" x2="403.0" y2="106"/>
+<path class="wave" d="M399 118L403 106H498.3L502.3 118M399 118L403 130H498.3L502.3 118"/>
 <text class="lab" x="450.6" y="123.0" text-anchor="middle">A2</text>
-<rect class="changing" x="502.3" y="106" width="237.7" height="24"/>
-<line class="wave" x1="502.3" y1="106" x2="502.3" y2="130"/>
+<path class="changing" style="stroke:none" d="M502.3 118L506.3 106H740V130H506.3Z"/>
+<path class="wave" d="M502.3 118L506.3 106H740M502.3 118L506.3 130H740"/>
 <text class="" x="108" y="183.0" text-anchor="end">DATA</text>
-<rect class="changing" x="120.0" y="166" width="299.7" height="24"/>
-<line class="wave" x1="419.7" y1="166" x2="502.3" y2="166"/>
-<line class="wave" x1="419.7" y1="190" x2="502.3" y2="190"/>
+<path class="changing" style="stroke:none" d="M120 166H415.7L419.7 178L415.7 190H120Z"/>
+<path class="wave" d="M120 166H415.7L419.7 178M120 190H415.7L419.7 178"/>
+<path class="wave" d="M419.7 178L423.7 166H498.3L502.3 178M419.7 178L423.7 190H498.3L502.3 178"/>
 <text class="lab" x="461.0" y="183.0" text-anchor="middle">D0</text>
-<line class="wave" x1="419.7" y1="166" x2="419.7" y2="190"/>
-<rect class="changing" x="502.3" y="166" width="20.7" height="24"/>
-<line class="wave" x1="502.3" y1="166" x2="502.3" y2="190"/>
-<line class="wave" x1="523.0" y1="166" x2="605.7" y2="166"/>
-<line class="wave" x1="523.0" y1="190" x2="605.7" y2="190"/>
+<path class="changing" style="stroke:none" d="M502.3 178L506.3 166H519L523 178L519 190H506.3Z"/>
+<path class="wave" d="M502.3 178L506.3 166H519L523 178M502.3 178L506.3 190H519L523 178"/>
+<path class="wave" d="M523 178L527 166H601.7L605.7 178M523 178L527 190H601.7L605.7 178"/>
 <text class="lab" x="564.4" y="183.0" text-anchor="middle">D1</text>
-<line class="wave" x1="523.0" y1="166" x2="523.0" y2="190"/>
-<rect class="changing" x="605.7" y="166" width="20.6" height="24"/>
-<line class="wave" x1="605.7" y1="166" x2="605.7" y2="190"/>
-<line class="wave" x1="626.3" y1="166" x2="709.0" y2="166"/>
-<line class="wave" x1="626.3" y1="190" x2="709.0" y2="190"/>
+<path class="changing" style="stroke:none" d="M605.7 178L609.7 166H622.3L626.3 178L622.3 190H609.7Z"/>
+<path class="wave" d="M605.7 178L609.7 166H622.3L626.3 178M605.7 178L609.7 190H622.3L626.3 178"/>
+<path class="wave" d="M626.3 178L630.3 166H705L709 178M626.3 178L630.3 190H705L709 178"/>
 <text class="lab" x="667.6" y="183.0" text-anchor="middle">D2</text>
-<line class="wave" x1="626.3" y1="166" x2="626.3" y2="190"/>
-<rect class="changing" x="709.0" y="166" width="31.0" height="24"/>
-<line class="wave" x1="709.0" y1="166" x2="709.0" y2="190"/>
+<path class="changing" style="stroke:none" d="M709 178L713 166H740V190H713Z"/>
+<path class="wave" d="M709 178L713 166H740M709 178L713 190H740"/>
 <line class="dimline" x1="275.0" y1="222" x2="481.7" y2="222"/>
 <line class="dimline" x1="275.0" y1="217" x2="275.0" y2="227"/>
 <line class="dimline" x1="481.7" y1="217" x2="481.7" y2="227"/>

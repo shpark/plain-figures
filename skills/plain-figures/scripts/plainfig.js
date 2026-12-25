@@ -187,28 +187,22 @@ export class Wave {
 
   /** parts: [from, to, kind, text]; kind: 'stable', 'changing' or 'unknown' (undecided). */
   bus(label, parts) {
-    const y = this._row(label), top = this._y(y), low = this._y(y + AMP);
-    const joins = [false, ...parts.slice(1).map((q, i) => q[2] === "stable" && parts[i][2] === "stable" && parts[i][1] === q[0]), false];
+    const y = this._row(label), top = n(y), mid = n(y + AMP / 2), low = n(y + AMP);
+    const xs = parts.map(p => [this.x(p[0]), this.x(p[1])]);
+    // Half the width of the X before part i; 0 if no part touches it
+    const half = i => i < 1 || i >= parts.length || parts[i - 1][1] !== parts[i][0] ? 0
+      : Math.min(SLOPE, ...xs.slice(i - 1, i + 1).map(([a, b]) => (b - a) / 2));
     parts.forEach(([a, b, kind, s], i) => {
-      const xa = this.x(a), xb = this.x(b);
-      const cross = joins[i];      // one value directly after another: draw an X
-      check(width(s) <= xb - xa - SLOPE * (cross + joins[i + 1]), `${this.name}: '${s}' does not fit into ${label} from ${a} to ${b}`);
-      if (kind === "stable") {
-        const p = float(cross ? round(xa + SLOPE) : xa);
-        const q = float(joins[i + 1] ? round(xb - SLOPE) : xb);
-        this.line(p, top, q, top, "wave");
-        this.line(p, low, q, low, "wave");
-        if (cross) {
-          const o = float(round(xa - SLOPE));
-          this.line(o, top, p, low, "wave");
-          this.line(o, low, p, top, "wave");
-        }
-      } else {
-        this.o.push(`<rect class="${kind}" x="${float(xa)}" y="${top}" width="${float(round(xb - xa))}" height="${AMP}"/>`);
+      const [xa, xb] = xs[i], p = half(i), q = half(i + 1);
+      check(width(s) <= xb - xa - p - q, `${this.name}: '${s}' does not fit into ${label} from ${a} to ${b}`);
+      const rail = v => (p ? `M${n(xa)} ${mid}L${n(xa + p)} ` : `M${n(xa)} `) + `${v}H${n(xb - q)}` + (q ? `L${n(xb)} ${mid}` : "");
+      if (kind !== "stable") {
+        const back = q ? `L${n(xb - q)} ${low}` : `V${low}`;
+        this.o.push(`<path class="${kind}" style="stroke:none" d="${rail(top)}${back}H${n(xa + p)}Z"/>`);
       }
+      const ends = (a > this.t0 && !p ? `M${n(xa)} ${top}V${low}` : "") + (b < this.t1 && !q ? `M${n(xb)} ${top}V${low}` : "");
+      this.o.push(`<path class="wave" d="${rail(top)}${rail(low)}${ends}"/>`);
       if (s) this.text(float(round((xa + xb) / 2)), float(y + AMP / 2 + 5), s, "middle", kind === "stable" ? "lab" : "");
-      if (a > this.t0 && !cross) this.line(float(xa), top, float(xa), low, "wave");
-      if (kind === "stable" && b < (parts[i + 1]?.[0] ?? this.t1)) this.line(float(xb), top, float(xb), low, "wave");      // nothing follows: close the box
     });
   }
 

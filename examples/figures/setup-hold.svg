@@ -44,13 +44,12 @@
 <text class="" x="108" y="63.0" text-anchor="end">CLK</text>
 <path class="wave" d="M120.0 70H364.0L372.0 46H570.7L578.7 70H740.0"/>
 <text class="" x="108" y="123.0" text-anchor="end">D</text>
-<rect class="changing" x="120.0" y="106" width="124.0" height="24"/>
-<line class="wave" x1="244.0" y1="106" x2="657.3" y2="106"/>
-<line class="wave" x1="244.0" y1="130" x2="657.3" y2="130"/>
+<path class="changing" d="M120 106H240L244 118L240 130H120Z"/>
+<path class="wave" d="M120 106H240L244 118M120 130H240L244 118"/>
+<path class="wave" d="M244 118L248 106H653.3L657.3 118M244 118L248 130H653.3L657.3 118"/>
 <text class="lab" x="450.6" y="123.0" text-anchor="middle">valid</text>
-<line class="wave" x1="244.0" y1="106" x2="244.0" y2="130"/>
-<rect class="changing" x="657.3" y="106" width="82.7" height="24"/>
-<line class="wave" x1="657.3" y1="106" x2="657.3" y2="130"/>
+<path class="changing" style="stroke:none" d="M657.3 118L661.3 106H740V130H661.3Z"/>
+<path class="wave" d="M657.3 118L661.3 106H740M657.3 118L661.3 130H740"/>
 <line class="dimline" x1="285.3" y1="162" x2="368.0" y2="162"/>
 <line class="dimline" x1="285.3" y1="157" x2="285.3" y2="167"/>
 <line class="dimline" x1="368.0" y1="157" x2="368.0" y2="167"/>

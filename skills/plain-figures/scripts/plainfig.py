@@ -113,28 +113,29 @@ class Wave:
         self.o.append(f'<path class="{cls}" d="{d}H{self.x(self.t1)}"/>')
 
     def bus(self, label, parts):
-        """parts: (from, to, kind, text); kind: 'stable', 'changing' or 'unknown' (undecided)."""
+        """parts: (from, to, kind, text); kind: 'stable', 'changing' or 'unknown' (undecided).
+
+        Where one part follows another, the lines cross in an X. Its middle is the labelled time.
+        """
         y = self._row(label)
-        joins = [False, *(p[2] == q[2] == "stable" and p[1] == q[0] for p, q in zip(parts, parts[1:])), False]
-        for i, (a, b, kind, s) in enumerate(parts, 1):
-            xa, xb = self.x(a), self.x(b)
-            cross = joins[i - 1]      # one value directly after another: draw an X
-            assert width(s) <= xb - xa - SLOPE * (cross + joins[i]), f"{self.name}: '{s}' does not fit into {label} from {a} to {b}"
-            if kind == "stable":
-                p = round(xa + SLOPE, 1) if cross else xa
-                q = round(xb - SLOPE, 1) if joins[i] else xb
-                self.line(p, y, q, y, "wave"); self.line(p, y + AMP, q, y + AMP, "wave")
-                if cross:
-                    o = round(xa - SLOPE, 1)
-                    self.line(o, y, p, y + AMP, "wave"); self.line(o, y + AMP, p, y, "wave")
-            else:
-                self.o.append(f'<rect class="{kind}" x="{xa}" y="{y}" width="{round(xb - xa, 1)}" height="{AMP}"/>')
+        mid, low, xs = y + AMP / 2, y + AMP, [(self.x(p[0]), self.x(p[1])) for p in parts]
+
+        def half(i):      # half the width of the X before part i; 0 if no part touches it
+            if not 0 < i < len(parts) or parts[i - 1][1] != parts[i][0]:
+                return 0
+            return min(SLOPE, *((b - a) / 2 for a, b in xs[i - 1:i + 1]))
+        for i, ((a, b, kind, s), (xa, xb)) in enumerate(zip(parts, xs)):
+            p, q = half(i), half(i + 1)
+            assert width(s) <= xb - xa - p - q, f"{self.name}: '{s}' does not fit into {label} from {a} to {b}"
+            top = (f"M{n(xa)} {n(mid)}L{n(xa + p)} " if p else f"M{n(xa)} ") + f"{n(y)}H{n(xb - q)}" + (f"L{n(xb)} {n(mid)}" if q else "")
+            bottom = (f"M{n(xa)} {n(mid)}L{n(xa + p)} " if p else f"M{n(xa)} ") + f"{n(low)}H{n(xb - q)}" + (f"L{n(xb)} {n(mid)}" if q else "")
+            if kind != "stable":
+                back = f"L{n(xb - q)} {n(low)}" if q else f"V{n(low)}"
+                self.o.append(f'<path class="{kind}" style="stroke:none" d="{top}{back}H{n(xa + p)}Z"/>')
+            ends = (f"M{n(xa)} {n(y)}V{n(low)}" if a > self.t0 and not p else "") + (f"M{n(xb)} {n(y)}V{n(low)}" if b < self.t1 and not q else "")
+            self.o.append(f'<path class="wave" d="{top}{bottom}{ends}"/>')
             if s:
                 self.text(round((xa + xb) / 2, 1), y + AMP / 2 + 5, s, "middle", "lab" if kind == "stable" else "")
-            if a > self.t0 and not cross:
-                self.line(xa, y, xa, y + AMP, "wave")
-            if kind == "stable" and b < (parts[i][0] if i < len(parts) else self.t1):      # nothing follows: close the box
-                self.line(xb, y, xb, y + AMP, "wave")
 
     def lane(self, label, parts):
         """Swimlane of a task, thread, CPU, interrupt or device. parts: (from, to, kind, text).

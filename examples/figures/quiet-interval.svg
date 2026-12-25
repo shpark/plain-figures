@@ -50,18 +50,11 @@
 <text class="" x="108" y="123.0" text-anchor="end">BUSY</text>
 <path class="wave" d="M120.0 130H178.5L186.5 106H303.5L311.5 130H548.5L556.5 106H673.5L681.5 130H740.0"/>
 <text class="" x="108" y="183.0" text-anchor="end">RESULT</text>
-<line class="wave" x1="120.0" y1="166" x2="303.5" y2="166"/>
-<line class="wave" x1="120.0" y1="190" x2="303.5" y2="190"/>
+<path class="wave" d="M120 166H303.5L307.5 178M120 190H303.5L307.5 178"/>
 <text class="lab" x="213.8" y="183.0" text-anchor="middle">S0</text>
-<line class="wave" x1="311.5" y1="166" x2="673.5" y2="166"/>
-<line class="wave" x1="311.5" y1="190" x2="673.5" y2="190"/>
-<line class="wave" x1="303.5" y1="166" x2="311.5" y2="190"/>
-<line class="wave" x1="303.5" y1="190" x2="311.5" y2="166"/>
+<path class="wave" d="M307.5 178L311.5 166H673.5L677.5 178M307.5 178L311.5 190H673.5L677.5 178"/>
 <text class="lab" x="492.5" y="183.0" text-anchor="middle">S1</text>
-<line class="wave" x1="681.5" y1="166" x2="740.0" y2="166"/>
-<line class="wave" x1="681.5" y1="190" x2="740.0" y2="190"/>
-<line class="wave" x1="673.5" y1="166" x2="681.5" y2="190"/>
-<line class="wave" x1="673.5" y1="190" x2="681.5" y2="166"/>
+<path class="wave" d="M677.5 178L681.5 166H740M677.5 178L681.5 190H740"/>
 <text class="lab" x="708.8" y="183.0" text-anchor="middle">S2</text>
 <line class="dimline" x1="182.5" y1="222" x2="552.5" y2="222"/>
 <line class="dimline" x1="182.5" y1="217" x2="182.5" y2="227"/>
