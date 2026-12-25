@@ -126,6 +126,3 @@ def _(f):
         f.line((x, y), (560, y), cls="axis")
         f.dot(x, y, 2)
         f.text(568, y + 5, s, "start")
-
-
-RETRIES = 3
