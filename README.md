@@ -42,7 +42,7 @@ A cache and a DMA engine. A read that comes too early leaves a stale copy in the
 
 ![Ring buffer with eight slots, drawn as a ring and as it lies in memory. Slots 6, 7, 0, 1 and 2 are full. Tail is 6 and head is 3.](examples/figures/ring-buffer.svg)
 
-**Calculations with labelled numbers:** every number has its name, and the darker block is the one to look at.
+**Calculations with labelled numbers:** every number has its name, and the stronger block is the one to look at.
 
 ![Frame time at 60 frames per second. 16.7 ms minus 9.0 ms for game logic and 6.2 ms for drawing leaves 1.5 ms. With shadows, drawing takes 8.9 ms and 1.2 ms are missing.](examples/figures/frame-budget.svg)
 
@@ -92,7 +92,7 @@ python3 quick.py
 For each figure this writes two files:
 
 - `out/pulse.svg`, black on white, for an image link as in this README. The caption is not in it.
-- `out/pulse.html`, a `<figure>` with its caption. Paste it into a page that loads `skills/plain-figures/assets/plain-figures.css`. If the page is not white, set the CSS variable `--figure-bg` to its background colour.
+- `out/pulse.html`, a `<figure>` with its caption. Paste it into a page that loads `skills/plain-figures/assets/plain-figures.css`. If the page has its own background colour, set the CSS variable `--figure-bg` to it. If the page can be dark, it must also say so with `color-scheme`: see [Dark pages](docs/DESIGN.md#dark-pages).
 
 `symbols.py` in the same folder adds circuit symbols: capacitor, diode, transistors, gates and more.
 

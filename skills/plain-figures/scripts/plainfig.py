@@ -373,7 +373,7 @@ class Fig:
         """Calculation with labelled blocks. x: where the text after the names begins, y: top edge. rows: (name, part, ...).
 
         A part is a text such as "= (" or a tuple: (number, name) is a grey block with the name below the number,
-        (number, name, "key") the darker block for the one term that matters, (result, "", "result") a bold result.
+        (number, name, "key") the stronger grey block for the one term that matters, (result, "", "result") a bold result.
         """
         for name, *parts in rows:
             self.text(x - 8, y + 27, name, "end")
